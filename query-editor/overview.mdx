@@ -29,12 +29,13 @@ Queries in the editor are always read-only. `SELECT` and `WITH` work; anything t
   A query can run for up to 60 seconds and return up to 50,000 rows. For anything bigger, aggregate in the query (`GROUP BY` day, customer, plan and so on).
 </Note>
 
-### Let the AI write or change it
+### Tidy it up
 
-- Click the **Ask AI to generate query** icon, describe what you want ("every customer with their total spend this year"), and the AI writes the SQL. Use `@` to mention specific tables or columns.
-- With a query already written, use **Ask AI** and describe the change: "add a filter for active users", "sort by revenue", "join the plans table".
+Click the **Format SQL** icon at the bottom right of the editor, or press `Shift + Alt + F`, to lay the query out with one clause per line and upper-case keywords. Your `{{variables}}` and `[[optional blocks]]` stay as you wrote them. `⌘ + Z` puts it back.
 
-You can also open the assistant panel (`⌘ + Shift + L`) while a query is open. It can see the query and edit it in place, as if you'd typed it, so "fix the error in this query" or "make this faster" just work. `⌘ + Z` undoes its edit. See [The workspace assistant](/assistant/overview#in-the-query-editor).
+### Ask the chat to write or change it
+
+Click the sparkle icon next to it, or press `⌘ + Shift + L`, to open the chat. It can see the open query and edit it in place, as if you'd typed it, so "add a filter for active users", "fix the error in this query" or "make this faster" just work. Select part of the query and click **Ask in chat** to ask about just that part. `⌘ + Z` undoes its edit. See [The workspace assistant](/assistant/overview#in-the-query-editor).
 
 ## Build a query without SQL
 
