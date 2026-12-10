@@ -19,6 +19,10 @@ Here are a few things people ask:
 
 There are two ways in. Signing in with HubSpot is the quickest. If you'd rather not, or your admin prefers handing out keys, connect with credentials instead. You'll get the same data either way.
 
+<Frame caption="The HubSpot form in Ledgerbeam.">
+  <img src="/images/connections/forms/hubspot.webp" alt="The Connect HubSpot form in Ledgerbeam" />
+</Frame>
+
 <Tabs>
   <Tab title="Sign in with HubSpot">
 
@@ -40,6 +44,14 @@ There are two ways in. Signing in with HubSpot is the quickest. If you'd rather 
       </Step>
       <Step title="Service key or private app token">
         In HubSpot go to Development → Keys → Service keys → Create service key, and add the read scopes crm.objects.contacts.read, crm.objects.companies.read, crm.objects.deals.read, crm.objects.tickets.read and crm.objects.owners.read. An existing legacy private app's access token (Development → Legacy apps → Auth) also works.
+
+        <Frame caption="The Service Keys page under Development in HubSpot, with the Create service key button. Screenshot from HubSpot's developer docs.">
+          <img src="/images/connections/providers/hubspot-1.webp" alt="HubSpot Development menu with Keys > Service Keys selected and an arrow pointing to the Create service key button." />
+        </Frame>
+
+        <Frame caption="A service key's details page in HubSpot, where you can show or copy the key and see its scopes. Screenshot from HubSpot's developer docs.">
+          <img src="/images/connections/providers/hubspot-2.webp" alt="HubSpot service key details with a hidden key and Show and Copy links, automatic rotation settings and the key's scopes." />
+        </Frame>
       </Step>
       <Step title="Test and connect">
         Click **Test connection**. Once it says **Connected**, click **Connect**.

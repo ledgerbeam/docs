@@ -19,12 +19,24 @@ Here are a few things people ask:
 
 All you need is a key from Sentry. If it lets you pick permissions, read-only is plenty.
 
+<Frame caption="The Sentry form in Ledgerbeam.">
+  <img src="/images/connections/forms/sentry.webp" alt="The Connect Sentry form in Ledgerbeam" />
+</Frame>
+
 <Steps>
   <Step title="Open Sentry in Ledgerbeam">
     Go to **Connections**, click **Add connection** and pick **Sentry**. Give the connection a name you'll recognise later.
   </Step>
   <Step title="Auth token">
     In Sentry, open User settings → Personal tokens → Create new token with only the org:read, project:read and event:read scopes.
+
+    <Frame caption="Personal Tokens under Account Settings in Sentry, with the Create New Token button. Screenshot from Sentry's docs.">
+      <img src="/images/connections/providers/sentry-1.webp" alt="Sentry Account Settings with Personal Tokens selected under Developer Settings, showing one masked token and a Create New Token button." />
+    </Frame>
+
+    <Frame caption="The Create New Personal Token form, where you set each permission. Screenshot from Sentry's docs.">
+      <img src="/images/connections/providers/sentry-2.webp" alt="Sentry Create New Personal Token form with a Name field and permission dropdowns for Project, Team, Release, Issue and Event, Organization and others." />
+    </Frame>
   </Step>
   <Step title="Organization slug">
     The slug in your Sentry URL: my-company.sentry.io or sentry.io/organizations/my-company.

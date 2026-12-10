@@ -19,6 +19,10 @@ Here are a few things people ask:
 
 There are two ways in. Signing in with Trello is the quickest. If you'd rather not, or your admin prefers handing out keys, connect with credentials instead. You'll get the same data either way.
 
+<Frame caption="The Trello form in Ledgerbeam.">
+  <img src="/images/connections/forms/trello.webp" alt="The Connect Trello form in Ledgerbeam" />
+</Frame>
+
 <Tabs>
   <Tab title="Sign in with Trello">
 
@@ -40,9 +44,17 @@ There are two ways in. Signing in with Trello is the quickest. If you'd rather n
       </Step>
       <Step title="API key">
         At trello.com/apps/admin open (or create) a Power-Up, then Trello Auth → Generate a new API key.
+
+        <Frame caption="The API key page of a Power-Up in Trello's admin portal, with the Generate a new API key button. Screenshot from Atlassian's Trello developer docs.">
+          <img src="/images/connections/providers/trello-1.webp" alt="Trello Power-Up admin page with API key selected in the sidebar and buttons to use an existing API key or generate a new one." />
+        </Frame>
       </Step>
       <Step title="Token">
         Generate a read-only token for your key: https://trello.com/1/authorize?expiration=never&scope=read&response_type=token&key=&lt;your API key&gt;
+
+        <Frame caption="The screen Trello shows when you authorize a token for your key. Screenshot from Atlassian's Trello support docs.">
+          <img src="/images/connections/providers/trello-2.webp" alt="Trello authorization page asking whether to give My Power-Up access to your account, showing the signed-in name and username." />
+        </Frame>
       </Step>
       <Step title="Test and connect">
         Click **Test connection**. Once it says **Connected**, click **Connect**.

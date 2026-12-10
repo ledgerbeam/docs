@@ -19,12 +19,20 @@ Here are a few things people ask:
 
 All you need is a key from Paystack. If it lets you pick permissions, read-only is plenty.
 
+<Frame caption="The Paystack form in Ledgerbeam.">
+  <img src="/images/connections/forms/paystack.webp" alt="The Connect Paystack form in Ledgerbeam" />
+</Frame>
+
 <Steps>
   <Step title="Open Paystack in Ledgerbeam">
     Go to **Connections**, click **Add connection** and pick **Paystack**. Give the connection a name you'll recognise later.
   </Step>
   <Step title="Secret key">
     Copy the live secret key from Paystack → Settings → API Keys & Webhooks. Paystack has no read-only keys; Ledgerbeam only reads.
+
+    <Frame caption="The API Keys & Webhooks tab in Paystack settings, with the live secret key at the top. Screenshot from Paystack's help center.">
+      <img src="/images/connections/providers/paystack-1.webp" alt="Paystack Settings page on the API Keys & Webhooks tab showing the Live Mode API configuration with a hidden Live Secret Key field and a Generate new secret key link." />
+    </Frame>
   </Step>
   <Step title="Test and connect">
     Click **Test connection**. Once it says **Connected**, click **Connect**.

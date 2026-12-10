@@ -19,6 +19,10 @@ Here are a few things people ask:
 
 There are two ways in. Signing in with Outreach is the quickest. If you'd rather not, or your admin prefers handing out keys, connect with credentials instead. You'll get the same data either way.
 
+<Frame caption="The Outreach form in Ledgerbeam.">
+  <img src="/images/connections/forms/outreach.webp" alt="The Connect Outreach form in Ledgerbeam" />
+</Frame>
+
 <Tabs>
   <Tab title="Sign in with Outreach">
 
@@ -40,6 +44,10 @@ There are two ways in. Signing in with Outreach is the quickest. If you'd rather
       </Step>
       <Step title="Client ID">
         Without signing in: an Outreach admin creates an app in the Outreach Developer Portal. On its API access tab add a redirect URI and tick prospects.read, accounts.read, opportunities.read, sequences.read, mailings.read, calls.read and users.read, then publish a release with visibility Internal (no Outreach review). Copy the client ID and secret.
+
+        <Frame caption="The API access tab of an app in the Outreach Developer Portal, showing the OAuth application ID, secret, callback URL and scopes. Screenshot from Outreach's developer docs.">
+          <img src="/images/connections/providers/outreach-1.webp" alt="Outreach Development portal app page on Outreach API access, with OAuth Application ID and Application secret fields, a callback URL and an API scopes list" />
+        </Frame>
       </Step>
       <Step title="Client secret">
         You'll find it in the same place as the Client ID.

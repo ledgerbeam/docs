@@ -19,6 +19,10 @@ Here are a few things people ask:
 
 There are two ways in. Signing in with Typeform is the quickest. If you'd rather not, or your admin prefers handing out keys, connect with credentials instead. You'll get the same data either way.
 
+<Frame caption="The Typeform form in Ledgerbeam.">
+  <img src="/images/connections/forms/typeform.webp" alt="The Connect Typeform form in Ledgerbeam" />
+</Frame>
+
 <Tabs>
   <Tab title="Sign in with Typeform">
 
@@ -45,6 +49,10 @@ There are two ways in. Signing in with Typeform is the quickest. If you'd rather
       </Step>
       <Step title="Personal access token">
         In Typeform, open the menu next to your name → Account → Personal tokens → Generate a new token, and tick only the forms:read and responses:read scopes.
+
+        <Frame caption="The Personal tokens page in your Typeform account settings, with the Generate a new token button. Screenshot from Typeform's help center.">
+          <img src="/images/connections/providers/typeform-1.webp" alt="Typeform Account settings with Personal tokens selected in the left menu and a Generate a new token button in the middle of the page" />
+        </Frame>
       </Step>
       <Step title="Data center">
         Where your responses are stored. Accounts on Typeform's EU data center use one of the EU hosts: the domain in any form's _links.responses URL tells you which. Sign-in works for US and api.eu.typeform.com accounts; api.typeform.eu accounts connect with a personal token.

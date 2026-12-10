@@ -19,12 +19,20 @@ Here are a few things people ask:
 
 You'll need a client ID and secret from Personio. Ledgerbeam uses them to fetch short-lived tokens on its own.
 
+<Frame caption="The Personio form in Ledgerbeam.">
+  <img src="/images/connections/forms/personio.webp" alt="The Connect Personio form in Ledgerbeam" />
+</Frame>
+
 <Steps>
   <Step title="Open Personio in Ledgerbeam">
     Go to **Connections**, click **Add connection** and pick **Personio**. Give the connection a name you'll recognise later.
   </Step>
   <Step title="Client ID">
     In Personio, go to Marketplace → Connected integrations → Create custom integration. Give it read-only scopes for persons, absences and attendances, and allow the employee attributes you want to report on.
+
+    <Frame caption="A custom integration in Personio, where you pick read access for each area before copying the credentials from the API credentials tab. Screenshot from Personio's help center.">
+      <img src="/images/connections/providers/personio-1.webp" alt="Personio custom integration page on the Access rights tab, listing areas like Employees, Attendances and Time Off with Read and Write checkboxes, next to an API credentials tab." />
+    </Frame>
   </Step>
   <Step title="Client secret">
     Shown once, next to the client ID, when the credentials are created.

@@ -19,6 +19,10 @@ Here are a few things people ask:
 
 There are two ways in. Signing in with Mollie is the quickest. If you'd rather not, or your admin prefers handing out keys, connect with credentials instead. You'll get the same data either way.
 
+<Frame caption="The Mollie form in Ledgerbeam.">
+  <img src="/images/connections/forms/mollie.webp" alt="The Connect Mollie form in Ledgerbeam" />
+</Frame>
+
 <Tabs>
   <Tab title="Sign in with Mollie">
 
@@ -45,6 +49,10 @@ There are two ways in. Signing in with Mollie is the quickest. If you'd rather n
       </Step>
       <Step title="Access token or API key">
         Preferably create an advanced access token in Mollie → Developers → API keys with only the read permissions payments.read, refunds.read, customers.read, subscriptions.read and settlements.read, and enter your profile ID below. A website's live API key also works, but can't read settlements.
+
+        <Frame caption="Creating a key under Developers, then API keys in Mollie, where you choose between a standard API key and an advanced access token. Screenshot from Mollie's help center.">
+          <img src="/images/connections/providers/mollie-1.webp" alt="Mollie Create API key page with a description field, token type options for Standard API key and Advanced access token, a profile selector and an API mode choice" />
+        </Frame>
       </Step>
       <Step title="Profile ID">
         Required when signing in or with an advanced access token: the website profile to read (Mollie → Settings → Website profiles, pfl_…). Leave blank with an API key.

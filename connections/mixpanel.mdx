@@ -19,18 +19,30 @@ Here are a few things people ask:
 
 All you need are the credentials below. Use a read-only user or key if Mixpanel lets you create one.
 
+<Frame caption="The Mixpanel form in Ledgerbeam.">
+  <img src="/images/connections/forms/mixpanel.webp" alt="The Connect Mixpanel form in Ledgerbeam" />
+</Frame>
+
 <Steps>
   <Step title="Open Mixpanel in Ledgerbeam">
     Go to **Connections**, click **Add connection** and pick **Mixpanel**. Give the connection a name you'll recognise later.
   </Step>
   <Step title="Service account username">
     In Mixpanel, open Organization settings → Service accounts, add a service account with access to this project and copy its username.
+
+    <Frame caption="The dialog Mixpanel shows after you add a service account, with the username and the secret you need to save. Screenshot from Mixpanel's docs.">
+      <img src="/images/connections/providers/mixpanel-1.webp" alt="Mixpanel Add Service Account dialog showing a username with a copy button and a hidden secret with a copy button" />
+    </Frame>
   </Step>
   <Step title="Service account secret">
     Shown once, when the service account is created.
   </Step>
   <Step title="Project ID">
     Project settings → Overview → Project ID.
+
+    <Frame caption="Project settings in Mixpanel, where the Project ID and data residency are listed. Screenshot from Mixpanel's docs.">
+      <img src="/images/connections/providers/mixpanel-2.webp" alt="Mixpanel Project Details table listing name, organization, project ID, data residency, timezone and access URL" />
+    </Frame>
   </Step>
   <Step title="Data residency">
     Pick one of: **US**, **EU**, **India**.

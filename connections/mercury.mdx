@@ -19,12 +19,20 @@ Here are a few things people ask:
 
 All you need is a key from Mercury. If it lets you pick permissions, read-only is plenty.
 
+<Frame caption="The Mercury form in Ledgerbeam.">
+  <img src="/images/connections/forms/mercury.webp" alt="The Connect Mercury form in Ledgerbeam" />
+</Frame>
+
 <Steps>
   <Step title="Open Mercury in Ledgerbeam">
     Go to **Connections**, click **Add connection** and pick **Mercury**. Give the connection a name you'll recognise later.
   </Step>
   <Step title="API token">
     In Mercury go to Settings → Tokens → Create an API token and pick Read Only (no IP allowlist needed). Paste the whole token, including secret-token:. Mercury deletes tokens that go unused for 45 days.
+
+    <Frame caption="The Create an API Token dialog in Mercury, with Read Only among the permission choices. Screenshot from Mercury's API docs.">
+      <img src="/images/connections/providers/mercury-1.webp" alt="Mercury Create an API Token dialog with a nickname field and a permissions dropdown offering Custom, Read and Write, and Read Only" />
+    </Frame>
   </Step>
   <Step title="Test and connect">
     Click **Test connection**. Once it says **Connected**, click **Connect**.

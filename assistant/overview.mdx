@@ -1,6 +1,6 @@
 ---
 title: "The workspace assistant"
-sidebarTitle: "Overview"
+sidebarTitle: "Workspace assistant"
 description: "Ask the assistant to build boards, schedule reports, set alerts, manage your team and more. It proposes each change and waits for you to confirm."
 ---
 
@@ -13,6 +13,10 @@ There's one assistant, in three layouts:
 - **Full page**: click **New Chat** in the sidebar.
 - **Side panel**: click the **Chat** button in the bottom-right corner of any page, or press `⌘ + Shift + L` (`Ctrl + Shift + L` on Windows). Press it again to close.
 - **Floating window**: in the panel, click the layout icon and choose **Floating**. Drag the window by its header to move it.
+
+<Frame caption="The assistant opens beside whatever you are looking at, here a board.">
+  <img src="/images/assistant/panel.webp" alt="The assistant panel open on the right side of a board" />
+</Frame>
 
 In the panel you can switch between **Sidebar**, **Floating** and **Full page** from the layout menu. Drag the sidebar's left edge to make it wider (double-click the edge to reset it). Ledgerbeam remembers your layout, width and position.
 
@@ -66,6 +70,10 @@ When the assistant wants to change something, it shows a card for each change wi
 
 - **Confirm** to make that change, or **Yes, do it** for changes that can't be undone, like deleting a board. Those cards also say "This can't be undone."
 - **Cancel** to drop it.
+
+<Frame caption="Each change shows up as a card with the details. Nothing happens until you confirm it.">
+  <img src="/images/assistant/confirm.webp" alt="Confirmation cards for each change the assistant wants to make" />
+</Frame>
 
 When there are several changes, **Confirm all** runs them in order. Order matters: a widget proposed for a brand-new board needs the board to exist first. If one fails, the rest stop so you can see what went wrong.
 

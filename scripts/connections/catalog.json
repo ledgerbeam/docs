@@ -16134,7 +16134,7 @@
       "Description": ""
      },
      {
-      "Name": "resource_type",
+      "Name": "connection_type",
       "Type": "TEXT",
       "Description": ""
      },
@@ -40199,12 +40199,12 @@
       "Description": ""
      },
      {
-      "Name": "resource_type",
+      "Name": "connection_type",
       "Type": "TEXT",
       "Description": ""
      },
      {
-      "Name": "resource_id",
+      "Name": "connection_id",
       "Type": "TEXT",
       "Description": ""
      },

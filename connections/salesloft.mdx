@@ -19,12 +19,24 @@ Here are a few things people ask:
 
 All you need is a key from Salesloft. If it lets you pick permissions, read-only is plenty.
 
+<Frame caption="The Salesloft form in Ledgerbeam.">
+  <img src="/images/connections/forms/salesloft.webp" alt="The Connect Salesloft form in Ledgerbeam" />
+</Frame>
+
 <Steps>
   <Step title="Open Salesloft in Ledgerbeam">
     Go to **Connections**, click **Add connection** and pick **Salesloft**. Give the connection a name you'll recognise later.
   </Step>
   <Step title="API key">
     In Salesloft open your profile → Your Applications → API Keys → Create New, and tick the read scopes people:read, accounts:read, crm:read, cadences:read, calls:read, emails:read and team:read. An admin's key sees the whole team.
+
+    <Frame caption="The API Keys list in Salesloft, with the Create New button. Screenshot from Salesloft's developer docs.">
+      <img src="/images/connections/providers/salesloft-1.webp" alt="Salesloft API Keys page listing two keys with Edit and Delete buttons and a Create New button in the top right." />
+    </Frame>
+
+    <Frame caption="The New API Key form, where you name the key and pick its scopes. Screenshot from Salesloft's developer docs.">
+      <img src="/images/connections/providers/salesloft-2.webp" alt="Salesloft New API Key form with a Name field and scope groups such as Buyers and companies, CRM, Sales activity, Team administration and Workflows." />
+    </Frame>
   </Step>
   <Step title="Test and connect">
     Click **Test connection**. Once it says **Connected**, click **Connect**.

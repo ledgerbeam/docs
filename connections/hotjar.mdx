@@ -19,12 +19,20 @@ Here are a few things people ask:
 
 You'll need a client ID and secret from Hotjar. Ledgerbeam uses them to fetch short-lived tokens on its own.
 
+<Frame caption="The Hotjar form in Ledgerbeam.">
+  <img src="/images/connections/forms/hotjar.webp" alt="The Connect Hotjar form in Ledgerbeam" />
+</Frame>
+
 <Steps>
   <Step title="Open Hotjar in Ledgerbeam">
     Go to **Connections**, click **Add connection** and pick **Hotjar**. Give the connection a name you'll recognise later.
   </Step>
   <Step title="Client ID">
     In Hotjar (as an admin), open Settings → API, choose the organization, tick only the survey responses scope and click Generate credentials. Needs an Ask Scale plan.
+
+    <Frame caption="The API page in Hotjar settings, where you pick the organization and scope and generate credentials. Screenshot from Hotjar's help center.">
+      <img src="/images/connections/providers/hotjar-1.webp" alt="Hotjar API settings page with organization, credential name and scopes fields, Survey responses selected, and a Generate credentials button." />
+    </Frame>
   </Step>
   <Step title="Client secret">
     Shown with the client ID. Hotjar API keys expire after one year.

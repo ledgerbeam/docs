@@ -13,6 +13,8 @@ connections/overview.mdx, and rebuilds the Connections tab in docs.json.
 Hand-written content lives next to this script:
   extras/<id>.md      extra sections, inserted after "Connect"
   questions.json      {"<id>": ["example question", ...]}
+  images/connections/forms/<id>.webp   a screenshot of the connect form, shown under "Connect"
+  providers.json      screenshots from the provider's own docs, placed in the step they help with
 Pages listed in HAND_WRITTEN are written by hand and never overwritten.
 """
 
@@ -22,6 +24,11 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# Screenshots from each provider's own docs: {"<id>": [{"field", "src", "caption", "alt"}]}.
+# "field" is the form field the image helps with, "sign_in" for the sign-in step, anything else
+# puts it under the form screenshot.
+_ps = os.path.join(HERE, "providers.json")
+PROVIDER_SHOTS = json.load(open(_ps)) if os.path.exists(_ps) else {}
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(ROOT, "connections")
 
@@ -127,7 +134,16 @@ def key_label(app):
     return "Use an API key"
 
 
-def field_step(f, prev=None):
+def provider_frames(shots, pad="    "):
+    """Screenshots from the provider's own docs, as <Frame>s for a step body."""
+    out = []
+    for s in shots:
+        out.append('<Frame caption="%s">\n%s  <img src="%s" alt="%s" />\n%s</Frame>'
+                   % (s["caption"].replace('"', "'"), pad, s["src"], s.get("alt", s["caption"]).replace('"', "'"), pad))
+    return out
+
+
+def field_step(f, prev=None, shots=()):
     label = clean(f["label"])
     body = []
     help_text = clean(f.get("help", ""))
@@ -147,6 +163,7 @@ def field_step(f, prev=None):
             body.append("Paste it into **%s**." % label)
         else:
             body.append("Fill in **%s**." % label)
+    body += provider_frames([s for s in shots if s.get("field") == f["name"]])
     return '  <Step title="%s">\n    %s\n  </Step>' % (label.replace('"', "'"), "\n\n    ".join(body))
 
 
@@ -166,26 +183,29 @@ def connect_section(app):
     fields = app.get("Fields") or []
     sign_in, oauth_only = app["SignIn"], app["OAuthOnly"]
     out = ["## Connect %s" % name, ""]
+    shots = PROVIDER_SHOTS.get(app["ID"], [])
+    field_names = {f["name"] for f in fields}
 
     def sign_in_steps():
         shared = [f for f in fields if not f.get("key_only") and not f.get("encrypted")]
         steps = [open_step(name)]
-        steps += [field_step(f, shared[i - 1] if i else None) for i, f in enumerate(shared)]
+        steps += [field_step(f, shared[i - 1] if i else None, shots) for i, f in enumerate(shared)]
         scope_txt = ""
         if app.get("Scopes"):
             scope_txt = (" Ledgerbeam asks for %s and only ever reads."
                          % ", ".join("`%s`" % s for s in app["Scopes"]))
         steps.append('  <Step title="Sign in">\n'
                      "    Click **Continue with %s** and sign in. %s shows you what Ledgerbeam is asking for.%s "
-                     "Approve it and you'll come straight back to Ledgerbeam with the connection ready.\n  </Step>"
-                     % (name, name, scope_txt))
+                     "Approve it and you'll come straight back to Ledgerbeam with the connection ready.%s\n  </Step>"
+                     % (name, name, scope_txt, "".join("\n\n    " + fr for fr in provider_frames(
+                         [s for s in shots if s.get("field") == "sign_in"]))))
         return "<Steps>\n" + "\n".join(steps) + "\n</Steps>"
 
     def key_steps():
         steps = [open_step(name)]
         if sign_in:
             steps[0] = steps[0].replace("later.", "later. Then switch to **Use an API key**.")
-        steps += [field_step(f, fields[i - 1] if i else None) for i, f in enumerate(fields)]
+        steps += [field_step(f, fields[i - 1] if i else None, shots) for i, f in enumerate(fields)]
         steps.append(test_step())
         return "<Steps>\n" + "\n".join(steps) + "\n</Steps>"
 
@@ -206,6 +226,13 @@ def connect_section(app):
     else:
         out += ["%s doesn't need any credentials. Add it from **Connections** and you're done." % name]
 
+    shot = form_shot(app["ID"], name)
+    loose = [s for s in shots if s.get("field") not in field_names and s.get("field") != "sign_in"]
+    if loose:
+        shot = "\n\n".join(([shot] if shot else []) + provider_frames(loose, ""))
+    if shot:
+        # After the intro line, before the steps.
+        out[4:4] = [shot, ""] if len(out) > 4 else ["", shot]
     if any(f.get("encrypted") for f in fields):
         out += ["", "<Note>Keys, tokens and passwords are encrypted with AES-256 as soon as you save them. "
                 "They're never shown to the AI model.</Note>"]
@@ -213,6 +240,15 @@ def connect_section(app):
         out += ["", "If you get stuck finding a value, %s's own guide walks through it: [%s docs](%s)."
                 % (name, name, app["Docs"])]
     return "\n".join(out)
+
+
+def form_shot(app_id, name):
+    """A screenshot of the app's connect form, if one has been captured into images/connections/forms."""
+    rel = "/images/connections/forms/%s.webp" % app_id
+    if not os.path.exists(ROOT + rel):
+        return ""
+    return ('<Frame caption="The %s form in Ledgerbeam.">\n  <img src="%s" alt="The Connect %s form in Ledgerbeam" />\n</Frame>'
+            % (name, rel, name.replace('"', "'")))
 
 
 def key_intro(app):

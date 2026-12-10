@@ -19,12 +19,24 @@ Here are a few things people ask:
 
 All you need are the credentials below. Use a read-only user or key if Mailgun lets you create one.
 
+<Frame caption="The Mailgun form in Ledgerbeam.">
+  <img src="/images/connections/forms/mailgun.webp" alt="The Connect Mailgun form in Ledgerbeam" />
+</Frame>
+
 <Steps>
   <Step title="Open Mailgun in Ledgerbeam">
     Go to **Connections**, click **Add connection** and pick **Mailgun**. Give the connection a name you'll recognise later.
   </Step>
   <Step title="API key">
     In Mailgun → API Security, create an API key with the read-only Analyst role (shown as "basic" in the API). Only account admins can create keys.
+
+    <Frame caption="The API Keys page in Mailgun, with the Add new key button next to your Mailgun API keys. Screenshot from Mailgun's help center.">
+      <img src="/images/connections/providers/mailgun-1.webp" alt="Mailgun API Keys page listing a verification public key, a webhook signing key and a table of Mailgun API keys with an Add new key button" />
+    </Frame>
+
+    <Frame caption="The New API Key dialog, where you pick the role. Choose Analyst for read-only access. Screenshot from Mailgun's help center.">
+      <img src="/images/connections/providers/mailgun-2.webp" alt="Mailgun New API Key dialog with a description field, a role dropdown and a list explaining the Admin, Developer, Support and Analyst roles" />
+    </Frame>
   </Step>
   <Step title="Sending domain">
     The domain exactly as listed under Sending → Domains.

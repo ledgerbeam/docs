@@ -5,6 +5,16 @@ description: "Connect Ledgerbeam to Claude, ChatGPT, Grok, Codex, Cursor and oth
 
 If you already spend your day in Claude, ChatGPT or a coding agent, you can bring Ledgerbeam along. Connect it once and your agent can look at your data sources, run read-only queries, and build boards, saved queries and alerts for you.
 
+<div className="not-prose my-6 flex flex-wrap items-center gap-3">
+  <img src="/images/agents/logos/claude-badge.svg" alt="Claude" title="Claude" className="h-10 w-10" noZoom />
+  <img src="/images/agents/logos/openai-badge.svg" alt="ChatGPT" title="ChatGPT" className="h-10 w-10" noZoom />
+  <img src="/images/agents/logos/grok-badge.svg" alt="Grok" title="Grok" className="h-10 w-10" noZoom />
+  <img src="/images/agents/logos/meta-badge.svg" alt="Meta Muse" title="Meta Muse" className="h-10 w-10" noZoom />
+  <img src="/images/agents/logos/gemini-badge.svg" alt="Gemini CLI" title="Gemini CLI" className="h-10 w-10" noZoom />
+  <img src="/images/agents/logos/codex-badge.svg" alt="Codex" title="Codex" className="h-10 w-10" noZoom />
+  <img src="/images/agents/logos/cursor-badge.svg" alt="Cursor" title="Cursor" className="h-10 w-10" noZoom />
+</div>
+
 This works through MCP (Model Context Protocol), which most AI apps now support. The address is the same for every app:
 
 ```
@@ -12,6 +22,10 @@ https://api.ledgerbeam.com/mcp
 ```
 
 You'll also find it, with copy buttons and the steps below, on the [AI agents page](https://app.ledgerbeam.com/agents) in Ledgerbeam. You can open it from the chat home too.
+
+<Frame caption="The AI agents page. Pick your app on the left and follow the steps, or copy the prompt and let the agent do it.">
+  <img src="/images/agents/agents-page.webp" alt="The AI agents page in Ledgerbeam, with Claude selected" />
+</Frame>
 
 ## What an agent can do
 
@@ -41,11 +55,12 @@ The steps for each app are below if you'd rather do it by hand.
 
 Every app below signs you in with your Ledgerbeam account. You'll see an approval page that names the app and lets you pick a workspace. Click **Allow access** and you're done.
 
+
 <Tabs>
-  <Tab title="Claude">
+  <Tab title="Claude" icon="/images/agents/logos/claude-badge.svg">
     <Steps>
       <Step title="Add a connector">
-        In Claude, open **Settings**, then **Connectors**, and click **Add custom connector**.
+        Go to [claude.ai/plugins](https://claude.ai/plugins) and click **Add custom connector**.
       </Step>
       <Step title="Paste the address">
         Name it Ledgerbeam and paste `https://api.ledgerbeam.com/mcp`.
@@ -54,8 +69,11 @@ Every app below signs you in with your Ledgerbeam account. You'll see an approva
         Click **Connect**, sign in to Ledgerbeam and approve. Then turn Ledgerbeam on from the tools menu in a chat.
       </Step>
     </Steps>
+    <Frame caption="The approval page Claude opens. It lists what Claude can and can't do before you allow it.">
+      <img src="/images/agents/consent-claude.webp" alt="Ledgerbeam approval page asking to let Claude use Ledgerbeam" />
+    </Frame>
   </Tab>
-  <Tab title="ChatGPT">
+  <Tab title="ChatGPT" icon="/images/agents/logos/openai-badge.svg">
     <Steps>
       <Step title="Turn on Developer mode">
         In ChatGPT, open **Settings**, then **Apps & Connectors**, then **Advanced settings**, and turn on **Developer mode**.
@@ -68,38 +86,62 @@ Every app below signs you in with your Ledgerbeam account. You'll see an approva
       </Step>
     </Steps>
     Developer mode depends on your ChatGPT plan and workspace settings.
+    <Frame caption="The approval page ChatGPT opens. It lists what ChatGPT can and can't do before you allow it.">
+      <img src="/images/agents/consent-chatgpt.webp" alt="Ledgerbeam approval page asking to let ChatGPT use Ledgerbeam" />
+    </Frame>
   </Tab>
-  <Tab title="Claude Code">
+  <Tab title="Claude Code" icon="/images/agents/logos/claude-badge.svg">
     ```bash
     claude mcp add --transport http ledgerbeam https://api.ledgerbeam.com/mcp
     ```
     Then run `/mcp` inside Claude Code, pick **ledgerbeam** and choose **Authenticate**. Your browser opens so you can approve.
+    <Frame>
+      <img src="/images/agents/claude-code.webp" alt="Claude Code setup steps on the AI agents page" />
+    </Frame>
+    <Frame caption="The approval page Claude Code opens. It lists what Claude Code can and can't do before you allow it.">
+      <img src="/images/agents/consent-claude-code.webp" alt="Ledgerbeam approval page asking to let Claude Code use Ledgerbeam" />
+    </Frame>
   </Tab>
-  <Tab title="Codex">
+  <Tab title="Codex" icon="/images/agents/logos/codex-badge.svg">
     ```bash
     codex mcp add ledgerbeam --url https://api.ledgerbeam.com/mcp
     codex mcp login ledgerbeam
     ```
     The login command opens your browser so you can approve.
+    <Frame caption="The approval page Codex opens. It lists what Codex can and can't do before you allow it.">
+      <img src="/images/agents/consent-codex.webp" alt="Ledgerbeam approval page asking to let Codex use Ledgerbeam" />
+    </Frame>
   </Tab>
-  <Tab title="Gemini CLI">
+  <Tab title="Gemini CLI" icon="/images/agents/logos/gemini-badge.svg">
     ```bash
     gemini mcp add --transport http ledgerbeam https://api.ledgerbeam.com/mcp
     ```
     Then run `/mcp auth ledgerbeam` inside Gemini CLI and approve in your browser. The Gemini app doesn't take custom connectors yet.
+    <Frame caption="The approval page Gemini CLI opens. It lists what Gemini CLI can and can't do before you allow it.">
+      <img src="/images/agents/consent-gemini.webp" alt="Ledgerbeam approval page asking to let Gemini CLI use Ledgerbeam" />
+    </Frame>
   </Tab>
-  <Tab title="Grok">
+  <Tab title="Grok" icon="/images/agents/logos/grok-badge.svg">
     Go to grok.com/connectors, click **New Connector**, then **Custom**, and paste `https://api.ledgerbeam.com/mcp`. Sign in to Ledgerbeam when asked and approve.
+    <Frame caption="The approval page Grok opens. It lists what Grok can and can't do before you allow it.">
+      <img src="/images/agents/consent-grok.webp" alt="Ledgerbeam approval page asking to let Grok use Ledgerbeam" />
+    </Frame>
   </Tab>
-  <Tab title="Meta Muse">
+  <Tab title="Meta Muse" icon="/images/agents/logos/meta-badge.svg">
     In Muse, add a custom connector with `https://api.ledgerbeam.com/mcp` and approve when asked. In Muse Code, add a `streamable_http` server named ledgerbeam with the same address in your settings.
+    <Frame caption="The approval page Meta Muse opens. It lists what Meta Muse can and can't do before you allow it.">
+      <img src="/images/agents/consent-muse.webp" alt="Ledgerbeam approval page asking to let Meta Muse use Ledgerbeam" />
+    </Frame>
   </Tab>
-  <Tab title="Cursor">
+  <Tab title="Cursor" icon="/images/agents/logos/cursor-badge.svg">
     Click **Add to Cursor** on the AI agents page, or add this to `~/.cursor/mcp.json`:
     ```json
     { "mcpServers": { "ledgerbeam": { "url": "https://api.ledgerbeam.com/mcp" } } }
     ```
     Cursor asks you to sign in to Ledgerbeam the first time it uses it.
+    <Frame caption="The approval page Cursor opens. It lists what Cursor can and can't do before you allow it.">
+      <img src="/images/agents/consent-cursor.webp" alt="Ledgerbeam approval page asking to let Cursor use Ledgerbeam" />
+    </Frame>
   </Tab>
 </Tabs>
 

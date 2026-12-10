@@ -19,12 +19,20 @@ Here are a few things people ask:
 
 You'll need a client ID and secret from Greenhouse. Ledgerbeam uses them to fetch short-lived tokens on its own.
 
+<Frame caption="The Greenhouse form in Ledgerbeam.">
+  <img src="/images/connections/forms/greenhouse.webp" alt="The Connect Greenhouse form in Ledgerbeam" />
+</Frame>
+
 <Steps>
   <Step title="Open Greenhouse in Ledgerbeam">
     Go to **Connections**, click **Add connection** and pick **Greenhouse**. Give the connection a name you'll recognise later.
   </Step>
   <Step title="Client ID">
     In Greenhouse, open API Credentials → Create new API credentials and choose Harvest V3 (OAuth). Save, then give the credential read scopes for candidates, applications, jobs and offers only. Greenhouse only returns data to site-admin credentials.
+
+    <Frame caption="The API credentials page in Greenhouse's Dev Center, with the Harvest v3 (OAuth) tab and the Create new API credentials button. Screenshot from Greenhouse's support docs.">
+      <img src="/images/connections/providers/greenhouse-1.webp" alt="Greenhouse Dev Center API credentials page showing the Harvest v3 (OAuth) tab, a list of credentials with client IDs, and a highlighted Create new API credentials button." />
+    </Frame>
   </Step>
   <Step title="Client secret">
     Shown with the client ID when the Harvest V3 credentials are created.

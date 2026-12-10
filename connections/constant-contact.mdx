@@ -19,6 +19,10 @@ Here are a few things people ask:
 
 There are two ways in. Signing in with Constant Contact is the quickest. If you'd rather not, or your admin prefers handing out keys, connect with credentials instead. You'll get the same data either way.
 
+<Frame caption="The Constant Contact form in Ledgerbeam.">
+  <img src="/images/connections/forms/constant-contact.webp" alt="The Connect Constant Contact form in Ledgerbeam" />
+</Frame>
+
 <Tabs>
   <Tab title="Sign in with Constant Contact">
 
@@ -46,6 +50,10 @@ There are two ways in. Signing in with Constant Contact is the quickest. If you'
       </Step>
       <Step title="Refresh token">
         Open https://authz.constantcontact.com/oauth2/default/v1/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&response_type=code&state=x&scope=contact_data+campaign_data+offline_access, sign in and allow access, copy the code= value from the page you land on, then run: curl -u CLIENT_ID:CLIENT_SECRET -d grant_type=authorization_code -d code=CODE -d redirect_uri=REDIRECT_URI https://authz.constantcontact.com/oauth2/default/v1/token. Paste the refresh_token from the reply.
+
+        <Frame caption="The Constant Contact permission screen you allow while getting the authorization code. Screenshot from Constant Contact's developer docs.">
+          <img src="/images/connections/providers/constant-contact-1.webp" alt="Constant Contact consent screen asking to allow an application access to campaign_data, account_read and contact_data, with Allow Access and Don't Allow buttons." />
+        </Frame>
       </Step>
       <Step title="Test and connect">
         Click **Test connection**. Once it says **Connected**, click **Connect**.

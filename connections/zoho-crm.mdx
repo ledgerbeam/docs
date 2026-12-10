@@ -19,6 +19,10 @@ Here are a few things people ask:
 
 There are two ways in. Signing in with Zoho CRM is the quickest. If you'd rather not, or your admin prefers handing out keys, connect with credentials instead. You'll get the same data either way.
 
+<Frame caption="The Zoho CRM form in Ledgerbeam.">
+  <img src="/images/connections/forms/zoho-crm.webp" alt="The Connect Zoho CRM form in Ledgerbeam" />
+</Frame>
+
 <Tabs>
   <Tab title="Sign in with Zoho CRM">
 
@@ -50,6 +54,10 @@ There are two ways in. Signing in with Zoho CRM is the quickest. If you'd rather
       </Step>
       <Step title="Client ID">
         Without signing in: at api-console.zoho.com (or your data center's domain) add a Self Client and copy its client ID and secret.
+
+        <Frame caption="The Client Secret tab of a Self Client, where the client ID and secret are listed. Screenshot from Zoho's docs.">
+          <img src="/images/connections/providers/zoho-crm-1.webp" alt="Zoho Self Client window on the Client Secret tab, showing blurred Client ID and Client Secret values with copy icons" />
+        </Frame>
       </Step>
       <Step title="Client secret">
         You'll find it in the same place as the Client ID.
@@ -58,6 +66,10 @@ There are two ways in. Signing in with Zoho CRM is the quickest. If you'd rather
         In the Self Client's Generate Code tab enter the scopes ZohoCRM.modules.READ,ZohoCRM.users.READ, pick 10 minutes, and paste the code. Save within those minutes; Ledgerbeam swaps it for a lasting token.
 
         This one's optional.
+
+        <Frame caption="The Generate Code tab of a Self Client, where you enter scopes, pick a time duration and create a grant code. Screenshot from Zoho's docs.">
+          <img src="/images/connections/providers/zoho-crm-2.webp" alt="Zoho Self Client window on the Generate Code tab with Scope, Time Duration set to 10 minutes, Scope Description and a Create button" />
+        </Frame>
       </Step>
       <Step title="Refresh token">
         Or paste a refresh token instead of a grant code.

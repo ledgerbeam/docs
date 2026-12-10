@@ -19,6 +19,10 @@ Here are a few things people ask:
 
 All you need are the credentials below. Use a read-only user or key if WooCommerce lets you create one.
 
+<Frame caption="The WooCommerce form in Ledgerbeam.">
+  <img src="/images/connections/forms/woocommerce.webp" alt="The Connect WooCommerce form in Ledgerbeam" />
+</Frame>
+
 <Steps>
   <Step title="Open WooCommerce in Ledgerbeam">
     Go to **Connections**, click **Add connection** and pick **WooCommerce**. Give the connection a name you'll recognise later.
@@ -28,9 +32,17 @@ All you need are the credentials below. Use a read-only user or key if WooCommer
   </Step>
   <Step title="Consumer key">
     In WordPress go to WooCommerce → Settings → Advanced → REST API → Add key, and set Permissions to Read.
+
+    <Frame caption="The REST API tab under WooCommerce Settings, Advanced, where you add a key. Screenshot from WooCommerce's docs.">
+      <img src="/images/connections/providers/woocommerce-1.webp" alt="WooCommerce Advanced settings with the REST API tab open, showing an Add key button and a Create an API key button" />
+    </Frame>
   </Step>
   <Step title="Consumer secret">
     Shown once, next to the consumer key.
+
+    <Frame caption="The key details page that shows the consumer key and consumer secret right after you create them. Screenshot from WooCommerce's developer docs.">
+      <img src="/images/connections/providers/woocommerce-2.webp" alt="WooCommerce Key details page with Consumer key and Consumer secret fields, each with a Copy button, the secret blurred out, and a QR code below" />
+    </Frame>
   </Step>
   <Step title="Test and connect">
     Click **Test connection**. Once it says **Connected**, click **Connect**.

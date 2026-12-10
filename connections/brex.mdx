@@ -19,12 +19,20 @@ Here are a few things people ask:
 
 All you need is a key from Brex. If it lets you pick permissions, read-only is plenty.
 
+<Frame caption="The Brex form in Ledgerbeam.">
+  <img src="/images/connections/forms/brex.webp" alt="The Connect Brex form in Ledgerbeam" />
+</Frame>
+
 <Steps>
   <Step title="Open Brex in Ledgerbeam">
     Go to **Connections**, click **Add connection** and pick **Brex**. Give the connection a name you'll recognise later.
   </Step>
   <Step title="User token">
     An account or card admin creates it in the Brex dashboard → Developer → Create token. Tick only read-only scopes: accounts.card.readonly, accounts.cash.readonly, transactions.card.readonly, transactions.cash.readonly, expenses.card.readonly, cards.readonly, users.readonly and transfers.readonly. Tokens stop working after 90 days without use.
+
+    <Frame caption="The Create API token form in the Brex dashboard, where you name the token and set each scope. Screenshot from Brex's docs.">
+      <img src="/images/connections/providers/brex-1.webp" alt="Brex Create API token form with a Token name field and scopes such as Budgets and Card Expenses set to None, Read only or Write" />
+    </Frame>
   </Step>
   <Step title="Test and connect">
     Click **Test connection**. Once it says **Connected**, click **Connect**.

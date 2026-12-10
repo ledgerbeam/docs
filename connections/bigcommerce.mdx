@@ -19,15 +19,27 @@ Here are a few things people ask:
 
 All you need is a key from BigCommerce. If it lets you pick permissions, read-only is plenty.
 
+<Frame caption="The BigCommerce form in Ledgerbeam.">
+  <img src="/images/connections/forms/bigcommerce.webp" alt="The Connect BigCommerce form in Ledgerbeam" />
+</Frame>
+
 <Steps>
   <Step title="Open BigCommerce in Ledgerbeam">
     Go to **Connections**, click **Add connection** and pick **BigCommerce**. Give the connection a name you'll recognise later.
   </Step>
   <Step title="Store hash">
     The part after /stores/ in the API path shown when you create the API account (https://api.bigcommerce.com/stores/&lt;hash&gt;/v3/).
+
+    <Frame caption="The API path shown for a new API account. Your store hash is the part after /stores/. Screenshot from BigCommerce's help center.">
+      <img src="/images/connections/providers/bigcommerce-2.webp" alt="BigCommerce API path field reading https://api.bigcommerce.com/stores/ followed by a blurred store hash and /v3/" />
+    </Frame>
   </Step>
   <Step title="Access token">
     In BigCommerce go to Settings → Store-level API accounts → Create API account, and set Orders, Customers and Products to read-only (leave everything else at None).
+
+    <Frame caption="The OAuth scopes you set when creating a store-level API account, each with None, read-only or modify. Screenshot from BigCommerce's help center.">
+      <img src="/images/connections/providers/bigcommerce-1.webp" alt="BigCommerce OAuth scopes list with None, read-only and modify options for Content, Customers and other resources" />
+    </Frame>
   </Step>
   <Step title="Test and connect">
     Click **Test connection**. Once it says **Connected**, click **Connect**.

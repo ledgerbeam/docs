@@ -1,0 +1,853 @@
+{
+ "activecampaign": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/activecampaign-1.webp",
+   "caption": "The Developer page under Settings, where you copy your API URL and key. Screenshot from ActiveCampaign's docs.",
+   "alt": "ActiveCampaign Settings with Developer selected, showing the API Access box with the URL and Key fields and Copy API Url and Copy API Key buttons",
+   "source": "https://developers.activecampaign.com/reference/authentication"
+  }
+ ],
+ "aircall": [
+  {
+   "field": "api_id",
+   "src": "/images/connections/providers/aircall-1.webp",
+   "caption": "A new API key in the Aircall Dashboard, showing its API ID and API token. Screenshot from Aircall's docs.",
+   "alt": "Aircall Dashboard API Keys page with the New API key panel open, showing the api id and a partly hidden api token",
+   "source": "https://developers.aircall.io/api-references/#basic-auth"
+  }
+ ],
+ "apollo": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/apollo-1.webp",
+   "caption": "The API keys page in Apollo, with the Create new key button. Screenshot from Apollo's docs.",
+   "alt": "Apollo API Developer Portal on the API Keys page with the Create new key button highlighted",
+   "source": "https://docs.apollo.io/docs/create-api-key"
+  },
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/apollo-2.webp",
+   "caption": "The Create new API key dialog, where you can pick APIs or turn on Set as master key. Screenshot from Apollo's docs.",
+   "alt": "Apollo Create new API key dialog with Name, Description, an APIs dropdown and a Set as master key toggle switched on",
+   "source": "https://docs.apollo.io/docs/create-api-key"
+  }
+ ],
+ "asana": [
+  {
+   "field": "token",
+   "src": "/images/connections/providers/asana-1.webp",
+   "caption": "The My apps page in the Asana developer console, with the Create new token button under Personal access tokens. Screenshot from Asana's docs.",
+   "alt": "Asana developer console My apps page showing a Personal access tokens section with a Create new token button",
+   "source": "https://developers.asana.com/docs/personal-access-token"
+  }
+ ],
+ "ashby": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/ashby-1.webp",
+   "caption": "The permissions dialog for an Ashby API key, including the confidential jobs option. Screenshot from Ashby's docs.",
+   "alt": "Ashby Configure API Key Permissions dialog with read and write checkboxes per module and an Allow access to confidential jobs and projects checkbox",
+   "source": "https://developers.ashbyhq.com/docs/authentication"
+  }
+ ],
+ "attio": [
+  {
+   "field": "access_token",
+   "src": "/images/connections/providers/attio-1.webp",
+   "caption": "Creating a new access token under Workspace settings, Developers, with a scope picker for each area. Screenshot from Attio's help center.",
+   "alt": "Attio Settings with Developers selected, showing the New access token form with a Name field and access levels for User Management, Records and other scopes",
+   "source": "https://attio.com/help/reference/apps/generating-an-api-key"
+  }
+ ],
+ "beehiiv": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/beehiiv-1.webp",
+   "caption": "The API Keys section in beehiiv's settings, with the Create New API Key button. Screenshot from beehiiv's help center.",
+   "alt": "beehiiv API Keys section with the Create New API Key button highlighted",
+   "source": "https://www.beehiiv.com/support/article/13091918395799-how-to-access-your-publication-id-or-api-keys"
+  },
+  {
+   "field": "publication_id",
+   "src": "/images/connections/providers/beehiiv-2.webp",
+   "caption": "The Publication ID box on the same API page, with a Copy button next to the V2 ID. Screenshot from beehiiv's help center.",
+   "alt": "beehiiv Publication ID section with a publication picker and an API V2 Publication ID starting with pub_ and a highlighted Copy button",
+   "source": "https://www.beehiiv.com/support/article/13091918395799-how-to-access-your-publication-id-or-api-keys"
+  }
+ ],
+ "bigcommerce": [
+  {
+   "field": "access_token",
+   "src": "/images/connections/providers/bigcommerce-1.webp",
+   "caption": "The OAuth scopes you set when creating a store-level API account, each with None, read-only or modify. Screenshot from BigCommerce's help center.",
+   "alt": "BigCommerce OAuth scopes list with None, read-only and modify options for Content, Customers and other resources",
+   "source": "https://support.bigcommerce.com/s/article/Store-API-Accounts"
+  },
+  {
+   "field": "store_hash",
+   "src": "/images/connections/providers/bigcommerce-2.webp",
+   "caption": "The API path shown for a new API account. Your store hash is the part after /stores/. Screenshot from BigCommerce's help center.",
+   "alt": "BigCommerce API path field reading https://api.bigcommerce.com/stores/ followed by a blurred store hash and /v3/",
+   "source": "https://support.bigcommerce.com/s/article/Store-API-Accounts"
+  }
+ ],
+ "brevo": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/brevo-1.webp",
+   "caption": "The API keys tab under SMTP & API in Brevo, with the Generate API key button. Screenshot from Brevo's help center.",
+   "alt": "Brevo SMTP & API page on the API keys & MCP tab with the Generate API key button highlighted above a list of keys",
+   "source": "https://help.brevo.com/hc/en-us/articles/209467485-Create-and-manage-your-API-keys"
+  }
+ ],
+ "brex": [
+  {
+   "field": "api_token",
+   "src": "/images/connections/providers/brex-1.webp",
+   "caption": "The Create API token form in the Brex dashboard, where you name the token and set each scope. Screenshot from Brex's docs.",
+   "alt": "Brex Create API token form with a Token name field and scopes such as Budgets and Card Expenses set to None, Read only or Write",
+   "source": "https://developer.brex.com/guides/authentication"
+  }
+ ],
+ "cal-com": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/cal-com-1.webp",
+   "caption": "The API keys page in Cal.com settings, with the New API key button. Screenshot from Cal.com's docs.",
+   "alt": "Cal.com settings on the API keys page listing two keys and a New API key button",
+   "source": "https://cal.com/docs/api-reference/v2/introduction"
+  }
+ ],
+ "chargebee": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/chargebee-1.webp",
+   "caption": "The Create an API Key dialog in Chargebee, where you pick Read-Only Key. Screenshot from Chargebee's docs.",
+   "alt": "Chargebee's Create an API Key dialog listing Publishable Key, Full-Access Key and Read-Only Key options.",
+   "source": "https://www.chargebee.com/docs/billing/2.0/site-configuration/api_keys"
+  }
+ ],
+ "clickup": [
+  {
+   "field": "sign_in",
+   "src": "/images/connections/providers/clickup-1.webp",
+   "caption": "The ClickUp screen where you choose which Workspaces to connect when you sign in. Screenshot from ClickUp's developer docs.",
+   "alt": "ClickUp's Connect ClickUp page asking which Workspaces to connect with an app, with a Connect button at the bottom.",
+   "source": "https://developer.clickup.com/docs/authentication"
+  }
+ ],
+ "clockify": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/clockify-1.webp",
+   "caption": "The Advanced tab of your Clockify preferences, with the Manage API keys link. Screenshot from Clockify's help center.",
+   "alt": "Clockify Preferences page on the Advanced tab, showing an API section with a Manage API keys link.",
+   "source": "https://clockify.me/help/administration/api-webhook-settings"
+  }
+ ],
+ "close": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/close-1.webp",
+   "caption": "The API Keys tab under Settings, Developer in Close, with the New API key button. Screenshot from Close's help center.",
+   "alt": "Close Developer settings on the API Keys tab, listing two keys and a New API key button.",
+   "source": "https://help.close.com/integrations/api-keys-oauth"
+  }
+ ],
+ "constant-contact": [
+  {
+   "field": "refresh_token",
+   "src": "/images/connections/providers/constant-contact-1.webp",
+   "caption": "The Constant Contact permission screen you allow while getting the authorization code. Screenshot from Constant Contact's developer docs.",
+   "alt": "Constant Contact consent screen asking to allow an application access to campaign_data, account_read and contact_data, with Allow Access and Don't Allow buttons.",
+   "source": "https://developer.constantcontact.com/api_guide/server_flow.html"
+  }
+ ],
+ "copper": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/copper-1.webp",
+   "caption": "The API Keys page in Copper's settings, with the Generate API Key button. Screenshot from Copper's help center.",
+   "alt": "Copper Settings page open on Integrations, API Keys, showing a table of keys with blurred values and a Generate API Key button.",
+   "source": "https://support.copper.com/en/articles/8823347-generating-an-api-key"
+  }
+ ],
+ "crisp": [
+  {
+   "field": "website_id",
+   "src": "/images/connections/providers/crisp-1.webp",
+   "caption": "Where to find the Website ID in Crisp's workspace settings. Screenshot from Crisp's help center.",
+   "alt": "Crisp settings open on Workspace, Setup and Integrations, with arrows pointing to the Website ID field and its Copy button.",
+   "source": "https://help.crisp.chat/en/article/how-to-find-your-crisp-website-id-1ylqx1s/"
+  }
+ ],
+ "customer-io": [
+  {
+   "field": "app_api_key",
+   "src": "/images/connections/providers/customer-io-1.webp",
+   "caption": "The API Credentials page in Customer.io, with the Create API key button. Screenshot from Customer.io's docs.",
+   "alt": "Customer.io Manage API credentials page on the API keys tab, listing public keys and a Create API key button.",
+   "source": "https://docs.customer.io/accounts/settings/managing-credentials/"
+  },
+  {
+   "field": "app_api_key",
+   "src": "/images/connections/providers/customer-io-2.webp",
+   "caption": "Choosing a Private API key when you create a key in Customer.io. Screenshot from Customer.io's docs.",
+   "alt": "Customer.io Create API key dialog at the key type step, offering Public API key, Private API key and Track site ID plus key.",
+   "source": "https://docs.customer.io/accounts/settings/managing-credentials/"
+  }
+ ],
+ "dialpad": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/dialpad-1.webp",
+   "caption": "The API Keys item under Authentication in Dialpad's admin settings. Screenshot from Dialpad's developer docs.",
+   "alt": "Dialpad admin settings sidebar with Authentication expanded and API Keys highlighted.",
+   "source": "https://developers.dialpad.com/docs/api-key-generation"
+  }
+ ],
+ "drip": [
+  {
+   "field": "api_token",
+   "src": "/images/connections/providers/drip-1.webp",
+   "caption": "Your Drip user settings page, where the API Token field sits. Screenshot from Drip's help center.",
+   "alt": "Drip User Info settings page with email, name and time zone fields, an API Token field and a Generate a New API Token button.",
+   "source": "https://help.drip.com/hc/en-us/articles/4424702533645-Set-Up-Your-Drip-Account"
+  }
+ ],
+ "ebay": [
+  {
+   "field": "app_id",
+   "src": "/images/connections/providers/ebay-1.webp",
+   "caption": "Where the App ID and Cert ID show on eBay's Application Keys page (a Sandbox keyset here; use Production). Screenshot from eBay's developer docs.",
+   "alt": "eBay Application Keys box for a Sandbox keyset showing App ID (Client ID), Dev ID and Cert ID (Client Secret) with values blurred.",
+   "source": "https://developer.ebay.com/api-docs/static/oauth-credentials.html"
+  }
+ ],
+ "elasticsearch": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/elasticsearch-1.webp",
+   "caption": "The Create API key panel in Kibana, where you set the key's privileges. Screenshot from Elastic's docs.",
+   "alt": "Kibana Create API key flyout with a name field, User API key type selected, a role descriptor editor and an expiration setting.",
+   "source": "https://www.elastic.co/docs/deploy-manage/api-keys/elasticsearch-api-keys"
+  }
+ ],
+ "etsy": [
+  {
+   "field": "refresh_token",
+   "src": "/images/connections/providers/etsy-1.webp",
+   "caption": "The Etsy page where you grant your app access to your shop. Screenshot from Etsy's developer docs.",
+   "alt": "Etsy page titled An application would like to connect to your account, listing requested permissions with Grant access and Refuse access buttons.",
+   "source": "https://developers.etsy.com/documentation/essentials/authentication/"
+  }
+ ],
+ "fathom": [
+  {
+   "field": "token",
+   "src": "/images/connections/providers/fathom-1.webp",
+   "caption": "The Create API key form in Fathom, where you name the key and pick its access level. Screenshot from Fathom's docs.",
+   "alt": "Fathom's Create API key form with a Name field, access options Full access, Read all sites, Read some sites and Manage some sites, a site picker and a Create key button.",
+   "source": "https://usefathom.com/docs/features/api"
+  }
+ ],
+ "flutterwave": [
+  {
+   "field": "secret_key",
+   "src": "/images/connections/providers/flutterwave-1.webp",
+   "caption": "The API keys page under Settings in the Flutterwave dashboard, with the public, secret and encryption keys. Screenshot from Flutterwave's docs.",
+   "alt": "Flutterwave dashboard Settings page with API keys highlighted under Developers in the sidebar, showing redacted Public key, Secret key and Encryption key fields with Copy buttons.",
+   "source": "https://developer.flutterwave.com/docs/authentication"
+  }
+ ],
+ "freshbooks": [
+  {
+   "field": "client_id",
+   "src": "/images/connections/providers/freshbooks-1.webp",
+   "caption": "The Create Application form in the FreshBooks developer portal, where you add scopes and redirect URIs. Screenshot from FreshBooks' help center.",
+   "alt": "FreshBooks Create Application form with fields for application name, type, description, website URL, settings URL, scopes and redirect URIs.",
+   "source": "https://support.freshbooks.com/hc/en-us/articles/225004467-What-is-FreshBooks-API-and-how-can-I-connect-to-it"
+  }
+ ],
+ "freshdesk": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/freshdesk-1.webp",
+   "caption": "Your Freshdesk profile settings, with the View API Key button on the right. Screenshot from Freshdesk's help center.",
+   "alt": "Freshdesk My Profile Settings page showing profile details, time zone and language settings, and a View API Key button in the right column.",
+   "source": "https://support.freshdesk.com/support/solutions/articles/215517-how-to-find-your-api-key"
+  }
+ ],
+ "front": [
+  {
+   "field": "api_token",
+   "src": "/images/connections/providers/front-1.webp",
+   "caption": "The Developers page in Front's company settings, with the API Tokens tab next to All apps. Screenshot from Front's help center.",
+   "alt": "Front Developers settings page with All apps and API Tokens tabs, a search box, a Create app button and a list of apps.",
+   "source": "https://help.front.com/en/articles/2117"
+  }
+ ],
+ "fullstory": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/fullstory-1.webp",
+   "caption": "The API Keys list in FullStory settings, with each key's permission level and a Create key button. Screenshot from FullStory's help center.",
+   "alt": "FullStory API Keys page listing keys with their names, permission levels (Admin, Standard, Architect), creators and suffixes, and a Create key button.",
+   "source": "https://help.fullstory.com/hc/en-us/articles/360052021773-Managing-API-Keys"
+  }
+ ],
+ "greenhouse": [
+  {
+   "field": "client_id",
+   "src": "/images/connections/providers/greenhouse-1.webp",
+   "caption": "The API credentials page in Greenhouse's Dev Center, with the Harvest v3 (OAuth) tab and the Create new API credentials button. Screenshot from Greenhouse's support docs.",
+   "alt": "Greenhouse Dev Center API credentials page showing the Harvest v3 (OAuth) tab, a list of credentials with client IDs, and a highlighted Create new API credentials button.",
+   "source": "https://support.greenhouse.io/hc/en-us/articles/5888163769883-Create-Harvest-API-credentials-for-an-integration"
+  }
+ ],
+ "gumroad": [
+  {
+   "field": "access_token",
+   "src": "/images/connections/providers/gumroad-1.webp",
+   "caption": "The form for creating an application in Gumroad's advanced settings. Screenshot from Gumroad's help center.",
+   "alt": "Gumroad Create application form with fields for application icon, name and redirect URI, and a Create application button.",
+   "source": "https://gumroad.com/help/article/280-create-application-api"
+  },
+  {
+   "field": "access_token",
+   "src": "/images/connections/providers/gumroad-2.webp",
+   "caption": "An application in Gumroad with the Generate access token button. Screenshot from Gumroad's help center.",
+   "alt": "Gumroad application details with redacted application ID and secret, and Update application and Generate access token buttons.",
+   "source": "https://gumroad.com/help/article/280-create-application-api"
+  }
+ ],
+ "help-scout": [
+  {
+   "field": "app_id",
+   "src": "/images/connections/providers/help-scout-1.webp",
+   "caption": "An app under My Apps in Help Scout, showing where the App ID and App Secret appear. Screenshot from Help Scout's developer docs, with the values blurred.",
+   "alt": "Help Scout My Apps page with an expanded app showing App ID and App Secret fields, app name and redirection URL.",
+   "source": "https://developer.helpscout.com/mailbox-api/overview/authentication/"
+  }
+ ],
+ "hotjar": [
+  {
+   "field": "client_id",
+   "src": "/images/connections/providers/hotjar-1.webp",
+   "caption": "The API page in Hotjar settings, where you pick the organization and scope and generate credentials. Screenshot from Hotjar's help center.",
+   "alt": "Hotjar API settings page with organization, credential name and scopes fields, Survey responses selected, and a Generate credentials button.",
+   "source": "https://help.hotjar.com/hc/en-us/articles/36819965653009-How-to-Set-Up-the-Hotjar-API"
+  }
+ ],
+ "hubspot": [
+  {
+   "field": "access_token",
+   "src": "/images/connections/providers/hubspot-1.webp",
+   "caption": "The Service Keys page under Development in HubSpot, with the Create service key button. Screenshot from HubSpot's developer docs.",
+   "alt": "HubSpot Development menu with Keys > Service Keys selected and an arrow pointing to the Create service key button.",
+   "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/account-service-keys"
+  },
+  {
+   "field": "access_token",
+   "src": "/images/connections/providers/hubspot-2.webp",
+   "caption": "A service key's details page in HubSpot, where you can show or copy the key and see its scopes. Screenshot from HubSpot's developer docs.",
+   "alt": "HubSpot service key details with a hidden key and Show and Copy links, automatic rotation settings and the key's scopes.",
+   "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/account-service-keys"
+  }
+ ],
+ "intercom": [
+  {
+   "field": "access_token",
+   "src": "/images/connections/providers/intercom-1.webp",
+   "caption": "The Authentication page of an app in Intercom's Developer Hub, where the access token is shown. Screenshot from Intercom's developer docs.",
+   "alt": "Intercom Developer Hub app with Configure > Authentication selected and a blurred access token under Access token.",
+   "source": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication"
+  }
+ ],
+ "iterable": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/iterable-1.webp",
+   "caption": "The dialog Iterable shows after you create an API key, with a button to copy it. Screenshot from Iterable's support center.",
+   "alt": "Iterable Copy your new API key dialog with a hidden key and a Copy button.",
+   "source": "https://support.iterable.com/hc/en-us/articles/360043464871-API-Keys"
+  }
+ ],
+ "jotform": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/jotform-1.webp",
+   "caption": "The API page in Jotform account settings, with the Create New Key button. Screenshot from Jotform's help docs.",
+   "alt": "Jotform account API page listing API keys with redacted values and an arrow pointing to Create New Key.",
+   "source": "https://www.jotform.com/help/253-how-to-create-a-jotform-api-key/"
+  },
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/jotform-2.webp",
+   "caption": "Setting a new Jotform API key's permissions to Read Access. Screenshot from Jotform's help docs.",
+   "alt": "Jotform API keys list with a new key's Permissions dropdown open showing Read Access and Full Access.",
+   "source": "https://www.jotform.com/help/253-how-to-create-a-jotform-api-key/"
+  }
+ ],
+ "keap": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/keap-2.webp",
+   "caption": "Naming a new personal access token in Keap. Screenshot from Keap's help center.",
+   "alt": "Keap Generate new Token dialog with a Name field and a Create button.",
+   "source": "https://learn.thryv.com/hc/en-us/articles/37300861156749-Create-API-Keys-for-Third-Party-Integrations"
+  }
+ ],
+ "kit": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/kit-1.webp",
+   "caption": "The Developer page in Kit settings, with Add a new key under V4 Keys. Screenshot from Kit's help center.",
+   "alt": "Kit Settings > Developer page showing API keys, an Add a new key button under V4 Keys, and the legacy V3 key below.",
+   "source": "https://help.kit.com/en/articles/9902901-kit-api-overview"
+  }
+ ],
+ "klaviyo": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/klaviyo-1.webp",
+   "caption": "The API keys page in Klaviyo settings, with the Create Private API Key button. Screenshot from Klaviyo's help center.",
+   "alt": "Klaviyo API Keys page with a public key section and a Private API Keys list with a Create Private API Key button.",
+   "source": "https://help.klaviyo.com/hc/en-us/articles/7423954176283"
+  },
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/klaviyo-2.webp",
+   "caption": "Creating a private API key in Klaviyo with Read-Only access. Screenshot from Klaviyo's help center.",
+   "alt": "Klaviyo Create Private API Key form with Read-Only Key selected and every scope set to Read Access.",
+   "source": "https://help.klaviyo.com/hc/en-us/articles/7423954176283"
+  }
+ ],
+ "lemon-squeezy": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/lemon-squeezy-1.webp",
+   "caption": "The API page in Lemon Squeezy settings, where the + button creates a new key. Screenshot from Lemon Squeezy's docs.",
+   "alt": "Lemon Squeezy Settings > API page with an arrow pointing to the + button next to API keys.",
+   "source": "https://docs.lemonsqueezy.com/guides/developer-guide/getting-started"
+  }
+ ],
+ "lever": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/lever-1.webp",
+   "caption": "The Lever API credentials section, with the Generate New Key button. Screenshot from Lever's help center.",
+   "alt": "Lever API credentials section with a Generate New Key button and an empty list of keys.",
+   "source": "https://help.lever.co/s/article/Generating-and-using-API-credentials"
+  }
+ ],
+ "livechat": [
+  {
+   "field": "token",
+   "src": "/images/connections/providers/livechat-1.webp",
+   "caption": "The dialog for creating a personal access token, where you name it and pick its scopes. Screenshot from LiveChat's developer docs.",
+   "alt": "Text Developer Console dialog titled Creating new Personal Access Token with a name field, a selected scope and a Create token button",
+   "source": "https://platform.text.com/docs/authorization/personal-access-tokens"
+  }
+ ],
+ "mailerlite": [
+  {
+   "field": "api_token",
+   "src": "/images/connections/providers/mailerlite-1.webp",
+   "caption": "Integrations in MailerLite, where the API option lives. Screenshot from MailerLite's help center.",
+   "alt": "MailerLite Integrations page with the API, E-commerce API and Webhooks options, each with a Use button",
+   "source": "https://www.mailerlite.com/help/where-to-find-the-mailerlite-api-key-groupid-and-documentation"
+  },
+  {
+   "field": "api_token",
+   "src": "/images/connections/providers/mailerlite-2.webp",
+   "caption": "The Developer API page with the Generate new token button. Screenshot from MailerLite's help center.",
+   "alt": "MailerLite Developer API page showing no tokens yet and a highlighted Generate new token button",
+   "source": "https://www.mailerlite.com/help/where-to-find-the-mailerlite-api-key-groupid-and-documentation"
+  }
+ ],
+ "mailgun": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/mailgun-1.webp",
+   "caption": "The API Keys page in Mailgun, with the Add new key button next to your Mailgun API keys. Screenshot from Mailgun's help center.",
+   "alt": "Mailgun API Keys page listing a verification public key, a webhook signing key and a table of Mailgun API keys with an Add new key button",
+   "source": "https://help.mailgun.com/hc/en-us/articles/203380100-Where-can-I-find-my-API-keys-and-SMTP-credentials"
+  },
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/mailgun-2.webp",
+   "caption": "The New API Key dialog, where you pick the role. Choose Analyst for read-only access. Screenshot from Mailgun's help center.",
+   "alt": "Mailgun New API Key dialog with a description field, a role dropdown and a list explaining the Admin, Developer, Support and Analyst roles",
+   "source": "https://help.mailgun.com/hc/en-us/articles/203380100-Where-can-I-find-my-API-keys-and-SMTP-credentials"
+  }
+ ],
+ "matomo": [
+  {
+   "field": "token",
+   "src": "/images/connections/providers/matomo-1.webp",
+   "caption": "Creating an auth token in Matomo, including the token access level. Screenshot from Matomo's FAQ.",
+   "alt": "Matomo Auth tokens form with a description field, an only allow secure requests option and a token access level dropdown listing Inherit user access, View, Write, Admin and Superuser",
+   "source": "https://matomo.org/faq/general/faq_114/"
+  }
+ ],
+ "mercury": [
+  {
+   "field": "api_token",
+   "src": "/images/connections/providers/mercury-1.webp",
+   "caption": "The Create an API Token dialog in Mercury, with Read Only among the permission choices. Screenshot from Mercury's API docs.",
+   "alt": "Mercury Create an API Token dialog with a nickname field and a permissions dropdown offering Custom, Read and Write, and Read Only",
+   "source": "https://docs.mercury.com/docs/getting-started"
+  }
+ ],
+ "mixpanel": [
+  {
+   "field": "username",
+   "src": "/images/connections/providers/mixpanel-1.webp",
+   "caption": "The dialog Mixpanel shows after you add a service account, with the username and the secret you need to save. Screenshot from Mixpanel's docs.",
+   "alt": "Mixpanel Add Service Account dialog showing a username with a copy button and a hidden secret with a copy button",
+   "source": "https://docs.mixpanel.com/reference/service-accounts"
+  },
+  {
+   "field": "project_id",
+   "src": "/images/connections/providers/mixpanel-2.webp",
+   "caption": "Project settings in Mixpanel, where the Project ID and data residency are listed. Screenshot from Mixpanel's docs.",
+   "alt": "Mixpanel Project Details table listing name, organization, project ID, data residency, timezone and access URL",
+   "source": "https://docs.mixpanel.com/docs/orgs-and-projects/managing-projects"
+  }
+ ],
+ "mollie": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/mollie-1.webp",
+   "caption": "Creating a key under Developers, then API keys in Mollie, where you choose between a standard API key and an advanced access token. Screenshot from Mollie's help center.",
+   "alt": "Mollie Create API key page with a description field, token type options for Standard API key and Advanced access token, a profile selector and an API mode choice",
+   "source": "https://help.mollie.com/hc/en-us/articles/360023732273-What-is-an-API-key"
+  }
+ ],
+ "monday": [
+  {
+   "field": "token",
+   "src": "/images/connections/providers/monday-1.webp",
+   "caption": "The API token page in the monday.com Developer Center, with the Show and Copy buttons. Screenshot from monday.com's developer docs.",
+   "alt": "monday Developer Center with API token selected in the sidebar and a hidden token with Regenerate, Copy and Show buttons",
+   "source": "https://developer.monday.com/api-reference/docs/authentication"
+  }
+ ],
+ "mono": [
+  {
+   "field": "secret_key",
+   "src": "/images/connections/providers/mono-1.webp",
+   "caption": "An app's page in the Mono dashboard, where the public and secret keys are listed under App Keys. Screenshot from Mono's help center.",
+   "alt": "Mono dashboard app page with the Developers tab open and App Keys showing a hidden public key and secret key, each with a copy button",
+   "source": "https://support.mono.co/en/articles/7066615-what-are-public-and-secret-keys"
+  }
+ ],
+ "omnisend": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/omnisend-1.webp",
+   "caption": "Store settings, then API in Omnisend, with the Create API key button. Screenshot from Omnisend's help center.",
+   "alt": "Omnisend Store settings with numbered arrows pointing to the settings icon, the API menu item and the Create API key button on the API keys tab",
+   "source": "https://support.omnisend.com/en/articles/1061890-generate-an-api-key-in-omnisend"
+  },
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/omnisend-2.webp",
+   "caption": "Naming a new API key and choosing its permissions. Screenshot from Omnisend's help center.",
+   "alt": "Omnisend Create API key page with a name field and permission checkboxes for campaigns, contacts, orders, products, carts, events and brands",
+   "source": "https://support.omnisend.com/en/articles/1061890-generate-an-api-key-in-omnisend"
+  }
+ ],
+ "outreach": [
+  {
+   "field": "client_id",
+   "src": "/images/connections/providers/outreach-1.webp",
+   "caption": "The API access tab of an app in the Outreach Developer Portal, showing the OAuth application ID, secret, callback URL and scopes. Screenshot from Outreach's developer docs.",
+   "alt": "Outreach Development portal app page on Outreach API access, with OAuth Application ID and Application secret fields, a callback URL and an API scopes list",
+   "source": "https://developers.outreach.io/api/oauth"
+  }
+ ],
+ "paystack": [
+  {
+   "field": "secret_key",
+   "src": "/images/connections/providers/paystack-1.webp",
+   "caption": "The API Keys & Webhooks tab in Paystack settings, with the live secret key at the top. Screenshot from Paystack's help center.",
+   "alt": "Paystack Settings page on the API Keys & Webhooks tab showing the Live Mode API configuration with a hidden Live Secret Key field and a Generate new secret key link.",
+   "source": "https://support.paystack.com/en/articles/2123458"
+  }
+ ],
+ "persona": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/persona-1.webp",
+   "caption": "The API Keys page in the Persona Dashboard, opened from API in the sidebar. Screenshot from Persona's docs.",
+   "alt": "Persona Dashboard with the API menu open on API Keys, showing a list of keys with a hidden value, a Copy button and a Create API key button.",
+   "source": "https://docs.withpersona.com/api-keys"
+  }
+ ],
+ "personio": [
+  {
+   "field": "client_id",
+   "src": "/images/connections/providers/personio-1.webp",
+   "caption": "A custom integration in Personio, where you pick read access for each area before copying the credentials from the API credentials tab. Screenshot from Personio's help center.",
+   "alt": "Personio custom integration page on the Access rights tab, listing areas like Employees, Attendances and Time Off with Read and Write checkboxes, next to an API credentials tab.",
+   "source": "https://support.personio.de/hc/en-us/articles/4404623630993-Generate-and-manage-API-credentials"
+  }
+ ],
+ "pipedrive": [
+  {
+   "field": "api_token",
+   "src": "/images/connections/providers/pipedrive-1.webp",
+   "caption": "The API tab under Personal preferences in Pipedrive, where your personal API token lives. Screenshot from Pipedrive's knowledge base.",
+   "alt": "Pipedrive Personal preferences page on the API tab showing a blurred personal API token with Copy and Generate new token buttons.",
+   "source": "https://support.pipedrive.com/en/article/how-can-i-find-my-personal-api-key"
+  }
+ ],
+ "posthog": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/posthog-1.webp",
+   "caption": "The Personal API keys section in PostHog settings, with the Create personal API key button. Screenshot from PostHog's docs.",
+   "alt": "PostHog Personal API keys settings section with a Create personal API key button above an empty list of keys.",
+   "source": "https://posthog.com/docs/api/personal-api-keys"
+  }
+ ],
+ "postmark": [
+  {
+   "field": "server_token",
+   "src": "/images/connections/providers/postmark-1.webp",
+   "caption": "The API Tokens tab inside a Postmark server, showing the Server API token. Screenshot from Postmark's docs.",
+   "alt": "Postmark server page on the API Tokens tab showing a sample Server API token and a Generate another token button.",
+   "source": "https://postmarkapp.com/developer/get-started"
+  }
+ ],
+ "razorpay": [
+  {
+   "field": "key_id",
+   "src": "/images/connections/providers/razorpay-1.webp",
+   "caption": "The API Keys tab in the Razorpay Dashboard, listing the live Key ID. Screenshot from Razorpay's docs.",
+   "alt": "Razorpay Dashboard API Keys tab with a blurred Key Id, its created date, expiry and a Regenerate Live Key button.",
+   "source": "https://razorpay.com/docs/payments/dashboard/account-settings/api-keys/"
+  }
+ ],
+ "recurly": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/recurly-1.webp",
+   "caption": "The Add Private API Key form in Recurly's API Credentials. Screenshot from Recurly's docs.",
+   "alt": "Recurly Add Private API Key form with a key name field, a Read-Only checkbox, notes and a Save Changes button.",
+   "source": "https://docs.recurly.com/recurly-subscriptions/docs/api-keys"
+  }
+ ],
+ "resend": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/resend-1.webp",
+   "caption": "The API Keys page in Resend, showing each key's permission and the Create API Key button. Screenshot from Resend's docs.",
+   "alt": "Resend API Keys page listing Staging, Production and Development keys with truncated tokens, Full access permission and a Create API Key button.",
+   "source": "https://resend.com/docs/dashboard/api-keys/introduction"
+  }
+ ],
+ "salesloft": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/salesloft-1.webp",
+   "caption": "The API Keys list in Salesloft, with the Create New button. Screenshot from Salesloft's developer docs.",
+   "alt": "Salesloft API Keys page listing two keys with Edit and Delete buttons and a Create New button in the top right.",
+   "source": "https://developers.salesloft.com/docs/platform/api-basics/api-key-authentication/"
+  },
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/salesloft-2.webp",
+   "caption": "The New API Key form, where you name the key and pick its scopes. Screenshot from Salesloft's developer docs.",
+   "alt": "Salesloft New API Key form with a Name field and scope groups such as Buyers and companies, CRM, Sales activity, Team administration and Workflows.",
+   "source": "https://developers.salesloft.com/docs/platform/api-basics/api-key-authentication/"
+  }
+ ],
+ "sentry": [
+  {
+   "field": "auth_token",
+   "src": "/images/connections/providers/sentry-1.webp",
+   "caption": "Personal Tokens under Account Settings in Sentry, with the Create New Token button. Screenshot from Sentry's docs.",
+   "alt": "Sentry Account Settings with Personal Tokens selected under Developer Settings, showing one masked token and a Create New Token button.",
+   "source": "https://docs.sentry.io/account/auth-tokens/"
+  },
+  {
+   "field": "auth_token",
+   "src": "/images/connections/providers/sentry-2.webp",
+   "caption": "The Create New Personal Token form, where you set each permission. Screenshot from Sentry's docs.",
+   "alt": "Sentry Create New Personal Token form with a Name field and permission dropdowns for Project, Team, Release, Issue and Event, Organization and others.",
+   "source": "https://docs.sentry.io/account/auth-tokens/"
+  }
+ ],
+ "shipstation": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/shipstation-1.webp",
+   "caption": "The dialog ShipStation shows once you generate a key, with copy buttons for the API key and secret. Screenshot from ShipStation's help center.",
+   "alt": "ShipStation API Key Created dialog with redacted API Key and Secret Key values and copy buttons highlighted.",
+   "source": "https://help.shipstation.com/hc/en-us/articles/360025856212-ShipStation-API"
+  }
+ ],
+ "smartsheet": [
+  {
+   "field": "token",
+   "src": "/images/connections/providers/smartsheet-1.webp",
+   "caption": "API Access in Smartsheet's Personal Settings, with the Generate new access token button. Screenshot from Smartsheet's help center.",
+   "alt": "Smartsheet Personal Settings window with API Access selected in the sidebar and a Generate new access token button highlighted.",
+   "source": "https://help.smartsheet.com/articles/2482389-generate-API-key"
+  }
+ ],
+ "square": [
+  {
+   "field": "personal_token",
+   "src": "/images/connections/providers/square-1.webp",
+   "caption": "The Credentials page of an app in the Square Developer Console, showing the access token. Switch to Production for a live account. Screenshot from Square's developer docs.",
+   "alt": "Square Developer Console Credentials page with Sandbox and Production tabs, a Sandbox Application ID and a Sandbox Access token field.",
+   "source": "https://developer.squareup.com/docs/build-basics/access-tokens"
+  }
+ ],
+ "tally": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/tally-1.webp",
+   "caption": "The API keys tab in Tally's settings, with the Create API key button. Screenshot from Tally's developer docs.",
+   "alt": "Tally Settings page with the API keys tab selected and a Create API key button.",
+   "source": "https://developers.tally.so/api-reference/api-keys"
+  },
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/tally-2.webp",
+   "caption": "Naming a new API key in Tally before creating it. Screenshot from Tally's developer docs.",
+   "alt": "Tally Create API key dialog with a Name field and a Create button.",
+   "source": "https://developers.tally.so/api-reference/api-keys"
+  }
+ ],
+ "teamtailor": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/teamtailor-1.webp",
+   "caption": "The New API key form in Teamtailor, where you choose the API scope and permissions. Screenshot from Teamtailor's help center.",
+   "alt": "Teamtailor New API key form with Name, Description, Expiry date, an API scope selector and Read and Write permission checkboxes.",
+   "source": "https://support.teamtailor.com/en/articles/5963369-use-our-teamtailor-api"
+  }
+ ],
+ "trello": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/trello-1.webp",
+   "caption": "The API key page of a Power-Up in Trello's admin portal, with the Generate a new API key button. Screenshot from Atlassian's Trello developer docs.",
+   "alt": "Trello Power-Up admin page with API key selected in the sidebar and buttons to use an existing API key or generate a new one.",
+   "source": "https://developer.atlassian.com/cloud/trello/guides/power-ups/managing-apps/"
+  },
+  {
+   "field": "token",
+   "src": "/images/connections/providers/trello-2.webp",
+   "caption": "The screen Trello shows when you authorize a token for your key. Screenshot from Atlassian's Trello support docs.",
+   "alt": "Trello authorization page asking whether to give My Power-Up access to your account, showing the signed-in name and username.",
+   "source": "https://support.atlassian.com/trello/docs/getting-started-with-trello-rest-api/"
+  }
+ ],
+ "typeform": [
+  {
+   "field": "token",
+   "src": "/images/connections/providers/typeform-1.webp",
+   "caption": "The Personal tokens page in your Typeform account settings, with the Generate a new token button. Screenshot from Typeform's help center.",
+   "alt": "Typeform Account settings with Personal tokens selected in the left menu and a Generate a new token button in the middle of the page",
+   "source": "https://help.typeform.com/hc/en-us/articles/13599952215572-Typeform-API-personal-access-token"
+  }
+ ],
+ "woocommerce": [
+  {
+   "field": "consumer_key",
+   "src": "/images/connections/providers/woocommerce-1.webp",
+   "caption": "The REST API tab under WooCommerce Settings, Advanced, where you add a key. Screenshot from WooCommerce's docs.",
+   "alt": "WooCommerce Advanced settings with the REST API tab open, showing an Add key button and a Create an API key button",
+   "source": "https://woocommerce.com/document/woocommerce-rest-api/"
+  },
+  {
+   "field": "consumer_secret",
+   "src": "/images/connections/providers/woocommerce-2.webp",
+   "caption": "The key details page that shows the consumer key and consumer secret right after you create them. Screenshot from WooCommerce's developer docs.",
+   "alt": "WooCommerce Key details page with Consumer key and Consumer secret fields, each with a Copy button, the secret blurred out, and a QR code below",
+   "source": "https://developer.woocommerce.com/docs/apis/rest-api/"
+  }
+ ],
+ "workable": [
+  {
+   "field": "api_token",
+   "src": "/images/connections/providers/workable-1.webp",
+   "caption": "The API access tokens section in Workable's integration settings, with the Generate API token button. Screenshot from Workable's help center.",
+   "alt": "Workable API ACCESS TOKENS section with a highlighted Generate API token button in the top right",
+   "source": "https://help.workable.com/hc/en-us/articles/115015785428-Generating-revoking-access-tokens-for-Workable-s-API"
+  }
+ ],
+ "wix": [
+  {
+   "field": "api_key",
+   "src": "/images/connections/providers/wix-1.webp",
+   "caption": "The permissions list you pick from when generating a Wix API key, including Wix Stores. Screenshot from Wix's help center.",
+   "alt": "Wix API key Permissions list with options for all permissions, basic permissions, account permissions and site permissions, expanded to show Wix Stores and Pricing Plans",
+   "source": "https://support.wix.com/en/article/enterprise-solution-using-wix-api-keys"
+  }
+ ],
+ "wrike": [
+  {
+   "field": "token",
+   "src": "/images/connections/providers/wrike-1.webp",
+   "caption": "How to reach the API tab: open your profile menu, pick Apps & Integrations, then API. Screenshot from Wrike's help center.",
+   "alt": "Wrike with the profile menu open and Apps & Integrations highlighted, and the Apps & Integrations window with the API tab highlighted",
+   "source": "https://help.wrike.com/hc/en-us/articles/210409445-Wrike-API"
+  },
+  {
+   "field": "token",
+   "src": "/images/connections/providers/wrike-2.webp",
+   "caption": "An app's settings in the App Console, with the Get token button under Permanent access token. Screenshot from Wrike's help center.",
+   "alt": "Wrike App Console app settings showing the client ID, a hidden secret key, redirect URLs, and a highlighted Get token button under Permanent access token",
+   "source": "https://help.wrike.com/hc/en-us/articles/210409445-Wrike-API"
+  }
+ ],
+ "zendesk": [
+  {
+   "field": "api_token",
+   "src": "/images/connections/providers/zendesk-1.webp",
+   "caption": "The API tokens page in Admin Center, with the Add API token button. Screenshot from Zendesk's help center.",
+   "alt": "Zendesk Admin Center API tokens page listing existing tokens, with an Add API token button in the top right",
+   "source": "https://support.zendesk.com/hc/en-us/articles/4408889192858-Managing-API-token-access-to-the-Zendesk-API"
+  },
+  {
+   "field": "api_token",
+   "src": "/images/connections/providers/zendesk-2.webp",
+   "caption": "The Add API token form, which shows the new token once so you can copy it. Screenshot from Zendesk's help center.",
+   "alt": "Zendesk Add API token form with a Description field and a Token field showing a sample token and a Copy button",
+   "source": "https://support.zendesk.com/hc/en-us/articles/4408889192858-Managing-API-token-access-to-the-Zendesk-API"
+  }
+ ],
+ "zoho-crm": [
+  {
+   "field": "client_id",
+   "src": "/images/connections/providers/zoho-crm-1.webp",
+   "caption": "The Client Secret tab of a Self Client, where the client ID and secret are listed. Screenshot from Zoho's docs.",
+   "alt": "Zoho Self Client window on the Client Secret tab, showing blurred Client ID and Client Secret values with copy icons",
+   "source": "https://www.zoho.com/crm/developer/docs/api/v8/auth-request.html"
+  },
+  {
+   "field": "auth_code",
+   "src": "/images/connections/providers/zoho-crm-2.webp",
+   "caption": "The Generate Code tab of a Self Client, where you enter scopes, pick a time duration and create a grant code. Screenshot from Zoho's docs.",
+   "alt": "Zoho Self Client window on the Generate Code tab with Scope, Time Duration set to 10 minutes, Scope Description and a Create button",
+   "source": "https://www.zoho.com/crm/developer/docs/api/v8/auth-request.html"
+  }
+ ],
+ "zoho-books": [
+  {
+   "field": "client_id",
+   "src": "/images/connections/providers/zoho-books-1.webp",
+   "caption": "The Client Secret tab of a Self Client in the Zoho API Console, where the client ID and secret are listed. Screenshot from Zoho's docs.",
+   "alt": "Zoho Self Client window on the Client Secret tab, showing blurred Client ID and Client Secret values with copy icons",
+   "source": "https://www.zoho.com/crm/developer/docs/api/v8/auth-request.html"
+  }
+ ]
+}
