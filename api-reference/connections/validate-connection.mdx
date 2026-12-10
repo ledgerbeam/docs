@@ -1,7 +1,7 @@
 ---
 title: "Validate connection"
-openapi: "POST /connections/validate-connection"
+openapi: "/api-reference/openapi.json POST /connections/validate-connection"
 description: "Test connection settings without saving them."
 ---
 
-Takes the same `meta` as [Create connection](/api-reference/connections/create), with the type in `resource_type`. Nothing is stored. If the test fails you usually get a `400` with the reason in `error` (a wrong password, a host that can't be reached); also check that `success` is `true`.
+Takes the same `meta` as [Create connection](/api-reference/connections/create), with the type in `connection_type`. Nothing is stored. If the test fails you usually get a `400` with the reason in `error` (a wrong password, a host that can't be reached); also check that `success` is `true`.

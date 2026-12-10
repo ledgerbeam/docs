@@ -34,12 +34,12 @@ curl -X POST https://api.ledgerbeam.com/v1/chats/messages \
   -H "API-KEY: YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "resource_id": "YOUR_CONNECTION_ID",
+    "connection_id": "YOUR_CONNECTION_ID",
     "content": "How many new customers did we get last week?"
   }'
 ```
 
-Requests made with an API key answer data questions only. The workspace actions the assistant can take in the app (creating boards, inviting people and so on) need someone signed in to confirm them, so they aren't available over the API. Every question also needs a `resource_id`.
+Requests made with an API key answer data questions only. The workspace actions the assistant can take in the app (creating boards, inviting people and so on) need someone signed in to confirm them, so they aren't available over the API. Every question also needs a `connection_id`.
 
 The [API reference](/api-reference/introduction) covers every endpoint, and [Authentication](/authentication) has more on keys.
 

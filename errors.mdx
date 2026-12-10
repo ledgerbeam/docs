@@ -45,7 +45,7 @@ Requests to a path that doesn't exist get a different shape:
 
 ```json
 {
-  "message": "Resource not found"
+  "message": "Not found"
 }
 ```
 
@@ -57,7 +57,7 @@ Requests to a path that doesn't exist get a different shape:
 | `you're out of credits; buy more credits or upgrade your plan to continue` | Top up under **Settings > Credits** or change plan under **Settings > Billing**. |
 | `this organization has no plan or credits yet; choose a plan or buy credits to continue` | Same: the workspace needs a plan or credits first. |
 | `insufficient credits for transaction enrichment, please purchase credits` | Enrichment needs at least 100 credits, and 1,200 for a fresh lookup. |
-| `pick a data source to ask about` | Add `resource_id` to your [Create message](/api-reference/chats/create-message) call. |
+| `pick a data source to ask about` | Add `connection_id` to your [Create message](/api-reference/chats/create-message) call. |
 | `This feature is not enabled for your account. Please contact support to enable this feature.` | You called an endpoint that isn't part of the public API. |
 
 ## Rate limits

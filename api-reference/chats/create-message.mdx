@@ -1,6 +1,6 @@
 ---
 title: "Create message"
-openapi: "POST /chats/messages"
+openapi: "/api-reference/openapi.json POST /chats/messages"
 description: "Ask a question about a connection and get the answer back."
 ---
 
@@ -11,12 +11,12 @@ curl -X POST https://api.ledgerbeam.com/v1/chats/messages \
   -H "X-API-Key: $LEDGERBEAM_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "resource_id": "9b1f3c2e-6a4d-4f6e-9c1a-2d7e8f0a1b2c",
+    "connection_id": "9b1f3c2e-6a4d-4f6e-9c1a-2d7e8f0a1b2c",
     "content": "What was our revenue by month this year?"
   }'
 ```
 
-Get `resource_id` from [List connections](/api-reference/connections/list). To ask a follow-up in the same conversation, pass the `thread_id` from the response.
+Get `connection_id` from [List connections](/api-reference/connections/list). To ask a follow-up in the same conversation, pass the `thread_id` from the response.
 
 ## Reading the answer
 

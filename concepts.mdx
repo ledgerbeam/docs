@@ -19,7 +19,7 @@ When you add a database, Ledgerbeam reads its schema: the tables, columns, types
 All access is read-only, and credentials are encrypted with AES-256 and never sent to the AI model. Details are in [Connections](/connections/overview) and [Security](/security/overview).
 
 <Note>
-  In the [API reference](/api-reference/introduction) they live under `/v1/connections`. Request bodies that point at a connection, like creating a chat message, name the field `resource_id`.
+  In the [API reference](/api-reference/introduction) they live under `/v1/connections`. Anywhere the API needs a connection, the field is called `connection_id`.
 </Note>
 
 ## Chats

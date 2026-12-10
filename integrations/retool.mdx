@@ -9,7 +9,7 @@ description: "The Retool integration isn't available yet. You can still use Ledg
 
 ## Using Ledgerbeam from Retool today
 
-**Call the API.** Create an API key under **Settings > Developer** (see [API keys](/workspace/api-keys)), then add a REST API resource in Retool with the base URL `https://api.ledgerbeam.com` and an `API-KEY` header set to your key. A query that sends `POST /v1/chats/messages` with a `resource_id` and your question as `content` returns the answer. See [Create message](/api-reference/chats/create-message).
+**Call the API.** Create an API key under **Settings > Developer** (see [API keys](/workspace/api-keys)), then add a REST API resource in Retool with the base URL `https://api.ledgerbeam.com` and an `API-KEY` header set to your key. A query that sends `POST /v1/chats/messages` with a `connection_id` and your question as `content` returns the answer. See [Create message](/api-reference/chats/create-message).
 
 Keep the key in Retool's resource settings, not in a component, so it never reaches the browser.
 

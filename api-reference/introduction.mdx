@@ -34,7 +34,7 @@ Call the API from your server, not from a browser. Anyone with the key can spend
     curl -X POST https://api.ledgerbeam.com/v1/chats/messages \
       -H "X-API-Key: $LEDGERBEAM_API_KEY" \
       -H "Content-Type: application/json" \
-      -d '{"resource_id": "YOUR_CONNECTION_ID", "content": "How many new customers signed up last week?"}'
+      -d '{"connection_id": "YOUR_CONNECTION_ID", "content": "How many new customers signed up last week?"}'
     ```
   </Step>
   <Step title="Read the answer">

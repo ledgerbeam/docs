@@ -67,4 +67,4 @@ The chat isn't limited to questions. The same assistant can build boards, add wi
 
 ## Using chat from the API
 
-You can send questions from your own code with `POST /v1/chats/messages`. Pass the connection's ID as `resource_id` and the question as `content`; pass the `thread_id` from the response to ask a follow-up in the same thread. API requests answer questions only (they can't make workspace changes), and they need a connection. See [Create message](/api-reference/chats/create-message).
+You can send questions from your own code with `POST /v1/chats/messages`. Pass the connection's ID as `connection_id` and the question as `content`; pass the `thread_id` from the response to ask a follow-up in the same thread. API requests answer questions only (they can't make workspace changes), and they need a connection. See [Create message](/api-reference/chats/create-message).

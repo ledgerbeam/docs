@@ -178,7 +178,7 @@
                 "$ref": "#/components/schemas/CreateMessageRequest"
               },
               "example": {
-                "resource_id": "9b1f3c2e-6a4d-4f6e-9c1a-2d7e8f0a1b2c",
+                "connection_id": "9b1f3c2e-6a4d-4f6e-9c1a-2d7e8f0a1b2c",
                 "content": "What was our revenue by month this year?"
               }
             }
@@ -580,7 +580,7 @@
         ],
         "summary": "Create connection",
         "operationId": "createConnection",
-        "description": "Adds a connection and starts reading its schema in the background. The response doesn't include the new connection's ID: call List resources to get it. The status is `analyzing` until the schema has been read, then `active` (or `error`).",
+        "description": "Adds a connection and starts reading its schema in the background. The response doesn't include the new connection's ID: call List connections to get it. The status is `analyzing` until the schema has been read, then `active` (or `error`).",
         "requestBody": {
           "required": true,
           "content": {
@@ -973,7 +973,7 @@
         ],
         "summary": "Validate connection",
         "operationId": "validateConnection",
-        "description": "Tests connection settings without saving anything. Use it before Create resource.",
+        "description": "Tests connection settings without saving anything. Use it before Create connection.",
         "requestBody": {
           "required": true,
           "content": {
@@ -982,7 +982,7 @@
                 "$ref": "#/components/schemas/ValidateConnectionRequest"
               },
               "example": {
-                "resource_type": "postgres",
+                "connection_type": "postgres",
                 "meta": {
                   "host": "db.example.com",
                   "port": 5432,
@@ -1904,10 +1904,10 @@
         "type": "object",
         "required": [
           "content",
-          "resource_id"
+          "connection_id"
         ],
         "properties": {
-          "resource_id": {
+          "connection_id": {
             "type": "string",
             "description": "The `id` of the connection to ask about. Required when you call with an API key."
           },
@@ -2203,11 +2203,11 @@
       "ValidateConnectionRequest": {
         "type": "object",
         "required": [
-          "resource_type",
+          "connection_type",
           "meta"
         ],
         "properties": {
-          "resource_type": {
+          "connection_type": {
             "type": "string",
             "description": "`postgres`, `mysql`, `supabase` or `mongo`."
           },

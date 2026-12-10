@@ -15,7 +15,7 @@ description: "The Zapier integration isn't available yet. Here's how to connect 
 
 1. Create an API key under **Settings > Developer**. Name it "Zapier" so you know what it's for. See [API keys](/workspace/api-keys).
 2. In your Zap, add a webhook **POST** step to `https://api.ledgerbeam.com/v1/chats/messages`.
-3. Add the header `API-KEY` with your key, and a JSON body with `resource_id` (the connection to ask) and `content` (the question).
+3. Add the header `API-KEY` with your key, and a JSON body with `connection_id` (the connection to ask) and `content` (the question).
 4. Use the answer from the response in your next step.
 
 Each request uses credits, the same as asking in the app. See [Billing and credits](/workspace/billing-and-credits).
