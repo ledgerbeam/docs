@@ -7343,7 +7343,7 @@
     "type": "password",
     "required": true,
     "encrypted": true,
-    "help": "In Copper go to System settings → API Keys → Generate API key."
+    "help": "In Copper go to Settings → Integrations → API Keys and click Generate API Key. Only admins can make one."
    },
    {
     "name": "email",
@@ -7823,7 +7823,7 @@
     "type": "text",
     "required": true,
     "placeholder": "8c842203-7ed8-4e29-a608-7cf78a7d2fcc",
-    "help": "In Crisp open Settings → Workspace Settings → Setup Instructions; the website ID is listed there."
+    "help": "In Crisp pick the workspace, then open Settings → Workspace → Setup \u0026 Integrations and copy the Website ID."
    },
    {
     "name": "token_id",
@@ -16134,7 +16134,7 @@
       "Description": ""
      },
      {
-      "Name": "connection_type",
+      "Name": "resource_type",
       "Type": "TEXT",
       "Description": ""
      },
@@ -35273,7 +35273,7 @@
     "required": true,
     "encrypted": true,
     "placeholder": "shpat_…",
-    "help": "Only when connecting with a token instead of signing in. In Shopify admin → Settings → Apps and sales channels → Develop apps, open your custom app → API credentials and reveal the Admin API access token. Give the app only read scopes: read_orders, read_customers, read_products and, for payouts, read_shopify_payments. Add read_all_orders to see orders older than 60 days."
+    "help": "Only if your store already has a custom app made in the Shopify admin. Shopify no longer lets you create new ones, so sign in instead if you don't. In Shopify admin → Settings → Apps and sales channels → Develop apps, open the app → API credentials and reveal the Admin API access token. It needs the read_orders, read_customers and read_products scopes, plus read_shopify_payments for payouts and read_all_orders for orders older than 60 days."
    }
   ],
   "AuthKind": "header",
@@ -40199,12 +40199,12 @@
       "Description": ""
      },
      {
-      "Name": "connection_type",
+      "Name": "resource_type",
       "Type": "TEXT",
       "Description": ""
      },
      {
-      "Name": "connection_id",
+      "Name": "resource_id",
       "Type": "TEXT",
       "Description": ""
      },

@@ -49,7 +49,7 @@ There are two ways in. Signing in with Shopify is the quickest. If you'd rather 
         Your store's myshopify.com domain, without https://. Needed for signing in too.
       </Step>
       <Step title="Admin API access token">
-        Only when connecting with a token instead of signing in. In Shopify admin → Settings → Apps and sales channels → Develop apps, open your custom app → API credentials and reveal the Admin API access token. Give the app only read scopes: read_orders, read_customers, read_products and, for payouts, read_shopify_payments. Add read_all_orders to see orders older than 60 days.
+        Only if your store already has a custom app made in the Shopify admin. Shopify no longer lets you create new ones, so sign in instead if you don't. In Shopify admin → Settings → Apps and sales channels → Develop apps, open the app → API credentials and reveal the Admin API access token. It needs the read_orders, read_customers and read_products scopes, plus read_shopify_payments for payouts and read_all_orders for orders older than 60 days.
       </Step>
       <Step title="Test and connect">
         Click **Test connection**. Once it says **Connected**, click **Connect**.
