@@ -1,0 +1,76 @@
+---
+title: "Tables and charts"
+description: "How Ledgerbeam shows results, how to ask for a specific chart, and what you can do with a result once you have it."
+---
+
+Most answers come with a result: a table, a chart, or (when you ask how your data fits together) a schema diagram. This page covers how to get the format you want and what you can do with it.
+
+## Let the AI choose, or pick a format
+
+By default the output picker under the message box says **Text**. That doesn't mean text only. It means the AI decides: a single figure usually comes back as a sentence, a list as a table, a trend as a chart.
+
+When you know what you want, pick it before sending. The picker is on the full chat page (not in the side panel) and offers:
+
+- **Table**
+- **Bar Chart**
+- **Pie Chart**
+- **Line Chart**
+
+Choosing a chart type opens a gallery of styles with previews. Bar charts include stacked, horizontal, waterfall, polar and mixed bar-and-line styles; pie charts include doughnut, half doughnut and rose; line charts include smoothed, area, stacked area, step and min/max/average. The choice applies to the message you send, and the format shows as a small badge on your question.
+
+You can get the same thing by asking in words, which also works in the side panel: "as a stacked bar chart by plan", "show that as a line chart", "give me a table instead".
+
+## Reading a result
+
+Each result has a header with:
+
+- its type and a title describing what it shows,
+- the number of rows returned,
+- buttons for the SQL, adding it to a board, and opening it in the query editor.
+
+Charts are interactive: hover over a bar, slice or point to see its exact value.
+
+If a table says "Showing the first N rows", the result was cut off. Ask for an aggregate or a narrower filter to get complete figures.
+
+## Work with a table
+
+Tables in chat answers have the same tools as tables on boards:
+
+- **Search** the rows with the search box.
+- **Sort** by clicking a column's menu and choosing ascending or descending.
+- **Filter** with the **Filter** button, or click a cell and choose **Filter by this value**.
+- **Hide** a column you don't need.
+- **Column insights**: open a column's menu to see its distinct values, sum, average, median, min, max or date range, plus the most common values.
+- **Export** the rows as CSV or Excel from the **Export** menu.
+
+When the answer came from a database, search and filters run against the full query result in the database, not just the rows on screen.
+
+## See and copy the SQL
+
+Click the **Show SQL** icon in the result header to see the exact query that produced it, with a copy button. To dig further, click **Open in Query Editor**: the query opens in the [query editor](/query-editor/overview) on the same connection, ready to edit, run and save.
+
+For the full story (every step, every query the AI tried, row counts and timing), click **How this was answered** under the answer.
+
+## Add a result to a board
+
+Click the **Add to board** icon in the result header. In the dialog:
+
+1. Pick a **Board**, or choose **Create New Board** from the list.
+2. Give it a **Widget Name** (it's filled in from the result's title).
+3. Save.
+
+The widget keeps the query and the chart settings, and runs again whenever the board refreshes, so it always shows current numbers. A toast confirms it with an **Open board** link.
+
+If you started the chat from a board's **Add > Ask a question**, that board is already selected.
+
+<Note>
+  **Add to board** needs a data source and a query behind the result, so it isn't shown on answers that didn't run SQL.
+</Note>
+
+## Schema diagrams
+
+Ask how your tables relate ("Draw a diagram of the tables around orders and customers") and Ledgerbeam can answer with a diagram of the tables, their key columns and the joins between them. It's a quick way to get to know a database you didn't design.
+
+## In Slack
+
+Answers in [Slack](/integrations/slack) are text only. Slack doesn't get tables or charts, so ask for a short summary or a few key numbers there, and use the app when you need the full result.

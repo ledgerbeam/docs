@@ -1,9 +1,7 @@
 ---
-title: "List Threads"
+title: "List threads"
 openapi: "GET /chats/threads"
+description: "List the chat threads that belong to the caller."
 ---
 
-## Overview
-
-Retrieve a list of all conversation threads in your organization. Threads represent individual conversations about your data.
-
+Threads are returned pinned first, then by the time of their latest message. Archived and deleted threads aren't included. You only see threads created by the same caller: threads started with an API key aren't mixed in with the threads people create in the dashboard.

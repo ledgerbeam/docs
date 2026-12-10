@@ -1,9 +1,18 @@
 ---
-title: "List Render Options"
+title: "List render options"
 openapi: "GET /chats/render-options"
+description: "List the content types a chat message can contain."
 ---
 
-## Overview
+The `type` on each item in a message's `content` list is one of these keys. Today they are:
 
-Retrieve available render options for message content. Render options define how different types of content (text, tables, charts, etc.) are displayed in messages.
+| Key | Content |
+| --- | --- |
+| 1 | Text (Markdown) |
+| 2 | Table |
+| 3 | Bar chart |
+| 4 | Pie chart |
+| 5 | Line chart |
+| 6 | Schema diagram |
 
+Charts also list their variants under `options`. Call this endpoint rather than hard-coding the table if you render charts yourself.

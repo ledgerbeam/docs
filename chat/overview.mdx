@@ -1,55 +1,70 @@
 ---
-title: "Overview"
-slug: "chat/overview"
+title: "Chat"
+sidebarTitle: "Overview"
+description: "Ask questions about your data in plain English and get answers with tables and charts."
 ---
 
-Conversational analytics lets you interact with your data using natural language. Instead of writing SQL queries or building dashboards, you can simply ask questions and receive intelligent, context-aware answers.
+Chat is the main way to use Ledgerbeam. You type a question about your data, and Ledgerbeam figures out which tables matter, writes and runs the SQL, and answers in plain words with a table or chart when that helps.
 
-## How It Works
+Open it from **New Chat** at the top of the sidebar, or from the **Chat** button in the bottom-right corner of any page (`⌘ + Shift + L` on Mac, `Ctrl + Shift + L` on Windows). Both are the same conversation; the corner button just opens it in a side panel so you can keep working on the page you're on.
 
-When you send a message to Ledgerbeam, our AI-powered system processes your natural language query through several sophisticated steps:
+## What happens when you ask
 
-### Understanding Your Query
+Say you've connected your production Postgres database and you ask "What share of signups become paying customers?". Here's roughly what you'll see:
 
-Our AI analyzes your question to understand intent, identifies the data you're asking about, recognizes context from previous messages in the conversation, and determines the best approach to answer your question.
+1. **It reads the tables it needs.** The AI already has a summary of your schema. It looks up full details (columns, keys, descriptions) for the tables that look relevant, like `users` and `subscriptions`.
+2. **It checks values.** If the question depends on what's actually in a column, such as which `status` values mean "paying", it looks at the real values instead of guessing.
+3. **It tests its queries.** It runs small queries to check that joins and filters return sensible results.
+4. **It answers.** You get a written answer, and usually a table or chart with the final result. The SQL that produced it is one click away.
 
-### Query Generation
+Each step shows up live while it works, so you can see what it's looking at. If it's heading the wrong way, press **Stop** (or `Esc`) and rephrase.
 
-The system automatically generates optimized SQL queries based on your data schema, validates queries before execution to ensure safety and accuracy, handles complex joins and aggregations automatically, and optimizes for performance and efficiency.
+<Note>
+  Ledgerbeam only reads your data. Every query runs read-only and is checked before it runs, so a question can never change or delete anything in your database.
+</Note>
 
-### Data Execution
+## Chats remember context
 
-Queries are executed against your connected data sources securely, results are processed and validated for accuracy, and the system handles errors gracefully with helpful error messages.
+Each chat is a thread of questions and answers, and the AI sees the earlier turns. That means short follow-ups work:
 
-### Intelligent Response
+- "What was revenue by month this year?"
+- "Only for customers in Germany."
+- "Show that as a line chart."
+- "Which month grew the most, and why might that be?"
 
-Results are formatted in the most appropriate way—tables for structured data, charts for trends, summaries for insights—and presented with context and explanations to help you understand the answer.
+Start a new chat when you change topic. A long chat about revenue doesn't help when you switch to support tickets, and a fresh chat keeps answers focused.
 
-## Conversation Threads
+## Picking the data source
 
-Each conversation is organized into threads, allowing you to maintain context across multiple questions. Threads remember previous queries and answers, enabling natural, flowing discussions about your data.
+Under the message box is the data source selector. Your first connection is picked for you; click it to choose another. Each question runs against the selected connection, and you can switch between questions in the same chat. When you reopen an older chat, it picks up the data source it was last using.
 
-### Thread Management
+You can also clear the data source (the small **x** next to it) to talk to the assistant without querying any data, for example to ask it to create a board or invite someone.
 
-- **Create new threads** - Start a fresh conversation about a new topic
-- **Continue existing threads** - Build on previous questions and answers
-- **Archive threads** - Keep your workspace organized
-- **Delete threads** - Remove conversations you no longer need
+## Picking the model
 
-## Streaming Responses
+The model selector sits in the bottom-right corner under the message box. The default is a good balance of quality and speed; switch to a faster model for quick lookups or a stronger one for harder analysis. Your choice applies to the next message you send, so you can change models partway through a chat. See [AI models](/workspace/ai-models) for the list and for adding your own.
 
-For real-time interactions, you can enable streaming responses. This provides immediate feedback as the AI processes your query, showing thinking steps, query generation, and results as they become available.
+## Doing more than answering
 
-## Supported Data Sources
+The chat isn't limited to questions. The same assistant can build boards, add widgets, schedule reports, set up alerts, invite teammates and more. It proposes each change and waits for you to confirm. That side is covered in [The workspace assistant](/assistant/overview).
 
-Ledgerbeam connects to a wide variety of data sources:
+## In this section
 
-- **Databases**: PostgreSQL, MySQL, Supabase
-- **Spreadsheets**: Google Sheets
-- **Business Tools**: Stripe, Airtable, and more
-- **Custom APIs**: Connect to any REST API
+<CardGroup cols={2}>
+  <Card title="Asking questions" icon="message" href="/chat/asking-questions">
+    The chat screen, step by step: sending, following up, editing, retrying and stopping.
+  </Card>
+  <Card title="Writing good questions" icon="pen" href="/chat/writing-good-questions">
+    How to phrase questions so the answer comes back right the first time.
+  </Card>
+  <Card title="Tables and charts" icon="chart-column" href="/chat/tables-and-charts">
+    Choosing an output, reading results, seeing the SQL and saving to a board.
+  </Card>
+  <Card title="Pinning and sharing chats" icon="thumbtack" href="/chat/pinning-and-sharing">
+    Pin, rename, archive and delete chats, and share one with a read-only link.
+  </Card>
+</CardGroup>
 
-## Getting Started
+## Using chat from the API
 
-Ready to start querying your data? Check out our [API Reference](/api-reference/chats/create-message) for detailed endpoint documentation, or visit our [Quick Start Guide](/chat/quickstart) to begin making queries in minutes.
-
+You can send questions from your own code with `POST /v1/chats/messages`. Pass the connection's ID as `resource_id` and the question as `content`; pass the `thread_id` from the response to ask a follow-up in the same thread. API requests answer questions only (they can't make workspace changes), and they need a connection. See [Create message](/api-reference/chats/create-message).

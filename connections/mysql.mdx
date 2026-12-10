@@ -1,0 +1,169 @@
+---
+title: "MySQL"
+description: "Connect a MySQL or MariaDB database and ask questions about its tables in plain English."
+icon: "https://cdn.ledgerbeam.com/resources/mysql.svg"
+---
+
+Ledgerbeam connects to MySQL with a normal database user. When you connect, it reads the database's schema once. After that, every question you ask turns into a read-only SQL query that runs against your database. Your rows stay where they are.
+
+The same form works for MariaDB, Amazon RDS and Aurora MySQL, Google Cloud SQL, Azure Database for MySQL, PlanetScale, DigitalOcean and self-hosted servers.
+
+## What you need
+
+- A host Ledgerbeam can reach over the internet: a public hostname or IP address, and the port (usually `3306`).
+- A database user for Ledgerbeam. A read-only user is strongly recommended. The SQL is below.
+- If your database only accepts known IP addresses, allow `178.156.173.145`. See [Allow Ledgerbeam's IP](/guides/whitelist-ip-addresses).
+
+## Create a read-only user
+
+Connect as an admin user and run this. Swap `app` for your database name.
+
+```sql
+CREATE USER 'ledgerbeam_readonly'@'178.156.173.145' IDENTIFIED BY 'a-strong-password';
+GRANT SELECT, SHOW VIEW ON app.* TO 'ledgerbeam_readonly'@'178.156.173.145';
+```
+
+Tying the user to `178.156.173.145` means the login only works from Ledgerbeam. If your provider hides the client's address (some proxies do), use `'%'` as the host instead and rely on your firewall.
+
+This works the same on MariaDB. `GRANT SELECT` covers tables you add later, because it's granted on `app.*`.
+
+More options, and the commands for other databases, are in [Create read-only users](/guides/read-only-users).
+
+## Connect
+
+<Steps>
+  <Step title="Open the form">
+    In Ledgerbeam, go to **Connections**, click **Add connection** and pick **MySQL**.
+  </Step>
+  <Step title="Fill in the details">
+    Enter the host, port, database and the read-only user's credentials. Each field is explained below.
+  </Step>
+  <Step title="Test and connect">
+    Click **Test connection**. When you see **Connected**, click **Connect**.
+  </Step>
+</Steps>
+
+The connection shows **Setting up** while Ledgerbeam reads your schema, then **Ready**.
+
+### Fields
+
+| Field | What to enter |
+| --- | --- |
+| **Name** | A label you'll recognise, like `Shop database`. |
+| **Description** | Optional. A note for your team. |
+| **Connection Method** | **Standard** connects straight to the host. **SSH Tunnel** goes through a bastion host first. See [SSH tunnels](#ssh-tunnels). |
+| **Host address** | The hostname or IP, for example `mydb.abc123.eu-west-1.rds.amazonaws.com`. No `mysql://` prefix and no port. With an SSH tunnel, this is the address as the bastion sees it. |
+| **Port** | Usually `3306`. |
+| **Database name** | The database to read, for example `app`. One connection reads one database. |
+| **Username** | The user you created above. |
+| **Password** | That user's password. It's encrypted with AES-256 when you save, along with every other secret on the form. |
+| **SSL Mode** | How the connection is encrypted. See [SSL](#ssl). |
+
+<Tip>
+  Have a read replica? Point Ledgerbeam at it, so analytics queries never slow down your app.
+</Tip>
+
+## SSL
+
+Here's what each **SSL Mode** does:
+
+| SSL Mode | What happens |
+| --- | --- |
+| **Default** | Same as **Prefer**. |
+| **Prefer**, **Allow** | Uses TLS if the server offers it and connects without it if not. The certificate isn't checked. |
+| **Require** | Always uses TLS, and fails if the server doesn't support it. The certificate isn't checked. |
+| **Verify CA** | TLS, and Ledgerbeam checks the server's certificate was signed by a trusted authority. The host name isn't checked. |
+| **Verify Full** | TLS, and Ledgerbeam checks both the certificate and that it matches the host name. |
+| **Disable** | Never encrypted. Only use this on a private network or through an SSH tunnel. |
+
+**Require** works for most hosted MySQL, including PlanetScale, Azure and RDS. Pick **Verify Full** when you want Ledgerbeam to prove it's talking to your server.
+
+### Certificates
+
+With **Verify CA** or **Verify Full**, the form shows certificate fields. Leave the ones you don't need empty:
+
+- **Server CA Certificate.** The authority that signed your server's certificate. Without it, Ledgerbeam trusts the usual public authorities, which covers PlanetScale and Azure. Amazon RDS and Google Cloud SQL use their own authority, so add their CA bundle here (for RDS, the `global-bundle.pem` file from AWS).
+- **Client CA Certificate** and **Client Key.** Only if your server requires clients to present a certificate (`REQUIRE X509` on the user). Add both, or neither.
+
+**Certificate Type** picks the format. **Upload File** takes `.pem` files. **Base64 String** takes pasted text, either the PEM block itself or a base64-encoded copy of it.
+
+## SSH tunnels
+
+If your database is on a private network, choose **SSH Tunnel** under **Connection Method**. Ledgerbeam signs in to a bastion host over SSH and reaches the database from there.
+
+Fill in **SSH Host address** and **SSH Port** for the bastion, then **SSH Username** and either a private key or a password. **Host address** and **Port** are the database as the bastion sees it, for example `10.0.1.20` and `3306`. Allow `178.156.173.145` on the bastion's SSH port.
+
+One MySQL detail: through a tunnel, the database sees the connection coming from the bastion, not from `178.156.173.145`. Create the user for the bastion's private address, or for `'%'`.
+
+[Connect through a bastion host](/guides/ssh-tunnel) walks through the whole setup.
+
+## Read only, always
+
+MySQL connections are read only. There's no setting for it, and Ledgerbeam never changes your data:
+
+- Every query runs inside `START TRANSACTION READ ONLY`, and the transaction is always rolled back.
+- Before a query runs, Ledgerbeam checks it's a single `SELECT` or `WITH` statement. Writes, `SELECT ... INTO OUTFILE`, `LOCK IN SHARE MODE`, `SLEEP()`, `LOAD_FILE()` and the like are refused.
+- On MySQL 5.7.8 and later, each session gets a `max_execution_time`, so a slow query is stopped by the server. MariaDB doesn't have that setting, so Ledgerbeam cancels the query from its side instead.
+
+The user's own permissions are still the best guarantee, so use a read-only user.
+
+## What Ledgerbeam reads
+
+When you connect (and each time you click **Resync**), Ledgerbeam reads:
+
+- **Your schema**, from `information_schema` for the database you named: table and view names, column names and types, nullability, defaults, primary keys and foreign keys. It only sees what your user has privileges on.
+- **Common values for some columns.** For whole-number columns that aren't keys (like `status` or `type` codes, or `tinyint` flags), it reads up to 50 distinct values and how often each appears.
+
+It then writes a short description of each table and column, which you can edit by opening the connection under **Connections** and picking a table.
+
+That's the only thing stored. When you ask a question, Ledgerbeam runs a query and shows you the result. Rows aren't copied anywhere.
+
+If you add tables or columns later, open the connection and click **Resync**.
+
+## Example questions
+
+- How many orders did we get each day last week?
+- Which products sold the most units this quarter?
+- What's the refund rate by payment method?
+- List customers who haven't ordered in the last 6 months.
+- Chart average order value by month for this year.
+
+## Troubleshooting
+
+Errors from **Test connection** appear in a message at the bottom of the screen. Find yours below.
+
+<AccordionGroup>
+  <Accordion title="i/o timeout or context deadline exceeded">
+    Ledgerbeam couldn't reach the server within 15 seconds. Usually a firewall rule:
+
+    - Allow `178.156.173.145` on port `3306`. See [Allow Ledgerbeam's IP](/guides/whitelist-ip-addresses).
+    - Check the database is publicly accessible. On RDS, **Publicly accessible** must be **Yes**.
+    - Check the host and port.
+  </Accordion>
+  <Accordion title="connection refused">
+    The host answered, but nothing is listening on that port. Check the port, and on a self-hosted server make sure `bind-address` isn't `127.0.0.1`.
+  </Accordion>
+  <Accordion title="Error 1045: Access denied for user">
+    The username or password is wrong, or the user exists for a different host. MySQL users are `name@host` pairs: if you created `'ledgerbeam_readonly'@'localhost'`, it won't work from Ledgerbeam. Create it for `'178.156.173.145'` or `'%'`.
+  </Accordion>
+  <Accordion title="Error 1130: Host '178.156.173.145' is not allowed to connect">
+    No user matches Ledgerbeam's address. Create the user for `'178.156.173.145'` (see [Create a read-only user](#create-a-read-only-user)).
+  </Accordion>
+  <Accordion title="Error 1049: Unknown database">
+    The **Database name** doesn't match. Run `SHOW DATABASES;` to see the exact name. Names can be case-sensitive on Linux servers.
+  </Accordion>
+  <Accordion title="Error 3159: Connections using insecure transport are prohibited">
+    The server requires TLS (`require_secure_transport=ON`). Set **SSL Mode** to **Require**.
+  </Accordion>
+  <Accordion title="certificate signed by unknown authority">
+    You chose Verify CA or Verify Full, and the server's certificate comes from an authority Ledgerbeam doesn't know, which is common on RDS and Cloud SQL. Add your provider's CA bundle as the **Server CA Certificate** (see [Certificates](#certificates)), or switch to **Require**.
+  </Accordion>
+  <Accordion title="couldn't reach the SSH host, or SSH authentication failed">
+    See the troubleshooting section of [Connect through a bastion host](/guides/ssh-tunnel#troubleshooting).
+  </Accordion>
+  <Accordion title="Tables are missing">
+    `information_schema` only lists tables the user can read. Grant `SELECT` on the database (`GRANT SELECT ON app.* ...`), then click **Resync**.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Email [support@ledgerbeam.com](mailto:support@ledgerbeam.com) with your provider and the exact error.

@@ -1,53 +1,60 @@
 ---
 title: "Introduction"
+description: "Ledgerbeam lets you ask questions about your data in plain English and get back answers, tables and charts."
 ---
 
-Ledgerbeam is a conversational analytics platform that lets you talk to your data using natural language. Connect your databases, spreadsheets, and business tools, then ask questions in plain English to get instant, expert-level answers with beautiful visualizations and insights.
+Ledgerbeam is conversational analytics. You connect your databases and the business tools your company runs on, then ask questions the way you'd ask a colleague: "What was revenue last month, and how does it compare to the month before?" Ledgerbeam works out which tables to look at, writes the SQL, runs it on your data and answers with a short explanation plus a table or chart.
 
-Stop building dashboards. Start talking to your data.
+When an answer is worth keeping, you save it to a board so the numbers stay up to date. When a number matters, you set an alert so you hear about it by email or Slack instead of checking.
 
-## Conversational Analytics
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Sign up, connect a data source, ask your first question and save the answer to a board.
+  </Card>
+  <Card title="How Ledgerbeam works" icon="diagram-project" href="/concepts">
+    Connections, chats, boards, alerts, the assistant and credits, and how they fit together.
+  </Card>
+</CardGroup>
 
-Ledgerbeam transforms how teams interact with their data. Instead of writing SQL queries or building complex dashboards, you can simply ask questions in natural language and receive instant, intelligent responses. Our AI-powered platform understands your data structure, generates optimized queries, and presents results in clear, actionable formats.
+## What you can do with it
 
-## Key Features
+**Ask questions.** Open a chat, pick a data source and type a question. You'll see each step the AI takes (reading the schema, checking values, running queries) and get an answer you can check, with the SQL one click away. Follow-up questions keep the context, so "now split that by country" just works. See [Chat](/chat/overview).
 
-### Natural Language Queries
+**Build boards.** A board is a dashboard of charts, tables, numbers and notes. Add a chat answer to a board, build a widget in the [query editor](/query-editor/overview), or ask the assistant to build the whole board for you. Boards have filters, tabs, comments and version history, and you can share them with teammates, with a public link, or embed them in your own app. See [Boards](/boards/overview).
 
-Ask questions in plain English and get instant answers. No SQL knowledge required. Our AI understands context, learns from your data structure, and generates accurate queries automatically.
+**Get alerts and reports.** Pick a widget and a condition ("daily signups below 10", "any failed payments") and Ledgerbeam checks on your schedule. Or have a board emailed or posted to Slack every Monday at 9. See [Alerts](/alerts/overview).
 
-### Universal Data Connections
+**Analyze product events.** If you have an events table, [Analyze](/analyze/overview) gives you trends, funnels and retention without writing SQL.
 
-Connect to any database, spreadsheet, or business tool. We support PostgreSQL, MySQL, Supabase, Google Sheets, Stripe, Airtable, and many more. Your data stays secure and accessible.
+**Let the assistant do the work.** The same assistant that answers questions can also create boards, add widgets, schedule reports, invite teammates and create API keys. Anything that changes your workspace waits for you to confirm. See [the workspace assistant](/assistant/overview).
 
-### Intelligent Responses
+## What you can connect
 
-Get more than just raw data. Our AI provides context-aware answers, suggests follow-up questions, and presents results in tables, charts, and visualizations that make insights immediately actionable.
+Ledgerbeam connects to databases such as [PostgreSQL](/connections/postgresql), MySQL, Supabase and MongoDB, and to apps such as [Stripe](/connections/stripe), HubSpot, Shopify and Slack. The full list is in [Connections](/connections/overview).
 
-### Conversation Threads
+A few things are true for every connection:
 
-Maintain context across multiple questions. Each conversation thread remembers previous queries, allowing for natural, flowing discussions about your data.
+- Ledgerbeam only reads. Queries run in read-only mode, and the SQL is checked before it runs so it can't change your data.
+- App data (Stripe, Slack and the rest) is read live each time you ask. It isn't copied into a warehouse.
+- Passwords, API keys and other secrets are encrypted with AES-256 and are never sent to the AI model.
+- If your database sits behind a firewall, allow Ledgerbeam's IP address, `178.156.173.145`. The [IP allowlisting guide](/guides/whitelist-ip-addresses) walks through it.
 
-## Getting Started
+More detail is in [Security](/security/overview).
 
-You can start using Ledgerbeam once you have [signed up](https://app.ledgerbeam.com) on our dashboard. Check out our [authentication guide](./authentication) to get your API key and begin making queries.
+## Using the API
 
-## API Reference
-
-We provide a comprehensive API reference covering all endpoints for managing resources, creating conversations, and querying your data. Every endpoint includes detailed descriptions, request examples, and response formats.
-
-The API reference also covers general information such as [authentication](./authentication), [error handling](./errors), and [rate limits](./errors#rate-limits).
-
-### Simple and Universal
-
-Our API is designed to be simple and universal. No SDKs required, no complex setup—just straightforward HTTP requests that work with any programming language or framework.
+Everything you do in chat is also available over HTTP at `https://api.ledgerbeam.com`. Create a key under **Settings > Developer** (see [API keys](/workspace/api-keys)), then start with the [API reference](/api-reference/introduction).
 
 ```bash
-POST https://api.ledgerbeam.com/v1/chats/messages
+curl -X POST https://api.ledgerbeam.com/v1/chats/messages \
+  -H "API-KEY: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "resource_id": "YOUR_CONNECTION_ID",
+    "content": "Who are our top 10 customers by total spend?"
+  }'
 ```
 
-## Billing and Pricing
+## Pricing
 
-Billing and pricing information are available in the [dashboard](https://app.ledgerbeam.com). If you have any questions, feel free to contact us at [support@ledgerbeam.com](mailto:support@ledgerbeam.com).
-
----
+Ledgerbeam runs on credits. Your plan adds credits every month, and you can top up when you need more. Plans and prices are on the **Settings > Billing** page in the [dashboard](https://app.ledgerbeam.com), and [Billing and credits](/workspace/billing-and-credits) explains what uses credits.

@@ -1,0 +1,127 @@
+---
+title: "Allow Ledgerbeam's IP address"
+sidebarTitle: "Allow Ledgerbeam's IP"
+description: "Let Ledgerbeam reach a database that only accepts connections from known addresses."
+---
+
+If your database only accepts connections from approved IP addresses, add Ledgerbeam's address to that list before you connect it. Otherwise the connection test times out or is refused.
+
+<Card title="Ledgerbeam's IP address" icon="network-wired">
+  **`178.156.173.145`**
+
+  Every connection Ledgerbeam makes to your database comes from this one address. If a form asks for a range, enter `178.156.173.145/32`.
+</Card>
+
+<Note>
+  This only applies to databases (PostgreSQL, MySQL, Supabase, MongoDB, Redis, Oracle, Elasticsearch). Apps such as Stripe or HubSpot are reached over their public APIs and need no IP rules.
+</Note>
+
+## Before you start
+
+- Create a **read-only user** for Ledgerbeam. Allowing the IP opens the network path, and the user decides what Ledgerbeam can see. See [Create read-only users](/guides/read-only-users).
+- Make sure the database has a **public hostname or IP**. A database that's only on a private network (say, a private VPC subnet) can't be reached just by allowing an IP. See [If your database is private](#if-your-database-is-private).
+
+## Managed databases
+
+<AccordionGroup>
+  <Accordion title="Amazon RDS and Aurora">
+    1. In the RDS console, open your database and check that **Publicly accessible** is set to **Yes** (under **Connectivity & security**).
+    2. Click the VPC security group listed for the instance.
+    3. Choose **Edit inbound rules** → **Add rule**.
+    4. Set **Type** to your engine (PostgreSQL, MySQL/Aurora…), and **Source** to **Custom** with `178.156.173.145/32`.
+    5. Add a description such as `Ledgerbeam` and click **Save rules**.
+  </Accordion>
+
+  <Accordion title="Google Cloud SQL">
+    1. Open your instance and go to **Connections** → **Networking**.
+    2. Make sure **Public IP** is enabled.
+    3. Under **Authorized networks**, click **Add a network**.
+    4. Name it `Ledgerbeam`, enter `178.156.173.145/32`, and click **Done**, then **Save**.
+  </Accordion>
+
+  <Accordion title="Azure Database for PostgreSQL or MySQL">
+    1. Open your server and go to **Networking**.
+    2. Under **Firewall rules**, add a rule named `Ledgerbeam` with start and end IP both set to `178.156.173.145`.
+    3. Click **Save**.
+  </Accordion>
+
+  <Accordion title="Supabase">
+    Supabase accepts connections from any address unless you've turned on network restrictions.
+
+    1. In your project, go to **Project Settings** → **Database** → **Network Restrictions**.
+    2. If restrictions are on, click **Add restriction** and enter `178.156.173.145/32`.
+  </Accordion>
+
+  <Accordion title="MongoDB Atlas">
+    1. In Atlas, go to **Security** → **Network Access**.
+    2. Click **Add IP Address**, enter `178.156.173.145`, and add the comment `Ledgerbeam`.
+    3. Click **Confirm**. The entry is active once its status shows **Active**.
+  </Accordion>
+
+  <Accordion title="DigitalOcean Managed Databases">
+    1. Open your database cluster and go to **Settings** → **Trusted sources**.
+    2. Click **Edit**, add `178.156.173.145`, and save.
+  </Accordion>
+
+  <Accordion title="Neon">
+    Neon accepts connections from any address unless IP Allow is set.
+
+    1. Go to **Settings** → **Network security** in your project.
+    2. If **IP Allow** is on, add `178.156.173.145` and save.
+  </Accordion>
+
+  <Accordion title="Elastic Cloud">
+    1. In the Elastic Cloud console, go to **Security** → **Network security** (traffic filters).
+    2. If your deployment has IP filtering rules, add one that allows `178.156.173.145`, and apply it to the deployment.
+  </Accordion>
+</AccordionGroup>
+
+## Self-hosted databases
+
+Allow the address in the database itself and in any firewall in front of it.
+
+<Tabs>
+  <Tab title="PostgreSQL">
+    1. In `postgresql.conf`, make sure the server listens on a public interface, for example `listen_addresses = '*'`.
+    2. In `pg_hba.conf`, add a line for the Ledgerbeam user:
+       ```
+       hostssl  your_database  ledgerbeam_readonly  178.156.173.145/32  scram-sha-256
+       ```
+    3. Reload PostgreSQL, for example `SELECT pg_reload_conf();`.
+  </Tab>
+  <Tab title="MySQL">
+    1. In your MySQL config, make sure `bind-address` isn't limited to `127.0.0.1`.
+    2. Create the user for Ledgerbeam's address:
+       ```sql
+       CREATE USER 'ledgerbeam_readonly'@'178.156.173.145' IDENTIFIED BY 'a-strong-password';
+       GRANT SELECT ON your_database.* TO 'ledgerbeam_readonly'@'178.156.173.145';
+       ```
+  </Tab>
+  <Tab title="Firewall (ufw)">
+    Allow the database port from Ledgerbeam only, for example PostgreSQL on 5432:
+    ```bash
+    sudo ufw allow from 178.156.173.145 to any port 5432 proto tcp
+    ```
+    Use your cloud provider's firewall or security group as well if the server has one.
+  </Tab>
+</Tabs>
+
+## If your database is private
+
+If you'd rather not give the database a public address at all, PostgreSQL and MySQL can connect through an SSH tunnel. Ledgerbeam signs in to a bastion (jump) host that does have a public address, and reaches the database from there. In that case, allow `178.156.173.145` on the bastion's SSH port (usually `22`) instead of the database port. [Connect through a bastion host](/guides/ssh-tunnel) walks through it.
+
+<Note>
+  Ledgerbeam won't connect straight to a private address like `10.x.x.x`, `192.168.x.x` or `localhost`. Those only make sense inside your own network, so use an SSH tunnel for them.
+</Note>
+
+## Check the connection
+
+Back in Ledgerbeam, click **Test connection** on the connection form.
+
+- **Connected**: you're done. Click **Connect**.
+- **An error mentioning a timeout**: the address isn't allowed yet, or the database has no public access. Recheck the steps above. Some providers take a minute to apply changes.
+- **An error about the password or authentication**: good news, the network path works. Check the username, password and database name.
+
+Each database's page lists its common errors: [PostgreSQL](/connections/postgresql#troubleshooting), [MySQL](/connections/mysql#troubleshooting), [Supabase](/connections/supabase#troubleshooting).
+
+Still stuck? Email [support@ledgerbeam.com](mailto:support@ledgerbeam.com) with the database provider and the error you see.

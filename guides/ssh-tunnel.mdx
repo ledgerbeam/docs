@@ -1,0 +1,182 @@
+---
+title: "Connect through a bastion host"
+sidebarTitle: "SSH tunnels"
+description: "Reach a database on a private network by tunnelling through a bastion host over SSH."
+---
+
+If your database lives on a private network, with no public address, Ledgerbeam can't reach it directly. The usual answer is a bastion (or jump) host: a small server with a public address that can talk to the database. Ledgerbeam signs in to the bastion over SSH and opens the database connection from there. The database itself never has to face the internet.
+
+[PostgreSQL](/connections/postgresql) and [MySQL](/connections/mysql) have an **SSH Tunnel** option. For the other databases, see [No SSH access? Forward a port instead](#no-ssh-access-forward-a-port-instead).
+
+## How it works
+
+1. Ledgerbeam connects to your bastion's SSH port from `178.156.173.145`.
+2. It signs in with the username and key (or password) you gave it.
+3. It asks the bastion to open a connection to the database's private address, and sends the database traffic through that.
+
+Ledgerbeam only uses SSH for port forwarding. It never runs commands on the bastion, so the SSH user doesn't need a shell.
+
+## Set up the bastion
+
+<Steps>
+  <Step title="Check the bastion can reach the database">
+    On the bastion, with your database's private address and port:
+
+    ```bash
+    nc -zv 10.0.1.20 5432
+    ```
+
+    You want to see `succeeded` or `open`. Use `3306` for MySQL.
+  </Step>
+  <Step title="Create a user for Ledgerbeam">
+    A dedicated user keeps things tidy and easy to revoke:
+
+    ```bash
+    sudo adduser --disabled-password --gecos "" ledgerbeam
+    ```
+
+    Then generate a key pair on your own machine:
+
+    ```bash
+    ssh-keygen -t ed25519 -f ledgerbeam_bastion -C ledgerbeam
+    ```
+
+    Put the contents of `ledgerbeam_bastion.pub` in `/home/ledgerbeam/.ssh/authorized_keys` on the bastion. Keep `ledgerbeam_bastion` (the private key) for the form.
+  </Step>
+  <Step title="Lock the user down (recommended)">
+    Prefix the key in `authorized_keys` so it can only forward to the database and can't open a shell:
+
+    ```text
+    restrict,port-forwarding,permitopen="10.0.1.20:5432" ssh-ed25519 AAAA... ledgerbeam
+    ```
+
+    `restrict` turns everything off, and the next two options turn back on only forwarding to that one address. The `sshd` setting `AllowTcpForwarding` must not be `no` for this user.
+  </Step>
+  <Step title="Only let Ledgerbeam in">
+    Open the bastion's SSH port to `178.156.173.145`. With `ufw`:
+
+    ```bash
+    sudo ufw allow from 178.156.173.145 to any port 22 proto tcp
+    ```
+
+    On AWS, add an inbound rule to the bastion's security group: **SSH**, port `22`, source `178.156.173.145/32`. The database's own security group has to allow the bastion.
+  </Step>
+</Steps>
+
+## Fill in the form
+
+On the PostgreSQL or MySQL form, choose **SSH Tunnel** under **Connection Method**. A few more fields appear:
+
+| Field | What to enter |
+| --- | --- |
+| **SSH Host address** | The bastion's public hostname or IP. |
+| **SSH Port** | Usually `22`. |
+| **SSH Username** | The user you created, for example `ledgerbeam`. |
+| **SSH Authentication** | **SSH Key** (recommended) or **Password**. |
+| **SSH Private Key** | The whole private key file, including the `-----BEGIN` and `-----END` lines. |
+| **SSH Passphrase** | Only if the key has one. |
+| **SSH Password** | If you picked **Password** instead of a key. |
+
+Then fill in the database fields as the bastion sees them. **Host address** is the database's private address (`10.0.1.20`, or an internal name like `mydb.internal`), and **Port** is the database port. The username, password and SSL settings are the database's own.
+
+Ledgerbeam reads keys in the OpenSSH format (`-----BEGIN OPENSSH PRIVATE KEY-----`) and the older PEM formats (`BEGIN RSA PRIVATE KEY`, `BEGIN EC PRIVATE KEY`, `BEGIN PRIVATE KEY`). Ed25519, ECDSA and RSA keys all work. PuTTY `.ppk` files don't, so convert them first with `puttygen key.ppk -O private-openssh -o key`.
+
+The private key, passphrase and password are encrypted with AES-256 when you save, and they never come back in API responses.
+
+## Host key checks
+
+The first time you save the connection, Ledgerbeam records the bastion's host key fingerprint. Every connection after that checks the bastion still presents the same key, and refuses to connect if it doesn't. That stops anyone from quietly putting a different server in the bastion's place.
+
+If you rebuild the bastion or rotate its host key on purpose, connections fail with `the SSH host key changed`. Edit the connection, paste the SSH key (or password) again and save. Ledgerbeam then trusts the new host key. Changing the **SSH Host address** or **SSH Port** does the same.
+
+## SSL through a tunnel
+
+The tunnel itself is encrypted by SSH between Ledgerbeam and the bastion. The hop from the bastion to the database is only encrypted if the database connection uses SSL, so keep **SSL Mode** on **Require** or stricter if that hop crosses a network you don't fully trust.
+
+**Verify Full** checks the certificate against the **Host address**, which works when you use the database's real host name. If you use a private IP, pick **Verify CA**.
+
+## No SSH access? Forward a port instead
+
+If you can't give Ledgerbeam an SSH login, the bastion can pass the connection through on its own. You run a small TCP forwarder on the bastion, and only Ledgerbeam's IP can reach it. This also works for MongoDB, Redis and the other databases that don't have an SSH option.
+
+This example forwards port `15432` on the bastion to a private PostgreSQL server at `10.0.1.20:5432`. Use `3306` for MySQL.
+
+<Steps>
+  <Step title="Check the bastion can reach the database">
+    On the bastion:
+
+    ```bash
+    nc -zv 10.0.1.20 5432
+    ```
+
+    You want to see `succeeded` or `open`.
+  </Step>
+  <Step title="Run a forwarder">
+    `socat` is a simple choice. Install it (`sudo apt install socat` on Ubuntu or Debian) and run:
+
+    ```bash
+    socat TCP-LISTEN:15432,fork,reuseaddr TCP:10.0.1.20:5432
+    ```
+
+    To keep it running after you log out and across reboots, run it as a service. A minimal systemd unit at `/etc/systemd/system/ledgerbeam-forward.service`:
+
+    ```ini
+    [Unit]
+    Description=Forward Ledgerbeam to the database
+    After=network-online.target
+
+    [Service]
+    ExecStart=/usr/bin/socat TCP-LISTEN:15432,fork,reuseaddr TCP:10.0.1.20:5432
+    Restart=always
+
+    [Install]
+    WantedBy=multi-user.target
+    ```
+
+    Then `sudo systemctl enable --now ledgerbeam-forward`.
+  </Step>
+  <Step title="Only let Ledgerbeam in">
+    Open port `15432` to `178.156.173.145` and nothing else. With `ufw`:
+
+    ```bash
+    sudo ufw allow from 178.156.173.145 to any port 15432 proto tcp
+    ```
+
+    On AWS, add an inbound rule to the bastion's security group instead: **Custom TCP**, port `15432`, source `178.156.173.145/32`. The database's own security group has to allow the bastion.
+  </Step>
+  <Step title="Connect in Ledgerbeam">
+    On the connection form, keep **Connection Method** on **Standard**. Set **Host address** to the bastion's public IP or hostname, and **Port** to `15432`. Everything else (database, user, password) is the database's own.
+  </Step>
+</Steps>
+
+<Note>
+  The forwarder passes bytes through untouched, so the connection is only as encrypted as the database connection itself. Turn on SSL in the connection's **SSL Mode** where you can (Verify CA for PostgreSQL, since the certificate names the database host, not the bastion; Require for MySQL).
+</Note>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="couldn't reach the SSH host">
+    Ledgerbeam can't open a connection to the bastion's SSH port. Check the firewall or security group allows `178.156.173.145` on that port, and that the **SSH Host address** is the bastion's public address.
+  </Accordion>
+  <Accordion title="SSH sign-in failed">
+    The bastion rejected the username, key or password. Check the public key is in that user's `~/.ssh/authorized_keys`, that the file is owned by the user with permissions `600`, and that `sshd` allows the auth method you picked (`PasswordAuthentication` for passwords).
+  </Accordion>
+  <Accordion title="couldn't read the SSH private key">
+    The key isn't in a format Ledgerbeam reads, or part of it is missing. Paste the whole file, including the `BEGIN` and `END` lines. Convert PuTTY keys as shown above.
+  </Accordion>
+  <Accordion title="the SSH private key is protected by a passphrase">
+    Add the key's passphrase in **SSH Passphrase**.
+  </Accordion>
+  <Accordion title="the SSH host couldn't reach ...">
+    Ledgerbeam signed in to the bastion, but the bastion couldn't connect to the database. Run the `nc` check from the setup, check the database's firewall allows the bastion's private IP, and if you used `permitopen`, check it lists the same host and port as the form.
+  </Accordion>
+  <Accordion title="the SSH host key changed">
+    The bastion presented a different host key from the one Ledgerbeam recorded. If you rebuilt it, see [Host key checks](#host-key-checks). If you didn't, find out why before trusting the new key.
+  </Accordion>
+  <Accordion title="The database rejects the user (MySQL)">
+    Through a tunnel, MySQL sees the connection coming from the bastion. Create the database user for the bastion's private address, or for `'%'`.
+  </Accordion>
+</AccordionGroup>
+
+Stuck on a setup that doesn't fit here? Email [support@ledgerbeam.com](mailto:support@ledgerbeam.com) and tell us about your network.

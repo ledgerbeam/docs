@@ -1,0 +1,80 @@
+---
+title: "Filters and variables"
+description: "Add a date range, dropdown or other filter to a board so every widget updates together."
+---
+
+A board filter is a control at the top (or side) of the board, like a date range or a "Country" dropdown. Change it and every widget connected to it runs again with the new value. Each person viewing the board picks their own values; changing a filter doesn't change it for anyone else.
+
+Filters work through **variables** in your widgets' SQL. So setting one up has two parts: put a variable in the query, then connect a board filter to it.
+
+## 1. Add a variable to the widget's query
+
+In the [query editor](/query-editor/overview), write `{{name}}` wherever a value should go:
+
+```sql
+SELECT date_trunc('week', created_at) AS week, count(*) AS signups
+FROM users
+WHERE country = {{country}}
+GROUP BY 1
+ORDER BY 1
+```
+
+If the condition should only apply when someone picks a value, wrap it in `[[ ]]`. With no value, the whole bracketed part is left out:
+
+```sql
+SELECT date_trunc('week', created_at) AS week, count(*) AS signups
+FROM users
+WHERE 1 = 1
+  [[AND country = {{country}}]]
+  [[AND created_at BETWEEN {{signup_dates}}]]
+GROUP BY 1
+ORDER BY 1
+```
+
+Each variable has a type, set in the editor's variable settings:
+
+| Type | Use it for |
+| --- | --- |
+| **Text** | Free text, like an email or an order ID. |
+| **Number** | A number, like a minimum order value. |
+| **Date** | One date. |
+| **Date range** | A start and end date, with presets such as **Last 7 days**, **This month**, **Last quarter** or **This year**. |
+| **Dropdown** | A list of choices, either typed in or loaded from a query. |
+
+Values are passed to your database safely as parameters, not pasted into the SQL text.
+
+Not comfortable editing SQL? Open the widget in the editor and ask the assistant: "Add a date range variable to this query." See [The workspace assistant](/assistant/overview#in-the-query-editor).
+
+## 2. Add the filter to the board
+
+On the board, click **Add filter** (or **Filters** once the board has some). You need edit access.
+
+1. Pick the filter type: **Date range**, **Single date**, **Dropdown**, **Text** or **Number**.
+2. Give it a **Label**, like "Signup date" or "Country". This is what viewers see.
+3. Set the details for its type:
+   - **Allow several values** lets people pick more than one option in a dropdown.
+   - For a dropdown, the choices come from a **List** you type (one per line, as `value, Label`) or **From a query**, such as `SELECT DISTINCT status FROM orders ORDER BY 1`. Describe what you want and click **Write query** to have the AI write that query for you.
+   - **Required** means widgets won't run until a value is picked.
+   - **Default** is the value the board opens with. For date ranges, a relative default like **Last 30 days** is worked out each time the board loads.
+   - For date ranges, **Limit the choices** offers only the presets you pick.
+4. Under the widget list, connect the filter to each widget's variable. Ledgerbeam suggests the obvious match (a widget with one date range variable, or a variable with the same name), and you can connect all suggestions at once. Widgets without variables show "Has no variables".
+5. Save.
+
+The filter shows how many widgets it's connected to, or "Not connected" if none yet.
+
+### Where filters sit
+
+You can place the filter bar in the header, in a row under the header (left, centered or right), pinned to the bottom of the page, or in a left or right sidebar with one filter per row. Viewers can collapse it with **Hide filters**.
+
+## Widget-level variables
+
+A widget can have variables that aren't connected to any board filter. In that case the widget shows its own small controls (inside the table toolbar, for tables) so people can change that one widget without touching the rest of the board.
+
+## Filters from clicks
+
+Clicking a bar, slice or point on a chart can set a filter too. If the board has a filter that matches the column you clicked, choose **Filter by ...** and every connected widget follows. If the widget has a matching variable but the board has no filter for it yet, you can add one from the same menu. See [Drill into a chart](/boards/overview#drill-into-a-chart).
+
+## Filters in shared boards, embeds and reports
+
+- **Public links and embeds** let you decide, per filter, whether viewers can change it, whether it's locked to a value, or whether it's hidden. Locked filters are how one embedded board shows each customer only their own data. See [Sharing and embedding](/boards/sharing).
+- **Scheduled reports and alerts** save the filter values to use each time they run. Relative dates like **Last 7 days** are worked out when it's sent. See [Scheduled reports](/alerts/scheduled-reports).

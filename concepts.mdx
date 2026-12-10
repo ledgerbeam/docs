@@ -1,0 +1,72 @@
+---
+title: "How Ledgerbeam works"
+sidebarTitle: "How it works"
+description: "The handful of ideas behind Ledgerbeam: connections, chats, answers, boards, alerts, the assistant and credits."
+---
+
+Ledgerbeam has a small number of moving parts. Once you know what each one is, the rest of the app makes sense.
+
+## Organizations
+
+Everything lives inside an organization (the app also calls it a workspace). Connections, boards, alerts, saved queries, API keys, credits and team members all belong to one organization. You can be a member of several and switch between them from the menu at the bottom of the sidebar. See [Organizations and settings](/workspace/organizations).
+
+## Connections
+
+A connection is a data source Ledgerbeam can answer questions about: a database (PostgreSQL, MySQL, MongoDB and others) or an app (Stripe, HubSpot, Slack and many more). You add them on the **Connections** page.
+
+When you add a database, Ledgerbeam reads its schema: the tables, columns, types and relationships. That's what lets the AI find the right tables when you ask a question. If your database changes, resync the connection so Ledgerbeam sees the new tables. Apps are read live through their APIs each time you ask; nothing is copied out and stored.
+
+All access is read-only, and credentials are encrypted with AES-256 and never sent to the AI model. Details are in [Connections](/connections/overview) and [Security](/security/overview).
+
+<Note>
+  In the [API reference](/api-reference/introduction) they live under `/v1/connections`. Request bodies that point at a connection, like creating a chat message, name the field `resource_id`.
+</Note>
+
+## Chats
+
+A chat (a "thread" in the API) is a conversation with the AI. Each chat remembers the earlier questions and answers in it, so you can build on them: ask for monthly revenue, then "only for the US", then "as a line chart".
+
+Each question runs against one connection, which you pick under the message box. You can switch connections between questions, and reopening an old chat picks up the connection it was last using. Chats are private to you unless you [share one](/chat/pinning-and-sharing).
+
+## Answers
+
+To answer a question the AI works in steps, and you see them as they happen: it reads the details of the tables it needs, checks real values in columns (so "UK" vs "United Kingdom" doesn't trip it up), runs test queries, and then writes a final query. Every query is checked to make sure it only reads before it runs.
+
+An answer is a short written explanation plus, usually, a result:
+
+- **Table**: rows and columns, with a row count.
+- **Chart**: bar, line or pie.
+- **Schema diagram**: when you ask how your tables relate.
+
+You can always see the SQL behind a result, copy it, open it in the [query editor](/query-editor/overview), or add the result to a board. See [Tables and charts](/chat/tables-and-charts).
+
+## Boards and widgets
+
+A board is a dashboard. Each item on it is a widget: a chart, table, number, pivot table, heading or block of text. Data widgets hold a saved SQL query and a connection, and they run again when you refresh them, so a board always shows current numbers.
+
+Boards can have filters (date ranges, dropdowns) that update every widget at once, tabs to split a big board into pages, comments, and version history. They're private until you share them with teammates (view or edit), with a public link, or as an embed in your own app. See [Boards](/boards/overview).
+
+## The query editor
+
+The query editor is where you write SQL by hand, or build a query by picking a table, columns and filters without SQL. You can add variables like `{{start_date}}` that become filters, switch between table, chart, number and pivot views, save queries, and send any result to a board. See [Query editor](/query-editor/overview).
+
+## Alerts and scheduled reports
+
+Both are attached to a board:
+
+- An **alert** watches one widget and tells you by email or Slack when a condition holds, such as "returns any rows" or "a value goes below 1,000".
+- A **scheduled report** sends the whole board (or chosen widgets) by email or Slack every hour, day, week or month.
+
+See [Alerts](/alerts/overview) and [Scheduled reports](/alerts/scheduled-reports).
+
+## The assistant
+
+The chat page and the **Chat** button in the bottom-right corner of every page are the same assistant. Besides answering data questions, it can make changes for you: create a board, add or rearrange widgets, share a board, schedule a report, invite a teammate, create an API key. It always proposes the change first and waits for you to click **Confirm**. See [The workspace assistant](/assistant/overview).
+
+## Credits
+
+Ledgerbeam is paid for in credits. Asking a question and running a query in the query editor both use credits, billed by how long the work takes. Your plan adds credits each month and you can top up any time. The **Settings > Credits** page shows your balance and every charge. See [Billing and credits](/workspace/billing-and-credits).
+
+## Integrations
+
+Integrations connect Ledgerbeam to the tools your team already works in. Today that's [Slack](/integrations/slack): mention @ledgerbeam in a channel to ask a question, and send alerts and reports to channels. See [Integrations](/integrations/overview).

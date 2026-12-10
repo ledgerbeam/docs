@@ -1,0 +1,88 @@
+---
+title: "Asking questions"
+description: "A walk through the chat screen: sending a question, following up, editing, retrying and stopping."
+---
+
+This page walks through the chat screen itself. If you haven't connected any data yet, do the [Quickstart](/quickstart) first.
+
+## Start a chat
+
+Click **New Chat** at the top of the sidebar. The empty chat shows a few suggested questions and tasks that rotate every few seconds; click one to send it, or ignore them and type your own.
+
+Below the message box you'll find:
+
+- **The data source selector.** The connection your question runs against. Click it to switch, or click the **x** beside it to chat without a data source.
+- **The output picker** (on the full chat page only). Defaults to **Text**, which lets the AI decide whether a table or chart helps. Pick **Table**, **Bar Chart**, **Pie Chart** or **Line Chart** to ask for a specific format. More on this in [Tables and charts](/chat/tables-and-charts).
+- **The model selector**, in the bottom-right corner. See [AI models](/workspace/ai-models).
+
+Type your question and press **Enter**, or click the arrow button.
+
+## Mention tables, columns and more with @
+
+Type `@` in the message box to get a list of things you can point at. With a data source selected, that includes its tables and columns, written like `@public.orders` or `@public.orders.created_at`. It also includes things in your workspace: boards, widgets, saved queries, data sources, teammates, alerts and pages.
+
+Mentions take the guesswork out. "Total of `@public.orders.amount_cents` by month" tells the AI exactly which column you mean, which helps when several tables have an `amount` column.
+
+## Use slash commands
+
+Type `/` at the start of the message box for shortcuts that fill in a request for you to finish:
+
+| Command | What it starts |
+| --- | --- |
+| `/board` | Create a board called ... |
+| `/widget` | Add a chart to a board |
+| `/query` | Write and save a query |
+| `/invite` | Invite someone to the team |
+| `/team` | Who's on the team and what are their roles? |
+| `/api-key` | Create an API key called ... |
+| `/resync` | Resync a data source's tables |
+| `/alerts` | What alerts do we have? |
+| `/boards` | What boards do we have? |
+
+These go through the [workspace assistant](/assistant/overview), which asks you to confirm before changing anything.
+
+## Watch it work
+
+While the answer is on its way, you'll see a status line and a list of steps, such as "Read schema", "Checked values", "Ran query" and "Validated query", each with a short description of what it was looking for. The written answer streams in as it's produced.
+
+Long questions can take a while, especially when the AI needs several test queries. If you can see it's on the wrong track, press **Stop** below the answer or hit `Esc`. Your question stays in the chat, marked "You stopped this response."
+
+## Follow up
+
+Just keep typing. Every message in the chat is part of the context, so you can say "and last year?" or "group that by plan" without repeating yourself.
+
+After an answer, Ledgerbeam often suggests a few follow-up questions under it. Click one to send it as is.
+
+## Edit, retry or regenerate
+
+- **Edit your last question.** Hover over it and click the pencil (**Edit and ask again**). Change the wording and send; the new version is asked as a new turn, and the earlier one stays in the chat.
+- **Regenerate the last answer.** Click the **Regenerate** icon under the latest answer to ask the same question again. Handy after switching to a different model.
+- **Retry after an error.** If something failed (the database timed out, the model was unavailable), the error shows under your question with a **Retry** button.
+
+## See how it got there
+
+Click the **How this was answered** icon under an answer to open the details panel. It lists every step with the SQL that ran, which output it was shown as, how many rows came back, and when it was answered. It's the quickest way to check a number before you share it.
+
+The name of the model that wrote each answer is shown next to these icons too.
+
+<Warning>
+  Answers come from live queries on your data, but the AI can still misread a question. Check the SQL or the details panel before acting on an important figure.
+</Warning>
+
+## Copy the answer
+
+Click the **Copy answer** icon under an answer to copy its text.
+
+## If an answer looks partial
+
+Ledgerbeam limits how many steps the AI can take on one question. If it runs out, you'll see "The analysis hit its step limit, so this answer may be partial." Ask a narrower question, or split it into two.
+
+If a table shows "Showing the first N rows", the result was cut off. Ask for an aggregate ("total by month") or a tighter filter if you need complete figures.
+
+## Find old chats
+
+Your recent chats are listed in the sidebar under **Recents**. Click **Chats** in the sidebar to see all of them with a search box. Pinned chats stay at the top. See [Pinning and sharing chats](/chat/pinning-and-sharing).
+
+## Credits
+
+Each answer uses credits based on how long the work took. See [Billing and credits](/workspace/billing-and-credits). If you run out, you'll see a message asking you to buy credits or upgrade.

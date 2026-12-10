@@ -1,0 +1,194 @@
+---
+title: "Create read-only users"
+sidebarTitle: "Read-only users"
+description: "Copy-paste commands to give Ledgerbeam its own read-only user on each database it connects to."
+---
+
+Ledgerbeam never writes to your data. Every SQL query runs inside a read-only transaction that's rolled back, and anything that isn't a single `SELECT` is refused before it runs. Connectors for MongoDB, Redis, Oracle and Elasticsearch only issue read commands.
+
+So why bother with a read-only user? Because it's the one guarantee that doesn't depend on our code. With a read-only user:
+
+- Even a bug on our side, or a leaked password, can't change or delete anything.
+- You decide exactly which tables Ledgerbeam can see. Anything you don't grant simply doesn't exist for it.
+- You can revoke access in one line, without touching your app's own credentials.
+- Your database's logs show Ledgerbeam's activity under its own name.
+
+The commands below create a user called `ledgerbeam` (or `ledgerbeam_readonly`). Swap in your own database and schema names, and use a long random password.
+
+## PostgreSQL
+
+Connect as an admin, for example with `psql`:
+
+```sql
+CREATE ROLE ledgerbeam_readonly WITH LOGIN PASSWORD 'a-strong-password';
+
+GRANT CONNECT ON DATABASE app TO ledgerbeam_readonly;
+GRANT USAGE ON SCHEMA public TO ledgerbeam_readonly;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO ledgerbeam_readonly;
+
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+  GRANT SELECT ON TABLES TO ledgerbeam_readonly;
+
+ALTER ROLE ledgerbeam_readonly SET default_transaction_read_only = on;
+```
+
+- Repeat the `USAGE`, `SELECT` and `ALTER DEFAULT PRIVILEGES` lines for each extra schema.
+- `ALTER DEFAULT PRIVILEGES` only applies to tables created later by the role that runs it. Run it as the role your migrations use.
+- On PostgreSQL 14 or later, `GRANT pg_read_all_data TO ledgerbeam_readonly;` gives read access to every table in every schema in one go.
+
+To remove it later:
+
+```sql
+REASSIGN OWNED BY ledgerbeam_readonly TO postgres;
+DROP OWNED BY ledgerbeam_readonly;
+DROP ROLE ledgerbeam_readonly;
+```
+
+Next: [Connect PostgreSQL](/connections/postgresql).
+
+## MySQL and MariaDB
+
+```sql
+CREATE USER 'ledgerbeam_readonly'@'178.156.173.145' IDENTIFIED BY 'a-strong-password';
+GRANT SELECT, SHOW VIEW ON app.* TO 'ledgerbeam_readonly'@'178.156.173.145';
+```
+
+- The `@'178.156.173.145'` part means the login only works from Ledgerbeam's address. Use `'%'` if your provider's proxy hides the client address.
+- To limit it to certain tables, grant per table instead: `GRANT SELECT ON app.orders TO ...`.
+- On MariaDB the syntax is the same.
+
+To remove it: `DROP USER 'ledgerbeam_readonly'@'178.156.173.145';`
+
+Next: [Connect MySQL](/connections/mysql).
+
+## Supabase
+
+In your project's **SQL Editor**:
+
+```sql
+create role ledgerbeam_readonly with login password 'a-strong-password';
+
+grant usage on schema public to ledgerbeam_readonly;
+grant select on all tables in schema public to ledgerbeam_readonly;
+
+alter default privileges in schema public
+  grant select on tables to ledgerbeam_readonly;
+
+alter role ledgerbeam_readonly set default_transaction_read_only = on;
+```
+
+Row Level Security applies to this role. For each table with RLS on, add a policy so it can read:
+
+```sql
+create policy "Ledgerbeam can read"
+  on public.orders for select to ledgerbeam_readonly using (true);
+```
+
+When you connect through Supabase's pooler, the username is `ledgerbeam_readonly.<project-ref>`.
+
+Next: [Connect Supabase](/connections/supabase).
+
+## MongoDB
+
+In `mongosh`, as an admin:
+
+```javascript
+use admin
+db.createUser({
+  user: "ledgerbeam",
+  pwd: passwordPrompt(),
+  roles: [{ role: "read", db: "app" }]
+})
+```
+
+The built-in `read` role can list collections and read documents in `app`, nothing else. Add `?authSource=admin` to a `mongodb://` connection string, since the user lives in `admin`.
+
+On **MongoDB Atlas**: **Security** > **Database Access** > **Add New Database User**, then under **Database User Privileges** choose **Only read any database**, or a specific `read` privilege on one database.
+
+To remove it: `db.getSiblingDB("admin").dropUser("ledgerbeam")`.
+
+Next: [Connect MongoDB](/connections/mongodb).
+
+## Oracle
+
+```sql
+CREATE USER ledgerbeam IDENTIFIED BY "a-strong-password";
+GRANT CREATE SESSION TO ledgerbeam;
+```
+
+On Oracle Database 23ai, grant a whole schema:
+
+```sql
+GRANT READ ANY TABLE ON SCHEMA sales TO ledgerbeam;
+```
+
+On older versions, grant each table. This grants every table owned by `SALES`:
+
+```sql
+BEGIN
+  FOR t IN (SELECT table_name FROM all_tables WHERE owner = 'SALES') LOOP
+    EXECUTE IMMEDIATE 'GRANT READ ON SALES."' || t.table_name || '" TO ledgerbeam';
+  END LOOP;
+END;
+/
+```
+
+`READ` is like `SELECT` but can't lock rows. Avoid `SELECT ANY TABLE` without `ON SCHEMA`: it covers every schema in the database, including system ones.
+
+To remove it: `DROP USER ledgerbeam CASCADE;`
+
+Next: [Connect Oracle](/connections/oracle).
+
+## Redis
+
+On Redis 6 or later, create an ACL user:
+
+```
+ACL SETUSER ledgerbeam on >a-strong-password ~* resetchannels -@all +@read +@connection -@dangerous +info +select
+ACL SAVE
+```
+
+The rules apply left to right: start from nothing, allow read and connection commands, remove everything Redis flags as dangerous (including `KEYS`), then add back `INFO` (for server stats) and `SELECT`. Replace `~*` with a pattern like `~cache:*` to limit which keys it can read. `ACL SAVE` only works if you use an ACL file; otherwise add the user to `redis.conf`.
+
+The connection URL then looks like `rediss://ledgerbeam:a-strong-password@host:6379/0`.
+
+To remove it: `ACL DELUSER ledgerbeam`.
+
+Next: [Connect Redis](/connections/redis).
+
+## Elasticsearch
+
+Create an API key that can only read the indices you name. In Kibana **Dev Tools**:
+
+```json
+POST /_security/api_key
+{
+  "name": "ledgerbeam",
+  "role_descriptors": {
+    "ledgerbeam_read": {
+      "cluster": ["monitor"],
+      "indices": [
+        {
+          "names": ["orders", "events-*"],
+          "privileges": ["read", "view_index_metadata", "monitor"]
+        }
+      ]
+    }
+  }
+}
+```
+
+Paste the `encoded` value from the response into Ledgerbeam. `monitor` is needed to list indices; it's read-only.
+
+To revoke it:
+
+```json
+DELETE /_security/api_key
+{ "name": "ledgerbeam" }
+```
+
+Next: [Connect Elasticsearch](/connections/elasticsearch).
+
+## Apps
+
+For apps like Stripe, HubSpot or Shopify there's no user to create. Instead, either sign in (Ledgerbeam asks for read-only access where the app offers it), or create a restricted or read-only API key. Each app's page under Connections says which permissions to tick.

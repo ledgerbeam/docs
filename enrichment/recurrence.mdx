@@ -1,26 +1,42 @@
 ---
-title: "Recurrence Detection"
-slug: "enrichment/recurrence"
+title: "Recurrence"
+description: "How Ledgerbeam flags subscriptions and other charges that are likely to repeat."
 ---
 
-Recurrence detection automatically identifies and groups transactions that follow predictable patterns over time. This powerful feature helps you understand subscription patterns, regular expenses, and recurring income streams by analyzing transaction histories and detecting periodic behaviors.
+The `recurrence` object tells you whether a charge looks like something that will come back, such as a subscription or membership.
 
-### How Recurrence Detection Works
+```json
+"recurrence": {
+  "is_recurring": true,
+  "frequency": "monthly",
+  "next_occurrence": "2027-01-01T00:00:00Z",
+  "confidence_score": 0.95
+}
+```
 
-Our advanced machine learning algorithms analyze transaction patterns to identify recurring behaviors by examining temporal patterns, entity consistency, amount variations, and frequency analysis. The AI model handles real-world scenarios like gaps in patterns, amount variations, and irregular intervals while still detecting true recurring transactions.
+| Field | What's in it |
+| --- | --- |
+| `is_recurring` | `true` if the charge looks recurring. Always `true` for subscription services. |
+| `frequency` | `daily`, `weekly`, `monthly` or `yearly`. Empty when it isn't recurring. |
+| `next_occurrence` | An ISO 8601 estimate of the next charge. Empty when it isn't recurring. |
+| `confidence_score` | 0 to 1. How sure the call is. |
 
-### Recurrence Groups
+## How it's decided
 
-When our system detects recurring patterns, it automatically groups related transactions into "recurrence groups" with shared characteristics like same counterparty, consistent timing, and similar categories. A single merchant can have multiple recurrence groups (e.g., Netflix monthly subscriptions vs. annual renewals), while one-time purchases remain separate.
+Recurrence is judged from the single transaction you send, not from your history. The signals are the kind of business (Netflix, Spotify and Adobe are subscriptions), words in the description like `SUBSCRIPTION`, `MEMBERSHIP`, `RENEWAL`, `AUTO-PAY`, `MONTHLY` or `TRIAL`, and the date you send, which helps estimate `next_occurrence`.
 
-### Recurrence Types
+That means it's a good first guess, not a confirmed pattern. A one-off purchase from a company that usually sells subscriptions can still come back as recurring.
 
-Our system identifies fixed subscriptions (streaming services, software), variable recurring expenses (utility bills, insurance), and income patterns (salary, dividends) to provide comprehensive recurrence detection across all transaction types.
+## Confirming with your own data
 
-### Accuracy and Reliability
+If you have a customer's transaction history, you can firm it up:
 
-Our recurrence detection achieves high accuracy through advanced pattern recognition, noise filtering, temporal analysis, and entity intelligence, with models that continuously improve with more transaction data.
+1. Enrich each transaction and group them by `entity.name`.
+2. For groups where `is_recurring` is `true`, look at the gaps between dates and how much the amounts vary.
+3. Treat it as confirmed once you've seen two or three charges at roughly the expected `frequency`.
 
-### Getting Started
+Free trials are worth watching: they're tagged `trial` in `category.tags`, and the first real charge usually follows soon after.
 
-Ready to implement recurrence detection? Check out our [API Reference](./api) for detailed endpoint documentation, or visit our [Quick Start Guide](./quickstart) to begin detecting recurring patterns in your transaction data.
+<Note>
+  On a cached match, `next_occurrence` is whatever was worked out the last time that merchant was freshly enriched, so it may be in the past. If you need it, calculate it yourself from your transaction's date and `frequency`.
+</Note>

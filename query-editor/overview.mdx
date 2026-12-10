@@ -1,0 +1,98 @@
+---
+title: "Query editor"
+sidebarTitle: "Overview"
+description: "Write SQL or build a query without it, turn the result into a chart, number or pivot table, and add it to a board."
+---
+
+The query editor is for when you want to be exact: write the SQL yourself, or build a query by clicking through tables and columns, then pick exactly how it's drawn. It's also where every board widget is edited.
+
+Open it from **Boards > Query editor**, from **Add > Widget from a query** on a board, from **Open in Query Editor** on a chat answer, or from a widget's **Edit** menu.
+
+## The layout
+
+- **Saved queries** down the left, with a search box. Collapse the sidebar to get more room.
+- **Tabs** along the top, one per open query. Click **+** to start a new query.
+- **The query** in the middle, either as SQL or in the builder.
+- **The results** underneath, with tabs for **Table**, **Chart**, **Number** and **Pivot**.
+
+Pick the connection the query runs on from the selector above the query.
+
+## Write SQL
+
+Choose **SQL** at the top of the query. The editor autocompletes table and column names from the selected connection as you type; press `Ctrl + Space` to see suggestions anywhere.
+
+Click **Run** or press `⌘ + Enter` (`Ctrl + Enter` on Windows). While a query runs you can stop it on the database. Results appear in the table below.
+
+Queries in the editor are always read-only. `SELECT` and `WITH` work; anything that would change data fails.
+
+<Note>
+  A query can run for up to 60 seconds and return up to 50,000 rows. For anything bigger, aggregate in the query (`GROUP BY` day, customer, plan and so on).
+</Note>
+
+### Let the AI write or change it
+
+- Click the **Ask AI to generate query** icon, describe what you want ("every customer with their total spend this year"), and the AI writes the SQL. Use `@` to mention specific tables or columns.
+- With a query already written, use **Ask AI** and describe the change: "add a filter for active users", "sort by revenue", "join the plans table".
+
+You can also open the assistant panel (`⌘ + Shift + L`) while a query is open. It can see the query and edit it in place, as if you'd typed it, so "fix the error in this query" or "make this faster" just work. `⌘ + Z` undoes its edit. See [The workspace assistant](/assistant/overview#in-the-query-editor).
+
+## Build a query without SQL
+
+Choose **Builder** at the top of the query to put it together step by step:
+
+| Step | What you set |
+| --- | --- |
+| **Data** | The table to start from. |
+| **Joins** | Other tables to bring in, as a left join (keeps rows without a match) or inner join (drops them). |
+| **Columns** | Which columns to show, or all of them. |
+| **Filter** | Conditions on rows, like `status is paid` or `created_at in the last 30 days`. |
+| **Summarize** | Calculations such as count, sum or average, grouped by columns such as month or country. |
+| **Filter totals** | Conditions on the summarized results, like "only countries with more than 100 orders". |
+| **Sort** and **Limit** | Order and maximum number of rows. |
+
+Calculations you use often can be saved as metrics with a name and a description of what they count, so the whole team calculates "Revenue" the same way.
+
+Switch to **SQL** at any time to see or edit the SQL the builder produced.
+
+## Variables
+
+Write `{{name}}` in your SQL to make part of the query a variable. It shows up as a control above the results (open **Variables** to set its type, default and options), and on a board it can be connected to a filter. Wrap optional conditions in `[[ ]]` so they're left out when there's no value:
+
+```sql
+SELECT *
+FROM orders
+WHERE 1 = 1
+  [[AND status = {{status}}]]
+  [[AND created_at BETWEEN {{order_dates}}]]
+ORDER BY created_at DESC
+LIMIT 100
+```
+
+Variable types are **Text**, **Number**, **Date**, **Date range** and **Dropdown**. See [Filters and variables](/boards/filters) for how they work on boards.
+
+## Choose how it's drawn
+
+After running a query, use the tabs above the results:
+
+- **Table**: rows and columns. Set column formats, conditional colours, page size and which toolbar tools (search, filter, export) appear.
+- **Chart**: bar, line, area, pie, funnel, map or scatter. Pick the X and Y columns on the **Data** tab, then fine-tune on **Format**, **Appearance**, **Axes** and **Series**. Maps can shade countries or US states, or plot points by latitude and longitude.
+- **Number**: one big figure, with an optional comparison value and label such as "vs last month".
+- **Pivot**: pick row and column groupings and the values to calculate, with optional total rows and columns.
+
+## Save and reuse queries
+
+Queries are saved as you work. Each one appears in the saved queries list with a menu to **Rename**, **Duplicate**, **Add to favorites**, view its **History** or delete it. History lets you compare and restore earlier versions.
+
+## Add the result to a board
+
+Click **Export to Board** above the results (run the query first). Pick a board or choose **Create New Board**, give the widget a name, and save. The widget keeps the query, the connection and the view you chose.
+
+When you open an existing widget with **Edit**, a **Save** bar appears instead; saving updates the widget on its board.
+
+## Resync the schema
+
+If tables or columns were added to the database since you connected it, autocomplete and the builder won't know about them yet. Click **Resync schema**, wait for it to finish, then run the query again.
+
+## Credits
+
+Each run uses credits based on how long the query takes, up to 60 seconds. A run that stops early because a variable is missing or has a bad value doesn't cost anything. See [Billing and credits](/workspace/billing-and-credits).

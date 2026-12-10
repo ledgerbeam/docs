@@ -1,66 +1,56 @@
 ---
 title: "Authentication"
-slug: "authentication"
+description: "Create an API key and send it with every request."
 ---
 
-Start using Ledgerbeam's conversational analytics API in minutes. Create an account, get your API key, and begin querying your data with natural language.
+Every API request needs an API key. Keys belong to a workspace, so anything you do with a key happens in that workspace and uses its credits.
 
-## Sign Up for Free
+## Create a key
 
-Create your account on our [dashboard](https://app.ledgerbeam.com) to access all features. New accounts automatically receive free credits for testing and development.
+<Steps>
+  <Step title="Open the developer settings">
+    In the [dashboard](https://app.ledgerbeam.com), go to **Settings > Developer**.
+  </Step>
+  <Step title="Add a key">
+    Click **New API key**, give it a name (like "Production backend") and an optional description, then click **Create**.
+  </Step>
+  <Step title="Copy it">
+    The key shows up in the list. Use the eye icon to reveal it and the copy button to copy it. Keys start with `lb_`.
+  </Step>
+</Steps>
 
-## Set Up Your Workspace
+You can come back to this page to copy a key again later. Keys don't expire.
 
-After signing up, you'll be guided through creating your workspace. This is where you'll manage your API keys, connect your data sources, view usage analytics, and configure your integration settings.
+## Send the key
 
-<Frame>
-  <img
-    src="/images/settings-api-key.png"
-    style={{ borderRadius:"0.5rem" }}
-    alt=""
-    title=""
-  />
-</Frame>
-
-## Get Your API Key
-
-Create an API key for your workspace. You can find it in the [API Keys section](https://app.ledgerbeam.com/settings/developer) of your dashboard.
-
-  <img
-    src="/images/create-api-key.png"
-    style={{ borderRadius:"0.5rem" }}
-    alt=""
-    title=""
-  />
-
-### Using Your API Key
-
-Include your API key in the `API-KEY` header of your requests:
+Put the key in the `X-API-Key` header:
 
 ```bash
-curl -X POST https://api.ledgerbeam.com/v1/chats/messages \
-  -H "API-KEY: YOUR_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "resource_id": "your_resource_id",
-    "content": "What are my top customers this month?"
-  }'
+curl https://api.ledgerbeam.com/v1/connections \
+  -H "X-API-Key: lb_your_key_here"
 ```
 
-## Security Best Practices
+`Api-Key` works too, and header names aren't case-sensitive, so `API-KEY` is fine if you already use it.
 
-- **Keep your API key secure** - Never expose it in client-side code or public repositories
-- **Use environment variables** - Store your API key in secure environment variables
-- **Rotate keys regularly** - Generate new keys periodically for enhanced security
-- **Monitor usage** - Check your dashboard regularly for unusual activity
-- **Secure your data connections** - Use encrypted connections and store credentials securely
+If the key is missing, wrong or deleted, you get:
 
-## Rate Limits
+```json
+{
+  "error": "Unauthorized access"
+}
+```
 
-Account creation is free. Paid plans include higher limits and priority processing. Check your current plan in the [dashboard](https://app.ledgerbeam.com/settings/billing).
+with status `401`.
 
-## Need Help?
+## Keep keys safe
 
-- **Documentation**: Explore our [API reference](./api-reference/introduction) for detailed examples
-- **Support**: Contact us at [support@ledgerbeam.com](mailto:support@ledgerbeam.com)
-- **Community**: Join our [Discord](https://discord.gg/ledgerbeam) for developer discussions
+- Only use keys from your server. Don't put them in a web page, a mobile app or a public repo. Browsers can't send the key header to the API anyway, because CORS doesn't allow it.
+- Load the key from an environment variable or your secrets manager, not from source code.
+- Use a separate key for each app or environment, so you can delete one without breaking the others.
+- If a key leaks, delete it under **Settings > Developer** and create a new one. Deleting takes effect on the next request.
+
+Keys only reach Ledgerbeam's API. They're never sent to the AI model, and neither are your connection passwords. More on how your data is handled in [Security](/security/overview).
+
+## What a key can do
+
+A key can use everything in the [API reference](/api-reference/introduction): chat, connections, transaction enrichment and billing history. Managing API keys, team members and boards is done in the dashboard.

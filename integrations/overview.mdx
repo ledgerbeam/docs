@@ -1,39 +1,45 @@
 ---
-title: "Overview"
-slug: "integrations/overview"
+title: "Integrations"
+sidebarTitle: "Overview"
+description: "Use Ledgerbeam from the tools your team already works in, and send results out to them."
 ---
 
-Integrations allow you to connect Ledgerbeam with your favorite tools and platforms, enabling you to export data insights, automate workflows, and access your data from anywhere you work.
+Integrations bring Ledgerbeam to where your team already is. They're different from [connections](/connections/overview): a connection is data Ledgerbeam reads and answers questions about, while an integration is a place you use Ledgerbeam from or send results to.
 
-## Available Integrations
+Some tools are both. Slack is an integration (ask @ledgerbeam in a channel, post reports to channels) and can also be a data source (ask about your channels and messages). Notion and Google Sheets are available as data sources today.
 
-Ledgerbeam supports integrations with popular platforms including:
+## What's available
 
-### Communication & Collaboration
+<CardGroup cols={2}>
+  <Card title="Slack" icon="slack" href="/integrations/slack">
+    Ask questions by mentioning @ledgerbeam, and send alerts and scheduled reports to channels. Available now.
+  </Card>
+</CardGroup>
 
-- **[Slack](/integrations/slack)** - Query data by mentioning @ledgerbeam in your channels
-- **[Notion](/integrations/notion)** - Export data insights and reports to your Notion pages
-- **[Google Docs](/integrations/google-docs)** - Export data and reports to Google Docs documents
+To connect Slack, open **Connections**, click **Add connection** and choose **Slack**. Connected integrations appear under **Apps** on the Connections page.
 
-### Analytics & Business Intelligence
+## Not available yet
 
-- **[Metabase](/integrations/metabase)** - Export data insights and analytics
-- **[Retool](/integrations/retool)** - Export data to your Retool applications and internal tools
+These are listed in the app but can't be connected yet. Their pages explain what you can do in the meantime.
 
-### Automation & Workflows
+| Integration | What it's planned to do |
+| --- | --- |
+| [Notion](/integrations/notion) | Send query results and reports to Notion pages. |
+| [Google Docs](/integrations/google-docs) | Send query results and reports to Google Docs. |
+| [Metabase](/integrations/metabase) | Send results to Metabase dashboards. |
+| [Retool](/integrations/retool) | Use Ledgerbeam data in Retool apps. |
+| [Zapier](/integrations/zapier) | Trigger Zaps from your data and send results to other apps. |
+| [Figma](/integrations/figma) | Send charts into Figma designs. |
+| [Lucidchart](/integrations/lucidcharts) | Turn results into diagrams and charts in Lucid. |
 
-- **[Zapier](/integrations/zapier)** - Export data through automated workflows to thousands of apps
+If one of these matters to you, tell us at [support@ledgerbeam.com](mailto:support@ledgerbeam.com). Requests shape what gets built next.
 
-### Design & Visualization
+## Getting data out today
 
-- **[Figma](/integrations/figma)** - Export data visualizations and charts to Figma designs
-- **[Lucidcharts](/integrations/lucidcharts)** - Export data to create diagrams and charts in Lucidcharts
+Whatever tool you use, these work now:
 
-## Getting Started
-
-Each integration has its own setup process. Browse the integration guides below to find step-by-step instructions for connecting your preferred tools.
-
-## Need Help?
-
-If you need assistance setting up an integration or have questions about a specific platform, please contact our support team at [support@ledgerbeam.com](mailto:support@ledgerbeam.com).
-
+- **Export a table** as CSV or Excel from any table's **Export** menu, in chat or on a board.
+- **Share a chat** with a read-only link. See [Pinning and sharing chats](/chat/pinning-and-sharing).
+- **Share a board** with a public link, or embed it in your own app with a signed token. See [Sharing and embedding boards](/boards/sharing).
+- **Email a board on a schedule**, with tables attached as CSV. See [Scheduled reports](/alerts/scheduled-reports).
+- **Call the API** from your own code or any tool that can make HTTP requests. See [API keys](/workspace/api-keys) and the [API reference](/api-reference/introduction).

@@ -1,97 +1,80 @@
 ---
-title: "Introduction"
-slug: "api-reference/introduction"
+title: "API introduction"
+sidebarTitle: "Introduction"
+description: "What the Ledgerbeam API covers, how to call it, and what comes back."
 ---
 
-Welcome to the Ledgerbeam API Reference. Our RESTful API provides programmatic access to conversational analytics, allowing you to query your data using natural language, manage resources, and interact with your data sources.
+The Ledgerbeam API lets you do from your own code what you do in the dashboard: ask questions about a connection and get answers back, manage connections, and enrich bank transactions. It's a JSON API over HTTPS.
 
 ## Base URL
 
-All API requests should be made to:
 ```
 https://api.ledgerbeam.com/v1
 ```
 
 ## Authentication
 
-All API requests require authentication using your API key. Include it in the `API-KEY` header:
+Send your API key in the `X-API-Key` header. Create keys in the dashboard under **Settings > Developer**. See [Authentication](/authentication) for details.
 
 ```bash
-API-KEY: YOUR_API_KEY
+curl https://api.ledgerbeam.com/v1/connections \
+  -H "X-API-Key: $LEDGERBEAM_API_KEY"
 ```
 
-See our [Authentication guide](../authentication) for details on obtaining and using your API key.
+Call the API from your server, not from a browser. Anyone with the key can spend your credits.
 
-## Request Format
+## Your first question
 
-All requests should include the following headers:
-- `Content-Type: application/json`
-- `API-KEY: YOUR_API_KEY`
+<Steps>
+  <Step title="Find a connection">
+    [List connections](/api-reference/connections/list) returns your connections. Copy the `id` of the one you want to ask about. If you don't have one yet, add it in the dashboard or with [Create connection](/api-reference/connections/create).
+  </Step>
+  <Step title="Ask">
+    ```bash
+    curl -X POST https://api.ledgerbeam.com/v1/chats/messages \
+      -H "X-API-Key: $LEDGERBEAM_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d '{"resource_id": "YOUR_CONNECTION_ID", "content": "How many new customers signed up last week?"}'
+    ```
+  </Step>
+  <Step title="Read the answer">
+    The written answer is in `meta.answer`. Pass the returned `thread_id` with your next message to ask a follow-up. [Create message](/api-reference/chats/create-message) covers tables, charts and streaming.
+  </Step>
+</Steps>
 
-## Response Format
+## Requests and responses
 
-All API responses are returned in JSON format with the following structure:
+- Send request bodies as JSON with `Content-Type: application/json`.
+- IDs are UUID strings.
+- Successful calls return `200` with a JSON body. Actions that don't return an object (update, delete, archive) return `{"message": "..."}`.
+- Errors return a JSON body with an `error` field. [Errors](/errors) lists the status codes and shapes.
 
-### Success Response
-```json
-{
-    // Response data here
-}
-```
+## Credits
 
-### Error Response
-```json
-{
-  "error": {
-    "field_name": [
-      "Error message here"
-    ]
-  }
-}
-```
+Some calls use credits from your workspace balance:
 
-Or for general errors:
-```json
-{
-  "error": "Error message here"
-}
-```
+| Call | Cost |
+| --- | --- |
+| [Create message](/api-reference/chats/create-message) | 25 credits per second of work, up to 1,500 |
+| [Enrich a transaction](/api-reference/transactions/enrich) | 100, 400 or 1,200 depending on the match |
 
-## Rate Limits
+Everything else is free. [List credit history](/api-reference/billing/credit-history) shows where credits went.
 
-- **Free Plan**: 1,000 requests per minute
-- **Pro Plan**: 10,000 requests per minute
-- **Enterprise Plan**: Custom limits
+## What's covered
 
-Rate limit headers are included in all responses:
-- `X-RateLimit-Limit`: Maximum requests per window
-- `X-RateLimit-Remaining`: Remaining requests in current window
-- `X-RateLimit-Reset`: Time when the rate limit resets
+<CardGroup cols={2}>
+  <Card title="Chat" href="/api-reference/chats/create-message">
+    Ask questions, continue threads, and manage your thread list.
+  </Card>
+  <Card title="Connections" href="/api-reference/connections/list">
+    Add, test, update and resync connections, and describe their tables and fields.
+  </Card>
+  <Card title="Transactions" href="/api-reference/transactions/enrich">
+    Enrich raw bank and card transactions.
+  </Card>
+  <Card title="Billing" href="/api-reference/billing/credit-history">
+    See plans and your credit history.
+  </Card>
+</CardGroup>
 
-## Error Handling
-
-The API uses standard HTTP status codes:
-
-- `200` - Success
-- `400` - Bad Request (invalid parameters)
-- `401` - Unauthorized (invalid API key)
-- `403` - Forbidden (insufficient permissions)
-- `404` - Not Found
-- `429` - Too Many Requests (rate limit exceeded)
-- `500` - Internal Server Error
-
-See our [Error Handling guide](../errors) for detailed error information.
-
-## Getting Started
-
-1. **Get your API key** from the [dashboard](https://app.ledgerbeam.com)
-2. **Connect a resource** using the [Resources API](./resources/create)
-3. **Make your first query** using the [Chat API](./chats/create-message)
-4. **Explore the endpoints** to understand all available features
-
-## Support
-
-Need help with the API? Check out our:
-- [Quick Start Guide](../chat/quickstart)
-- [Error Handling](../errors) documentation
-- [Support](mailto:support@ledgerbeam.com) team 
+Boards, alerts, team management and the assistant's workspace actions are dashboard-only for now.

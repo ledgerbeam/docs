@@ -1,0 +1,7 @@
+---
+title: "Update possible values"
+openapi: "PUT /connections/{connection_id}/containers/{container_id}/fields/{field_id}/possible-values"
+description: "Give a field's values readable names."
+---
+
+This replaces the whole list. If a `status` column stores numbers, map them to names (`1` is "Paid", `3` is "Refunded") so questions like "how many refunds last month?" work.

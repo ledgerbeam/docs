@@ -1,0 +1,7 @@
+---
+title: "Check connection"
+openapi: "POST /connections/check-connection/{connection_id}"
+description: "Test whether Ledgerbeam can still reach a saved connection."
+---
+
+Useful after you rotate a password or change firewall rules. A failed check usually comes back as a `400` with the reason in `error`; check `success` too, since it can also be `false`.

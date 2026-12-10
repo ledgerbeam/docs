@@ -1,87 +1,71 @@
 ---
-title: "Error Handling"
-slug: "errors"
+title: "Errors"
+description: "Status codes the API returns and what the error bodies look like."
 ---
 
-Ledgerbeam uses conventional HTTP response codes to indicate the success or failure of an API request. In general: Codes in the 2xx range indicate success. Codes in the 4xx range indicate an error that failed given the information provided (e.g., a required parameter was omitted, a request failed, etc.). Codes in the 5xx range indicate an error with Ledgerbeam's servers (these are rare).
+When a request fails, the API returns a non-2xx status and a JSON body. Most of the time that body has a single `error` string you can log or show.
 
-| Code                                   | Description                                                                                                 |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| **200 - OK**                           | Everything worked as expected.                                                                              |
-| **400 - Bad Request**                  | The request was unacceptable, often due to missing a required parameter.                                    |
-| **401 - Unauthorized**                 | No valid API key was provided.                                                                              |
-| **402 - Request Failed**               | The parameters were valid but the request failed.                                                           |
-| **403 - Forbidden**                    | The API key doesn't have permission to perform the request.                                                 |
-| **404 - Not Found**                    | The requested resource doesn't exist.                                                                       |
-| **409 - Conflict**                     | The request conflicts with another request.                                                                 |
-| **429 - Too Many Requests**            | Too many requests hit the API too quickly. We recommend an exponential backoff of your requests.            |
-| **500, 502, 503, 504 - Server Errors** | Something went wrong on Ledgerbeam's end. These are rare and if they happen, please contact us immediately. |
+## Status codes
 
-## Error Response Format
+| Status | When you'll see it |
+| --- | --- |
+| `200` | It worked. |
+| `400` | The request was understood but couldn't be done: the item wasn't found, you're out of credits, a connection test failed, or something went wrong while answering. Read `error` for the reason. |
+| `401` | The API key is missing, wrong or deleted. |
+| `404` | The URL doesn't match any endpoint. |
+| `422` | The body is missing a required field or a field has the wrong type. |
+| `429` | Too many requests to URLs that don't exist (see below). |
+| `500` | Something broke on our side. These are rare. |
 
-Ledgerbeam uses two types of error response formats:
+Note that a missing item (a thread or connection ID that doesn't exist in your workspace) usually comes back as `400`, not `404`. `404` means the path itself is wrong, so check for typos and the `/v1` prefix.
 
-### Field Validation Errors
+## Error bodies
 
-When validation fails for specific fields:
+Most errors look like this:
 
 ```json
 {
-    "error": {
-        "field_name": [
-            "This field is required"
-        ]
-    }
+  "error": "insufficient credits for transaction enrichment, please purchase credits"
 }
 ```
 
-### General Errors
-
-For authentication and other general errors:
+Validation errors (`422`) map each field name to a list of problems:
 
 ```json
 {
-    "error": "Unauthorized access"
+  "error": {
+    "content": ["This field is required"]
+  }
 }
 ```
 
-## Common Error Scenarios
+Typical messages are `This field is required`, `Value is too short`, `Value is too long`, `Must be a number`, `Must be a valid UUID` and `Invalid value`. Field names are in snake_case, matching the request body. If the body isn't valid JSON at all, the parser's message comes back under `error.error`.
 
-### Missing Required Field
+Requests to a path that doesn't exist get a different shape:
 
 ```json
 {
-    "error": {
-        "field_name": [
-            "This field is required"
-        ]
-    }
+  "message": "Resource not found"
 }
 ```
 
-### Unauthorized Access
+## Messages worth handling
 
-```json
-{
-    "error": "Unauthorized access"
-}
-```
+| `error` | What to do |
+| --- | --- |
+| `Unauthorized access` | Check the `X-API-Key` header. See [Authentication](/authentication). |
+| `you're out of credits; buy more credits or upgrade your plan to continue` | Top up under **Settings > Credits** or change plan under **Settings > Billing**. |
+| `this organization has no plan or credits yet; choose a plan or buy credits to continue` | Same: the workspace needs a plan or credits first. |
+| `insufficient credits for transaction enrichment, please purchase credits` | Enrichment needs at least 100 credits, and 1,200 for a fresh lookup. |
+| `pick a data source to ask about` | Add `resource_id` to your [Create message](/api-reference/chats/create-message) call. |
+| `This feature is not enabled for your account. Please contact support to enable this feature.` | You called an endpoint that isn't part of the public API. |
 
-### Invalid API Key
+## Rate limits
 
-```json
-{
-    "error": "Invalid API key"
-}
-```
+There's no request rate limit on the documented endpoints. The only limit is on paths that don't exist: after 4 of those in a minute from the same IP, you get `429` with `"message": "please wait for few minutes, try again later"`. If you hit it, you're almost certainly calling a wrong URL in a loop.
 
-## Best Practices
+## Retrying
 
-- **Handle 429 errors gracefully** - Implement exponential backoff when you receive rate limit errors
-- **Validate input data** - Check your request parameters before sending to avoid 400 errors
-- **Keep API keys secure** - Ensure your API key is valid and has the necessary permissions
-- **Monitor for 5xx errors** - Contact support immediately if you encounter server errors
+Retry `500`s and network errors with a growing delay (1s, 2s, 4s). Don't retry `400`, `401` or `422` without changing the request, because the result will be the same. Be careful retrying [Create message](/api-reference/chats/create-message) and [Enrich a transaction](/api-reference/transactions/enrich), since a retry after a timeout can be billed twice.
 
-## Need Help?
-
-If you're encountering persistent errors or need assistance with error handling, please contact our support team at [support@ledgerbeam.com](mailto:support@ledgerbeam.com) with your request details and error responses.
+If errors keep happening, email support@ledgerbeam.com with the endpoint, the time and the response body.

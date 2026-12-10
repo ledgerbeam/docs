@@ -14,65 +14,333 @@
         "tab": "Guides",
         "groups": [
           {
-            "group": "Get Started",
+            "group": "Get started",
             "pages": [
               "index",
-              "authentication",
-              "errors"
+              "quickstart",
+              "concepts"
             ]
           },
           {
-            "group": "Chat & Conversations",
+            "group": "Chat",
             "pages": [
               "chat/overview",
-              "chat/quickstart"
+              "chat/asking-questions",
+              "chat/writing-good-questions",
+              "chat/tables-and-charts",
+              "chat/pinning-and-sharing"
             ]
           },
           {
-            "group": "Resources",
+            "group": "Boards and alerts",
             "pages": [
-              "resources/overview",
-              "resources/postgresql",
-              "resources/mysql",
-              "resources/supabase",
-              "resources/mongodb",
-              "resources/google-sheets",
-              "resources/stripe",
-              "resources/airtable",
-              "resources/rest-api",
-              "resources/graphql",
-              "resources/authenticated-graphql",
-              "resources/intercom",
-              "resources/elasticsearch",
-              "resources/redis",
-              "resources/oracle",
-              "resources/google-calendar",
-              "resources/google-drive"
+              "boards/overview",
+              "boards/filters",
+              "boards/sharing",
+              "boards/comments-and-history",
+              "alerts/overview",
+              "alerts/scheduled-reports"
+            ]
+          },
+          {
+            "group": "More ways to work",
+            "pages": [
+              "assistant/overview",
+              "query-editor/overview",
+              "analyze/overview"
             ]
           },
           {
             "group": "Integrations",
             "pages": [
               "integrations/overview",
-              "integrations/slack",
-              "integrations/metabase",
-              "integrations/retool",
-              "integrations/zapier",
-              "integrations/notion",
-              "integrations/google-docs",
-              "integrations/figma",
-              "integrations/lucidcharts"
+              "integrations/slack"
+            ]
+          },
+          {
+            "group": "Workspace",
+            "pages": [
+              "workspace/organizations",
+              "workspace/team",
+              "workspace/billing-and-credits",
+              "workspace/ai-models",
+              "workspace/api-keys"
+            ]
+          },
+          {
+            "group": "Security",
+            "pages": [
+              "security/overview"
+            ]
+          },
+          {
+            "group": "Transaction enrichment",
+            "pages": [
+              "enrichment/overview",
+              "enrichment/entity-identification",
+              "enrichment/categorization",
+              "enrichment/recurrence",
+              "enrichment/location"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Connections",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "connections/overview",
+              "connections/how-connecting-works"
+            ]
+          },
+          {
+            "group": "Networking & access",
+            "pages": [
+              "guides/whitelist-ip-addresses",
+              "guides/read-only-users",
+              "guides/ssh-tunnel"
+            ]
+          },
+          {
+            "group": "Databases",
+            "pages": [
+              "connections/mysql",
+              "connections/postgresql",
+              "connections/supabase",
+              "connections/elasticsearch",
+              "connections/mongodb",
+              "connections/oracle",
+              "connections/redis"
+            ]
+          },
+          {
+            "group": "Payments",
+            "pages": [
+              "connections/braintree",
+              "connections/chargebee",
+              "connections/checkout-com",
+              "connections/flutterwave",
+              "connections/gocardless",
+              "connections/lemon-squeezy",
+              "connections/maxio",
+              "connections/mollie",
+              "connections/monnify",
+              "connections/paddle",
+              "connections/paypal",
+              "connections/paystack",
+              "connections/razorpay",
+              "connections/recurly",
+              "connections/square",
+              "connections/stripe",
+              "connections/wise",
+              "connections/xendit"
+            ]
+          },
+          {
+            "group": "E-commerce",
+            "pages": [
+              "connections/bigcommerce",
+              "connections/ebay",
+              "connections/ecwid",
+              "connections/etsy",
+              "connections/gumroad",
+              "connections/shipstation",
+              "connections/shopify",
+              "connections/squarespace",
+              "connections/wix",
+              "connections/woocommerce"
+            ]
+          },
+          {
+            "group": "Accounting & finance",
+            "pages": [
+              "connections/brex",
+              "connections/expensify",
+              "connections/freshbooks",
+              "connections/mercury",
+              "connections/mono",
+              "connections/quickbooks",
+              "connections/ramp",
+              "connections/sage-accounting",
+              "connections/wave",
+              "connections/xero",
+              "connections/zoho-books"
+            ]
+          },
+          {
+            "group": "CRM & sales",
+            "pages": [
+              "connections/apollo",
+              "connections/attio",
+              "connections/calendly",
+              "connections/close",
+              "connections/copper",
+              "connections/freshsales",
+              "connections/hubspot",
+              "connections/insightly",
+              "connections/keap",
+              "connections/outreach",
+              "connections/pipedrive",
+              "connections/salesforce",
+              "connections/salesloft",
+              "connections/zoho-crm"
+            ]
+          },
+          {
+            "group": "Marketing & email",
+            "pages": [
+              "connections/activecampaign",
+              "connections/beehiiv",
+              "connections/brevo",
+              "connections/constant-contact",
+              "connections/customer-io",
+              "connections/drip",
+              "connections/eventbrite",
+              "connections/google-ads",
+              "connections/iterable",
+              "connections/kit",
+              "connections/klaviyo",
+              "connections/mailchimp",
+              "connections/mailerlite",
+              "connections/mailgun",
+              "connections/meta-ads",
+              "connections/omnisend",
+              "connections/postmark",
+              "connections/resend",
+              "connections/sendgrid"
+            ]
+          },
+          {
+            "group": "Customer support",
+            "pages": [
+              "connections/crisp",
+              "connections/freshdesk",
+              "connections/front",
+              "connections/gorgias",
+              "connections/help-scout",
+              "connections/intercom",
+              "connections/livechat",
+              "connections/zendesk"
+            ]
+          },
+          {
+            "group": "Communication",
+            "pages": [
+              "connections/aircall",
+              "connections/dialpad",
+              "connections/slack",
+              "connections/twilio",
+              "connections/zoom"
+            ]
+          },
+          {
+            "group": "Product analytics",
+            "pages": [
+              "connections/amplitude",
+              "connections/fathom",
+              "connections/fullstory",
+              "connections/google-analytics",
+              "connections/hotjar",
+              "connections/matomo",
+              "connections/mixpanel",
+              "connections/plausible",
+              "connections/posthog"
+            ]
+          },
+          {
+            "group": "Productivity",
+            "pages": [
+              "connections/airtable",
+              "connections/asana",
+              "connections/basecamp",
+              "connections/cal-com",
+              "connections/clickup",
+              "connections/coda",
+              "connections/jotform",
+              "connections/monday",
+              "connections/notion",
+              "connections/smartsheet",
+              "connections/surveymonkey",
+              "connections/tally",
+              "connections/todoist",
+              "connections/trello",
+              "connections/typeform",
+              "connections/wrike"
+            ]
+          },
+          {
+            "group": "Engineering",
+            "pages": [
+              "connections/bitbucket",
+              "connections/github",
+              "connections/gitlab",
+              "connections/jira",
+              "connections/linear",
+              "connections/pagerduty",
+              "connections/sentry",
+              "connections/shortcut"
+            ]
+          },
+          {
+            "group": "HR & people",
+            "pages": [
+              "connections/ashby",
+              "connections/bamboohr",
+              "connections/clockify",
+              "connections/deel",
+              "connections/greenhouse",
+              "connections/gusto",
+              "connections/harvest",
+              "connections/hibob",
+              "connections/lever",
+              "connections/personio",
+              "connections/remote",
+              "connections/rippling",
+              "connections/teamtailor",
+              "connections/toggl-track",
+              "connections/workable"
+            ]
+          },
+          {
+            "group": "Identity & KYC",
+            "pages": [
+              "connections/onfido",
+              "connections/persona",
+              "connections/sumsub"
+            ]
+          },
+          {
+            "group": "Google",
+            "pages": [
+              "connections/gmail",
+              "connections/google-calendar",
+              "connections/google-drive",
+              "connections/google-search-console",
+              "connections/google-sheets"
+            ]
+          },
+          {
+            "group": "APIs",
+            "pages": [
+              "connections/authenticated-graphql",
+              "connections/graphql",
+              "connections/rest-api"
             ]
           }
         ]
       },
       {
         "tab": "API Reference",
+        "openapi": "api-reference/openapi.json",
         "groups": [
           {
-            "group": "API Documentation",
+            "group": "Getting started",
             "pages": [
-              "api-reference/introduction"
+              "api-reference/introduction",
+              "authentication",
+              "errors"
             ]
           },
           {
@@ -88,15 +356,33 @@
             ]
           },
           {
-            "group": "Resources",
+            "group": "Connections",
             "pages": [
-              "api-reference/resources/list",
-              "api-reference/resources/create",
-              "api-reference/resources/get",
-              "api-reference/resources/update",
-              "api-reference/resources/delete",
-              "api-reference/resources/check-connection",
-              "api-reference/resources/validate-connection"
+              "api-reference/connections/list",
+              "api-reference/connections/create",
+              "api-reference/connections/get",
+              "api-reference/connections/update",
+              "api-reference/connections/delete",
+              "api-reference/connections/resync",
+              "api-reference/connections/check-connection",
+              "api-reference/connections/validate-connection"
+            ]
+          },
+          {
+            "group": "Connection schema",
+            "pages": [
+              "api-reference/connections/list-containers",
+              "api-reference/connections/update-container",
+              "api-reference/connections/list-fields",
+              "api-reference/connections/update-field",
+              "api-reference/connections/get-possible-values",
+              "api-reference/connections/update-possible-values"
+            ]
+          },
+          {
+            "group": "Transactions",
+            "pages": [
+              "api-reference/transactions/enrich"
             ]
           },
           {
@@ -136,5 +422,175 @@
       "github": "https://github.com/ledgerbeam",
       "linkedin": "https://linkedin.com/company/ledgerbeam"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/how-to-guides/whitelist-ip-addresses",
+      "destination": "/guides/whitelist-ip-addresses"
+    },
+    {
+      "source": "/chat/quickstart",
+      "destination": "/chat/asking-questions"
+    },
+    {
+      "source": "/development",
+      "destination": "/quickstart"
+    },
+    {
+      "source": "/enrichment/navigation",
+      "destination": "/enrichment/overview"
+    },
+    {
+      "source": "/enrichment/reusable-snippets",
+      "destination": "/enrichment/overview"
+    },
+    {
+      "source": "/bank-statements/overview",
+      "destination": "/enrichment/overview"
+    },
+    {
+      "source": "/bank-statements/processing",
+      "destination": "/enrichment/overview"
+    },
+    {
+      "source": "/bank-statements/data-extraction",
+      "destination": "/enrichment/overview"
+    },
+    {
+      "source": "/account-holders/overview",
+      "destination": "/enrichment/overview"
+    },
+    {
+      "source": "/account-holders/recurring-patterns",
+      "destination": "/enrichment/overview"
+    },
+    {
+      "source": "/account-holders/transaction-management",
+      "destination": "/enrichment/overview"
+    },
+    {
+      "source": "/resources/overview",
+      "destination": "/connections/overview"
+    },
+    {
+      "source": "/resources/airtable",
+      "destination": "/connections/airtable"
+    },
+    {
+      "source": "/resources/authenticated-graphql",
+      "destination": "/connections/authenticated-graphql"
+    },
+    {
+      "source": "/resources/elasticsearch",
+      "destination": "/connections/elasticsearch"
+    },
+    {
+      "source": "/resources/google-calendar",
+      "destination": "/connections/google-calendar"
+    },
+    {
+      "source": "/resources/google-drive",
+      "destination": "/connections/google-drive"
+    },
+    {
+      "source": "/resources/google-sheets",
+      "destination": "/connections/google-sheets"
+    },
+    {
+      "source": "/resources/graphql",
+      "destination": "/connections/graphql"
+    },
+    {
+      "source": "/resources/intercom",
+      "destination": "/connections/intercom"
+    },
+    {
+      "source": "/resources/mongodb",
+      "destination": "/connections/mongodb"
+    },
+    {
+      "source": "/resources/mysql",
+      "destination": "/connections/mysql"
+    },
+    {
+      "source": "/resources/oracle",
+      "destination": "/connections/oracle"
+    },
+    {
+      "source": "/resources/postgresql",
+      "destination": "/connections/postgresql"
+    },
+    {
+      "source": "/resources/redis",
+      "destination": "/connections/redis"
+    },
+    {
+      "source": "/resources/rest-api",
+      "destination": "/connections/rest-api"
+    },
+    {
+      "source": "/resources/stripe",
+      "destination": "/connections/stripe"
+    },
+    {
+      "source": "/resources/supabase",
+      "destination": "/connections/supabase"
+    },
+    {
+      "source": "/api-reference/resources/check-connection",
+      "destination": "/api-reference/connections/check-connection"
+    },
+    {
+      "source": "/api-reference/resources/create",
+      "destination": "/api-reference/connections/create"
+    },
+    {
+      "source": "/api-reference/resources/delete",
+      "destination": "/api-reference/connections/delete"
+    },
+    {
+      "source": "/api-reference/resources/get-possible-values",
+      "destination": "/api-reference/connections/get-possible-values"
+    },
+    {
+      "source": "/api-reference/resources/get",
+      "destination": "/api-reference/connections/get"
+    },
+    {
+      "source": "/api-reference/resources/list-containers",
+      "destination": "/api-reference/connections/list-containers"
+    },
+    {
+      "source": "/api-reference/resources/list-fields",
+      "destination": "/api-reference/connections/list-fields"
+    },
+    {
+      "source": "/api-reference/resources/list",
+      "destination": "/api-reference/connections/list"
+    },
+    {
+      "source": "/api-reference/resources/resync",
+      "destination": "/api-reference/connections/resync"
+    },
+    {
+      "source": "/api-reference/resources/update-container",
+      "destination": "/api-reference/connections/update-container"
+    },
+    {
+      "source": "/api-reference/resources/update-field",
+      "destination": "/api-reference/connections/update-field"
+    },
+    {
+      "source": "/api-reference/resources/update-possible-values",
+      "destination": "/api-reference/connections/update-possible-values"
+    },
+    {
+      "source": "/api-reference/resources/update",
+      "destination": "/api-reference/connections/update"
+    },
+    {
+      "source": "/api-reference/resources/validate-connection",
+      "destination": "/api-reference/connections/validate-connection"
+    }
+  ]
 }

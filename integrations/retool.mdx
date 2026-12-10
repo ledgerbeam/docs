@@ -1,64 +1,18 @@
 ---
-title: "Retool Integration"
-slug: "integrations/retool"
+title: "Retool"
+description: "The Retool integration isn't available yet. You can still use Ledgerbeam from Retool through the API or a board link."
 ---
 
-Connect Ledgerbeam to Retool to export data to your Retool applications and internal tools, enabling you to build powerful data-driven applications.
+<Note>
+  The Retool integration isn't available yet. It's listed in the app, but it can't be connected.
+</Note>
 
-## Features
+## Using Ledgerbeam from Retool today
 
-- Export query results to Retool apps
-- Use Ledgerbeam queries as data sources in Retool
-- Build internal tools with real-time data
-- Create custom dashboards and workflows
+**Call the API.** Create an API key under **Settings > Developer** (see [API keys](/workspace/api-keys)), then add a REST API resource in Retool with the base URL `https://api.ledgerbeam.com` and an `API-KEY` header set to your key. A query that sends `POST /v1/chats/messages` with a `resource_id` and your question as `content` returns the answer. See [Create message](/api-reference/chats/create-message).
 
-## Setup Instructions
+Keep the key in Retool's resource settings, not in a component, so it never reaches the browser.
 
-1. Navigate to the Integrations page in your Ledgerbeam dashboard
-2. Click on the Retool integration card
-3. Enter your Retool organization details
-4. Generate and copy your Retool API key
-5. Paste the API key into Ledgerbeam
-6. Click "Connect" to establish the connection
+**Show a board.** Share a board with a [public link](/boards/sharing#public-links) and load the link in Retool's iframe component. Anyone who can see the Retool app can see the board, so lock or hide any filters that should stay fixed.
 
-## Usage
-
-Once connected, you can use Ledgerbeam as a data source in Retool:
-
-1. In your Retool app, add a new resource
-2. Select "Ledgerbeam" as the resource type
-3. Configure your query or use saved queries
-4. Use the data in your Retool components
-
-## API Integration
-
-You can also use Ledgerbeam's API directly in Retool:
-
-```javascript
-// Example Retool query
-await fetch('https://api.ledgerbeam.com/v1/chats/messages', {
-  method: 'POST',
-  headers: {
-    'API-KEY': 'your-api-key',
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    resource_id: 'your-resource-id',
-    content: 'What are my top customers?'
-  })
-})
-```
-
-## Troubleshooting
-
-If you encounter issues:
-
-- Verify your Retool API key is valid
-- Check that your Retool organization allows external integrations
-- Ensure your Ledgerbeam API key has the necessary permissions
-- Review the connection logs in your dashboard
-
-## Need Help?
-
-For additional support, contact us at [support@ledgerbeam.com](mailto:support@ledgerbeam.com).
-
+Want the full integration? Tell us at [support@ledgerbeam.com](mailto:support@ledgerbeam.com).

@@ -1,0 +1,63 @@
+---
+title: "AI models"
+description: "Choose which AI model answers your questions, and connect your own model endpoint for the whole team."
+---
+
+Every chat answer is written by an AI model. Ledgerbeam includes models from several providers, and you can switch between them per message. Owners and admins can also connect your own model endpoint, such as a self-hosted model or a gateway your company already uses.
+
+Whichever model you use, your database passwords and API keys are never sent to it. The model sees your question, your schema and the query results it needs to answer.
+
+## Pick a model
+
+The model selector is in the bottom-right corner under the chat box. Click it and choose a model. Your choice is remembered on this browser and used for every message you send until you change it. You can switch partway through a chat, and each answer shows which model wrote it.
+
+Some reasons to switch:
+
+- **A faster model** for quick lookups ("how many signups yesterday?"). Answers come back sooner and, since credits are charged by time, cost less.
+- **A stronger model** for harder questions that join many tables or need careful reasoning.
+- **A different model to double-check.** If an answer looks off, switch and click **Regenerate**.
+
+## Built-in models
+
+**Settings > Models** lists the built-in models under **Built-in models**, grouped by provider. They're included with your plan and need no setup. At the time of writing they include:
+
+| Provider | Models |
+| --- | --- |
+| Anthropic | Claude Opus 5.5 (the default), Claude Sonnet 5.5, Claude Haiku 5.5, Claude Fable 5.2, Claude Opus 5 |
+| OpenAI | GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Luna |
+| xAI | Grok 4.7, Grok 4.6 |
+| Google | Gemini 4 Hydrogen, Gemini 3.8 Flash |
+
+The list in your selector is the source of truth, since models are added and retired over time. Each one has a short description, such as "Fastest and cheapest" or "Most capable, for the hardest analyses".
+
+## Custom models
+
+A custom model is an endpoint you connect yourself. Once added, everyone in the organization can pick it from the model selector. Only owners and admins can add, edit or remove custom models; others see "Ask an owner or admin to connect one."
+
+### Add a custom model
+
+1. Go to **Settings > Models** and click **Add model**.
+2. Fill in:
+   - **Display name**: what your team sees in the selector, like "Llama 4 (self-hosted)".
+   - **API type**: **OpenAI-compatible (Chat Completions)**, **OpenAI Responses API**, or **Anthropic Messages API**. Most gateways (vLLM, OpenRouter, Groq, Azure) are OpenAI-compatible.
+   - **Base URL**: the endpoint's address, for example `https://api.example.com/v1`. HTTPS only.
+   - **Model ID**: the model name the endpoint expects, like `meta-llama/llama-4-maverick`.
+   - **API key**: the key for that endpoint.
+3. Click **Test connection** to send a test request. You'll see whether it worked, or the error the endpoint returned.
+4. Click **Add model**.
+
+API keys for custom models are encrypted and never shown again. The list shows only a hint of the key.
+
+### Edit or remove one
+
+Click the pencil icon to edit. Leave **API key** blank to keep the current key. If you change the base URL or API type, you have to enter the key again: a stored key is only ever used with the endpoint it was saved for.
+
+Click the trash icon to remove a model. It's removed for everyone, along with its API key.
+
+<Note>
+  The model has to support tool use (function calling), since Ledgerbeam's data agent works by calling tools to read your schema and run queries. If answers fail with a custom model, check that first.
+</Note>
+
+## Using a model from the API
+
+Pass `model` in the body of `POST /v1/chats/messages` to choose a model for that request. Leave it out to use the default. See [Create message](/api-reference/chats/create-message).

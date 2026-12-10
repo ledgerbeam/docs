@@ -1,0 +1,36 @@
+---
+title: "Create connection"
+openapi: "POST /connections"
+description: "Add a connection and start reading its schema."
+---
+
+`type` picks the kind of connection and `meta` holds its settings. For a PostgreSQL database:
+
+```bash
+curl -X POST https://api.ledgerbeam.com/v1/connections \
+  -H "X-API-Key: $LEDGERBEAM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Production DB",
+    "type": "postgres",
+    "meta": {
+      "host": "db.example.com",
+      "port": 5432,
+      "database": "app",
+      "username": "ledgerbeam_ro",
+      "password": "your-password",
+      "schema": ["public"],
+      "ssl_mode": "require"
+    }
+  }'
+```
+
+Supabase takes a connection string in `meta.uri` instead of host and port. The fields for each source match the form in the dashboard; the [connection guides](/connections/overview) walk through them.
+
+A few things to know:
+
+- Test the settings first with [Validate connection](/api-reference/connections/validate-connection). Create doesn't test them for you.
+- The response is just `{"message": "Connection created"}`. Call [List connections](/api-reference/connections/list) to get the new connection's `id`.
+- The connection starts as `analyzing` while Ledgerbeam reads its schema. Questions work once it's `active`.
+- Use a read-only database user. If your database only accepts known IPs, allow 178.156.173.145 ([guide](/guides/whitelist-ip-addresses)).
+- Passwords are encrypted with AES-256 and never returned by the API.

@@ -1,0 +1,9 @@
+---
+title: "List connections"
+openapi: "GET /connections"
+description: "List every connection in the workspace."
+---
+
+Use the `id` from this list wherever an endpoint asks for a `connection_id`, or a `resource_id` in a request body.
+
+Passwords, SSH secrets and app credentials are never included in `meta`.

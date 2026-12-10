@@ -1,51 +1,98 @@
 ---
-title: "Slack Integration"
-slug: "integrations/slack"
+title: "Slack"
+description: "Ask Ledgerbeam questions from Slack, and send alerts and scheduled reports to Slack channels."
 ---
 
-Connect Ledgerbeam to Slack to query your data directly from your Slack channels. Simply mention @ledgerbeam in any channel to ask questions about your data and get instant answers.
+Connect Slack and your team can ask questions about your data without leaving the conversation: mention @ledgerbeam in a channel and the answer arrives in the thread. The same connection lets alerts and scheduled reports post to Slack channels.
 
-## Features
+There's a third, separate use: asking Ledgerbeam about what's *in* your Slack workspace (channels, people, messages). That's covered in [Slack as a data source](/connections/slack).
 
-- Query data using natural language in Slack channels
-- Get instant responses with data insights
-- Share results with your team directly in Slack
-- Access your data without leaving your workflow
+## Connect a Slack workspace
 
-## Setup Instructions
+You'll need permission to install apps in your Slack workspace.
 
-1. Navigate to the Integrations page in your Ledgerbeam dashboard
-2. Click on the Slack integration card
-3. Click "Connect" to authorize Ledgerbeam to access your Slack workspace
-4. Select the channels where you want to enable Ledgerbeam
-5. Start querying by mentioning @ledgerbeam in authorized channels
+<Steps>
+  <Step title="Start from Connections">
+    Open **Connections** in the sidebar, click **Add connection** and choose **Slack**. (You'll land on the Slack integration page, which you can also reach from the Slack card under **Apps** once it's connected.)
+  </Step>
+  <Step title="Add the workspace">
+    Click **Add Workspace**. Slack asks you to approve Ledgerbeam for your workspace. Approve it, and you're sent back to Ledgerbeam.
+  </Step>
+  <Step title="Choose the default data source">
+    On the **Configurations** tab, click **Configure** next to the workspace. Pick the data source Slack questions should run against and click **Save**.
 
-## Usage
+    If you don't pick one, Ledgerbeam uses the first connection in your organization.
+  </Step>
+  <Step title="Send a test message">
+    In the same dialog, choose a channel and click the send button to post a test message. If it arrives, you're set.
+  </Step>
+</Steps>
 
-Once connected, you can query your data by mentioning @ledgerbeam in any authorized channel:
+You can connect more than one Slack workspace to the same organization. Each has its own default data source.
+
+## Ask a question in Slack
+
+Mention @ledgerbeam in a channel, followed by your question:
 
 ```
-@ledgerbeam What are my top customers this month?
+@ledgerbeam how many new customers did we get last week?
 ```
 
-Ledgerbeam will process your query and respond with the results directly in the channel.
+Ledgerbeam replies in a thread on your message. First you'll see a short note that it's working on it, then the answer in the same thread.
 
-## Permissions
+To ask a follow-up, reply in that thread and mention @ledgerbeam again. Messages in the same Slack thread share context, just like a chat in the app, so "and the week before?" works.
 
-The Slack integration requires the following permissions:
-- Read messages in channels where Ledgerbeam is mentioned
-- Post messages in channels where Ledgerbeam is mentioned
-- Access basic workspace information
+Things to know:
+
+- **Answers are text only.** Slack replies don't include tables or charts. Ask for a summary or the few numbers you need; for the full result, ask in the app.
+- **Questions run against the workspace's default data source.** To ask about a different connection, change the default under **Configure**, or ask in the app where you can pick per question.
+- **Each answer uses credits**, the same as an answer in the app. See [Billing and credits](/workspace/billing-and-credits).
+- **Ledgerbeam only reads your data.** Nothing anyone types in Slack can change your database.
+
+If your organization has no connections yet, Ledgerbeam replies "No resources available. Please connect a data source first."
+
+## Send alerts and reports to Slack
+
+Once a workspace is connected, its channels show up in the **Slack** field when you create an [alert](/alerts/overview) or a [scheduled report](/alerts/scheduled-reports). Pick one or more channels; you can send to email and Slack at the same time.
+
+Slack messages show the first rows of each widget with a link to the board for the rest. CSV attachments are email only.
+
+## Ask about your Slack data
+
+On the **Connections** page, the Slack card under **Apps** has a **Turn on** button next to "Ask about channels and messages". Turning it on adds Slack as a data source, so you can ask things like "which channels were most active last week?". Slack data is read live and never stored. See [Slack as a data source](/connections/slack).
+
+## What Ledgerbeam can access
+
+When you approve the app, Slack asks for permission to:
+
+- see messages that mention @ledgerbeam, and read messages in channels and direct messages it's part of,
+- post messages as @ledgerbeam, and join public channels so it can post replies and reports there,
+- list the workspace's channels (public and private ones it's added to) and its members,
+- see basic information about the workspace.
+
+To use @ledgerbeam in a private channel, invite it to the channel first (`/invite @ledgerbeam`).
+
+## Disconnect Slack
+
+On the Slack integration page, open the **Configurations** tab and click **Uninstall** next to the workspace, then confirm. This disconnects the workspace, removes its configured channels, and stops alerts and reports from posting there. Removing the Ledgerbeam app from Slack's own settings disconnects it too.
+
+You can also ask the assistant to disconnect an integration; it'll ask you to confirm.
 
 ## Troubleshooting
 
-If you're having issues with the Slack integration:
+<AccordionGroup>
+  <Accordion title="@ledgerbeam doesn't reply">
+    Check that the workspace shows **Enabled** on the Configurations tab, and that the app is in the channel (invite it with `/invite @ledgerbeam`, especially for private channels). Then check your credit balance under **Settings > Credits**: with no credits, questions can't run.
+  </Accordion>
+  <Accordion title="It answers about the wrong data">
+    Slack questions always use the workspace's default data source. Open **Configure** and pick the right one.
+  </Accordion>
+  <Accordion title="A channel is missing from the list">
+    Private channels only appear once @ledgerbeam has been added to them. Invite it, then reopen the dialog.
+  </Accordion>
+  <Accordion title="Reports stopped posting to Slack">
+    If the workspace was uninstalled (from Ledgerbeam or from Slack), reconnect it, then add the channel to the report again.
+  </Accordion>
+</AccordionGroup>
 
-- Ensure Ledgerbeam has been added to the channels where you want to use it
-- Check that the integration is properly authorized in your Slack workspace
-- Verify your API key is valid and has the necessary permissions
-
-## Need Help?
-
-For additional support, contact us at [support@ledgerbeam.com](mailto:support@ledgerbeam.com).
-
+Still stuck? Email [support@ledgerbeam.com](mailto:support@ledgerbeam.com).

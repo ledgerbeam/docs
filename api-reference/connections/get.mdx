@@ -1,0 +1,14 @@
+---
+title: "Get connection"
+openapi: "GET /connections/{connection_id}"
+description: "Get one connection by its ID."
+---
+
+Check `status` to see whether a connection is ready:
+
+| `status` | Meaning |
+| --- | --- |
+| `analyzing` | Just added. Ledgerbeam is reading the schema. |
+| `active` | Ready to answer questions. |
+| `resyncing` | Re-reading the schema after a [resync](/api-reference/connections/resync). |
+| `error` | The schema couldn't be read. Check the connection settings. |

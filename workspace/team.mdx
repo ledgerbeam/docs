@@ -1,0 +1,57 @@
+---
+title: "Team members and roles"
+sidebarTitle: "Team"
+description: "Invite teammates to your organization, give them a role, and manage invitations and members."
+---
+
+Everyone in an organization shares its connections, boards (once shared with them), alerts and credits. Chats stay private to each person. You manage who's in the organization under **Settings > Team**.
+
+## Invite someone
+
+<Steps>
+  <Step title="Open the invite dialog">
+    Go to **Settings > Team** and click **Invite**.
+  </Step>
+  <Step title="Enter their email and pick a role">
+    Type their email address and choose a role. Each role in the list has a short description of what it's for.
+  </Step>
+  <Step title="Send it">
+    Click **Send Invite**. We email them a link to join. The dialog also shows the invitation link, so you can send it yourself over Slack or anywhere else.
+  </Step>
+</Steps>
+
+You can also invite from chat: "Invite sam@example.com as an analyst". The assistant proposes the invitation and sends it when you confirm. And when you're sharing a board, **Invite someone to your team...** at the bottom of the people search opens the same flow.
+
+### Accepting an invitation
+
+The person clicks the link in the email (or the one you sent them), signs in or creates an account, and lands in your organization with the role you chose. If they only have the token, they can paste it into the **Invite token** field on the join page, which Ledgerbeam shows to anyone signed in who isn't in an organization yet.
+
+## Pending invitations
+
+Invitations waiting to be accepted are listed under **Invitations** on the Team page, with the role they'll get.
+
+- **Resend** sends the email again.
+- Invitations expire after 24 hours. Expired ones show **Send a new invitation** instead.
+- **Cancel invitation** withdraws it; the link stops working.
+
+If you try to invite an address that already has a pending invitation, you'll be told so. Resend the existing one instead.
+
+## Roles
+
+Every member has a role, shown next to their name under **Members**. The person who creates an organization is its **owner**. The other roles you'll see when inviting are **admin**, **developer**, **analyst** and **viewer**; their descriptions in the invite dialog say what each is meant for.
+
+A few things depend on role today:
+
+- **Removing members**: only owners can remove people, and only an owner can remove another owner. Nobody can remove themselves.
+- **Custom AI models**: owners and admins can add, edit and remove custom models in **Settings > Models**. See [AI models](/workspace/ai-models).
+- **Board sharing**: you can share a board with a whole role, such as every analyst, instead of one person at a time. See [Sharing and embedding boards](/boards/sharing).
+
+What someone can do with a particular board depends on the access they've been given to it (view only, view and edit, or owner), not only on their role.
+
+## Remove a member
+
+On the Team page, open the member's menu and choose **Remove from workspace**, then confirm. They lose access to the organization straight away.
+
+## See who's on the team from chat
+
+Ask "Who's on the team and what are their roles?" or type `/team`. Other useful questions: "Who has admin access?", "Resend any pending invitations".

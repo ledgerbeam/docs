@@ -1,26 +1,54 @@
 ---
-title: "Entity Identification"
-slug: "identification"
+title: "Entity identification"
+description: "How Ledgerbeam finds the merchant in a transaction and separates it from payment processors."
 ---
 
-Entity identification serves as the foundation of transaction enrichment. It detects entities within transaction descriptions and categorizes them based on their **role** in the transaction and **type**. All identified entities are accessible through our [Entities API](/entities).
+Most card descriptions mention more than one company. In `SQ* STARBUCKS 10 Union Sq`, Square processed the payment but Starbucks is who you actually paid. Entity identification pulls those apart: the business you paid goes in `entity`, and anyone in between goes in `entity.intermediaries`.
 
-# Transaction Roles
+## The entity
 
-Every transaction involves one or more entities playing specific roles:
-
-- **Account Holder**: The entity whose account is being used for the transaction (may or may not appear in the description)
-- **Counterparty**: The other party in the transaction, typically visible in the description, which can be either a `person` or an `organization`
-- **Intermediaries**: Payment processors, delivery services, or other companies that facilitate the transaction on behalf of the account holder
-
-# Resolving Account Holder Ambiguity
-
-Certain transactions contain information about both the account holder and counterparty within the same description. These situations are particularly challenging to resolve, especially in `business` transactions where multiple organizations might be mentioned.
-
-Consider this transaction example:
-
-```
-PAYPAL *DOORDASH* RESTAURANT SUPPLY CO | REF: 12345 | *********** | *******************
+```json
+"entity": {
+  "name": "Starbucks",
+  "type": "merchant",
+  "website": "https://www.starbucks.com",
+  "description": "Starbucks is a coffeehouse chain. The payment went through Square.",
+  "logo": "https://logos.ledgerbeam.com/www.starbucks.com",
+  "intermediaries": [
+    { "name": "Square", "website": "https://squareup.com", "logo": "https://logos.ledgerbeam.com/squareup.com" }
+  ]
+}
 ```
 
-From this description, we can identify `PAYPAL`, `DOORDASH`, and `RESTAURANT SUPPLY CO` as entities. Without additional context, it's unclear whether the account holder is the restaurant supply company or if they're the counterparty, while PayPal and DoorDash are clearly intermediaries. Providing the `name` of the [account holder](./account-holders) when available can significantly improve accuracy in such ambiguous cases.
+| Field | What's in it |
+| --- | --- |
+| `name` | The name people know the business by, without suffixes like Inc., Ltd. or LLC. `Namecheap`, not `Namecheap Inc.` |
+| `type` | Almost always `merchant`. Can also be `marketplace`, `person` or `intermediary`. |
+| `website` | The official website, found with a web search when the description doesn't make it obvious. |
+| `description` | A sentence about the business and why it was picked as the merchant. Handy when you're checking a result by hand. |
+| `logo` | A logo URL built from the website. Empty website means no useful logo. |
+| `intermediaries` | Payment processors or platforms the money went through. Empty if there were none. |
+| `id` | Ledgerbeam's ID for the merchant. Only set when the result came from a match. |
+
+## Intermediaries
+
+Intermediaries are companies that move the money but didn't sell you anything: Square, Stripe, PayPal, Shopify, Toast, Clover, Adyen, Worldpay, Apple Pay, Google Pay and so on. They often show up as a prefix like `SQ*`, `STRIPE*` or `PAYPAL *`.
+
+Some examples of how descriptions split:
+
+| Description | Entity | Intermediaries |
+| --- | --- | --- |
+| `SQ* STARBUCKS 10 Union Sq` | Starbucks | Square |
+| `PAYPAL *NETFLIX` | Netflix | PayPal |
+| `STRIPE*SONGBOX` | Songbox | Stripe |
+| `CLOVER* JOE'S DINER` | Joe's Diner | Clover |
+| `AMAZON.COM` | Amazon | none |
+| `UBER TRIP HELP.UBER.COM` | Uber | none |
+
+Intermediaries are only returned on a fresh enrichment. When the result comes from a match against an earlier enrichment, `intermediaries` is an empty list. See [How matching works](/enrichment/overview#how-matching-works).
+
+## Getting better results
+
+- Send the description untouched. Prefixes like `SQ*` are exactly what's used to spot the processor.
+- If your processor gives you a cleaner `merchant_name` or an `mcc`, send those too. They're extra evidence for small or local businesses.
+- Check `confidence_score` on the response. It's between 0 and 1, and it drops when the web search couldn't confirm the business. Treat low scores as "needs a human look".

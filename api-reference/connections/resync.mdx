@@ -1,0 +1,7 @@
+---
+title: "Resync connection"
+openapi: "POST /connections/{connection_id}/resync"
+description: "Re-read a connection's schema after it changes."
+---
+
+Run this after you add tables or columns to the source so the AI knows about them. The connection's `status` is `resyncing` until it's done.

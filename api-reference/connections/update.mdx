@@ -1,0 +1,7 @@
+---
+title: "Update connection"
+openapi: "PUT /connections/{connection_id}"
+description: "Change a connection's name, description or settings."
+---
+
+Send the whole connection, not just the fields you're changing. If you change settings that affect which tables are visible (like `schema`), follow up with a [resync](/api-reference/connections/resync).

@@ -1,0 +1,7 @@
+---
+title: "Update field"
+openapi: "PUT /connections/{connection_id}/containers/{container_id}/fields/{field_id}"
+description: "Change how the AI reads a field, or hide it."
+---
+
+Set `visibility` to `hide` for columns the AI shouldn't use, like internal notes. A good `description` helps with columns whose names don't say much, such as `amt_c` ("Invoice total in cents, before tax").

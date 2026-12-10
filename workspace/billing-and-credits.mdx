@@ -1,0 +1,60 @@
+---
+title: "Billing and credits"
+description: "How credits work, what uses them, and how to pick a plan or top up."
+---
+
+Ledgerbeam is paid for with credits. Your organization has one shared balance that everyone on the team draws from. A plan adds credits every month, and you can buy more whenever you need them.
+
+## What uses credits
+
+| What | How it's charged |
+| --- | --- |
+| A chat answer (in the app, the assistant panel, Slack or the API) | By how long the work takes: 25 credits per second, rounded up. |
+| Running a query in the query editor | The same: 25 credits per second, rounded up. |
+| Transaction enrichment | 100, 400 or 1,200 credits per transaction, depending on how it's matched. See [Enrichment](/enrichment/overview). |
+
+For chat answers and editor queries, every run costs at least 1 credit, and no single run is charged for more than 60 seconds, so the most one answer or one query can cost is 1,500 credits. A quick lookup that finishes in 4 seconds costs 100 credits; a harder question that needs several test queries and takes 30 seconds costs 750.
+
+A few details:
+
+- Failed answers are still charged for the time they took. Stopping an answer early is charged for the time up to when you stopped it.
+- An editor query that stops before running because a variable is missing or invalid isn't charged.
+- These charges never take your balance below zero.
+
+<Tip>
+  To spend fewer credits on simple questions, pick a faster model from the model selector. Faster answers cost less because billing is by time. See [AI models](/workspace/ai-models).
+</Tip>
+
+## See your balance and history
+
+Open **Settings > Credits**. The top shows your current balance and plan. Below it, the history lists every credit change with its date, time and description, such as "Chat - Success", "Chat - Failed", "Editor run query - Success" or a top-up, so you can see where credits went.
+
+From here, **Change plan** and **Buy credits** (or **Upgrade**, if you're not on a plan yet) take you to the Billing page.
+
+## Plans
+
+Open **Settings > Billing**. The top line shows your current plan, its status, and when it renews and with how many credits.
+
+The **Recurring** tab lists the plans: **Starter**, **Growth** and **Enterprise**. Each card shows the monthly price, the price per credit, the monthly credits and what's included, such as the number of team members. Enterprise is custom; use **Contact sales** on its card.
+
+- **Subscribe** to start a plan. You're taken to checkout, and brought back to Billing when it's done.
+- **Upgrade** or **Downgrade** to move between Starter and Growth.
+- **Manage subscription** (or **Manage** on your current plan) opens your subscription's billing settings.
+
+You need a plan (or credits) before you can ask questions or run queries. Without one, you'll see "this organization has no plan or credits yet; choose a plan or buy credits to continue."
+
+## Top up with pay as you go
+
+Once you're on a plan, the **Pay as you go** tab lets you buy extra one-off credits on top of it.
+
+Pick one of the preset amounts or type your own, in whole dollars from $10 to $50,000. The panel shows how many credits you'll get and the price per credit. Bigger top-ups get a better rate, and the panel shows the saving. Click **Buy for $...** to check out.
+
+For more than $50,000, or if you'd rather pay by monthly invoice instead of prepaying, contact [support@ledgerbeam.com](mailto:support@ledgerbeam.com).
+
+## Running out
+
+When your balance hits zero, new questions and queries stop with "you're out of credits; buy more credits or upgrade your plan to continue." Anything already running finishes. Top up or change plan, and you can carry on straight away.
+
+## From the API
+
+Requests made with an API key use the same balance and the same rates. You can read your plan options and credit history from the API too: see [Plans](/api-reference/billing/plans) and [Credit history](/api-reference/billing/credit-history).

@@ -1,0 +1,113 @@
+---
+title: "Boards"
+sidebarTitle: "Overview"
+description: "Build dashboards of charts, tables and numbers that stay up to date, from chat answers, queries or the assistant."
+---
+
+A board is a dashboard: a page of widgets that each show a piece of your data. Widgets keep their query, so every time the board refreshes you see current numbers, not a screenshot from last week.
+
+Open **Boards** in the sidebar to see every board you can open, with who it's shared with and your access. Search by name, and switch between grid and list view.
+
+## Create a board
+
+There are three ways:
+
+- **From the Boards page.** Click **New board**, give it a name and an optional description, and save.
+- **From a chat answer.** Click **Add to board** on a table or chart, then choose **Create New Board** in the board list. See [Tables and charts](/chat/tables-and-charts#add-a-result-to-a-board).
+- **Ask the assistant.** "Create a board for weekly revenue with a line chart of revenue per week and a number for this month's total." It proposes the board and each widget, and builds them when you confirm. See [The workspace assistant](/assistant/overview).
+
+New boards are private to you ("Only you" on the Boards page) until you share them.
+
+## Add widgets
+
+Open a board and click **Add** at the top right. You can add:
+
+| Option | What it does |
+| --- | --- |
+| **Ask a question** | Opens a chat on the board's data source. Answers you add to a board from there go to this board by default. |
+| **Widget from a query** | Opens the [query editor](/query-editor/overview). Write or build a query, pick how to show it, and export it to the board. |
+| **Event chart** | Opens [Analyze](/analyze/overview) to build a trend, funnel or retention chart, then save it to this board. |
+| **Heading** | A title to split the board into sections. |
+| **Text** | A block of notes, context or instructions for whoever reads the board. |
+| **Tabs** | Splits the board into tabs. Shown until the board has tabs. |
+
+You can also add a widget from anywhere else: **Add to board** on a chat answer, **Export to Board** in the query editor, or save from Analyze.
+
+### Widget types
+
+Data widgets come in a few shapes, set when you build them in the query editor or chat:
+
+- **Chart**: bar, line, area, pie, funnel, map or scatter.
+- **Table**: rows with search, filters, sorting and export.
+- **Number**: one big figure, optionally compared with another value.
+- **Pivot**: a pivot table with row and column groupings and totals.
+
+## Arrange the board
+
+If you can edit the board, drag a widget by its header to move it and drag its corner to resize it. The board is a grid 12 columns wide, so a full-width widget is 12 columns and a half-width one is 6. Other widgets move out of the way.
+
+Layout changes aren't saved straight away. An **Unsaved changes** bar appears at the bottom; click **Save** to keep them or **Cancel** to put things back.
+
+You can also ask the assistant to do it: "Make the first chart full width", "Put the two numbers side by side at the top".
+
+### Tabs
+
+For a big board, add tabs from **Add > Tabs**. Click **+** in the tab bar to add another tab, and use a tab's menu to rename it, move it left or right, or delete it. To move a widget to another tab, open the widget's menu and choose **Move to tab**. Each tab shows how many widgets it holds.
+
+## Work with a widget
+
+Hover over a widget to see its controls:
+
+- **Comment**: start or open a comment thread on this widget. See [Comments and history](/boards/comments-and-history).
+- **Full screen**: open the widget on its own page.
+- **Refresh**: run the widget's query again now.
+
+The widget menu (the three dots, for editors) has **Rename**, **Edit**, **Move to tab**, **History**, **Create alert** and **Delete**. **Edit** opens the widget in the query editor (or in Analyze for event charts), where you can change the query or how it's drawn and save it back. **Create alert** sets up an [alert](/alerts/overview) on this widget.
+
+### Drill into a chart
+
+Click a bar, slice or point on a chart to open a small menu. Depending on the board you can:
+
+- **Filter by** that value, which sets a board filter so every widget follows.
+- **Add a filter** for that value, if the widget's query has a matching variable.
+- **View these rows**: see the rows behind that bar or point.
+- **Copy value**.
+
+Table cells have a similar menu, with **Filter by this value**.
+
+## Keeping numbers fresh
+
+Every widget shows when its data was last updated. Click **Refresh** on a widget to run it again, or **Refresh all** in the board's **...** menu to refresh everything; a counter shows progress.
+
+Two settings in **... > Edit Board** control freshness:
+
+- **Keep results for**: how long a widget's result is saved and reused before the query runs again. Saved results load instantly and spare your database. Options run from **Don't cache** to **24 hours**; the default is 5 minutes. Clicking **Refresh** always runs the query again.
+- **Auto-refresh**: refresh the board automatically while it's open in a tab, from **Every minute** to **Every hour**, or **Off**. A small timer in the header shows the interval.
+
+If auto-refresh is more frequent than the cache, widgets only change as often as the cache allows. The dialog warns you about that.
+
+## Edit or delete a board
+
+From the **...** menu in the board header:
+
+- **Edit Board** changes the name, description and freshness settings.
+- **History & activity** shows who changed what. See [Comments and history](/boards/comments-and-history).
+- **Public link & embed** and **Subscriptions & alerts** are covered in [Sharing and embedding](/boards/sharing) and [Alerts](/alerts/overview).
+- **Delete Board** removes the board and its widgets. Only the board's owner can delete it.
+
+## In this section
+
+<CardGroup cols={2}>
+  <Card title="Filters and variables" icon="filter" href="/boards/filters">
+    One date range or dropdown that updates every widget on the board.
+  </Card>
+  <Card title="Sharing and embedding" icon="share-nodes" href="/boards/sharing">
+    Share with teammates, publish a link, or embed a board in your own app.
+  </Card>
+  <Card title="Comments and history" icon="comments" href="/boards/comments-and-history">
+    Discuss widgets with your team and restore earlier versions.
+  </Card>
+  <Card title="Alerts and reports" icon="bell" href="/alerts/overview">
+    Get told when a widget crosses a line, or send the board on a schedule.
+  </Card>
+</CardGroup>

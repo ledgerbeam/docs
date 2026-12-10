@@ -1,0 +1,70 @@
+---
+title: "Writing good questions"
+description: "How to phrase questions so Ledgerbeam picks the right tables and gives you the number you actually meant."
+---
+
+You don't need special syntax. Ledgerbeam reads plain English and has your schema in front of it. But the AI only knows what's in your data and what you tell it, so a few habits make a big difference.
+
+## Say what you're measuring
+
+"How are we doing?" leaves the AI guessing. "What was revenue last month, and how does it compare to the month before?" tells it the metric, the period and the comparison.
+
+| Instead of | Try |
+| --- | --- |
+| "Show me sales" | "Total order value per week for the last 12 weeks" |
+| "Top customers" | "Top 10 customers by total spend, all time" |
+| "Are users active?" | "How many users logged in at least once in the last 7 days?" |
+| "Churn" | "How many subscriptions were cancelled each month this year?" |
+
+## Give a time range
+
+Most business questions have one, even if it's implied. "This quarter", "last 30 days", "since January 1" and "in 2025" all work. If you leave it out, the AI may pick a sensible default or use all time, and either one might not be what you wanted.
+
+## Define your terms when they're ambiguous
+
+Every company has words that mean something specific internally. "Active customer", "churned", "MRR" and "conversion" can each be calculated several ways. Say which one you mean:
+
+- "Count customers as active if they placed an order in the last 90 days."
+- "Revenue means `amount` on paid invoices, minus refunds."
+- "A signup converts when they create their first subscription."
+
+Once you've defined it in a chat, follow-ups in that chat will use your definition.
+
+## Point at the right table or column
+
+If you have several similar tables (say `orders` and `legacy_orders`), mention the one you want with `@`. Type `@` in the message box and pick from the list:
+
+> Total of @public.orders.amount by month for 2025
+
+It's also a good way to ask about a column you know exists but whose name the AI might not guess, like `@public.users.plan_tier`.
+
+## Ask about the data first when you're new to it
+
+If you've just connected a database, let the AI show you around before asking for numbers:
+
+- "Which tables hold customer and payment data, and how do they connect?"
+- "What does the `status` column in `orders` contain?"
+- "Draw a diagram of the tables related to subscriptions."
+
+Ledgerbeam can answer with a schema diagram that shows how tables join.
+
+## One question at a time
+
+"Revenue by month, top products, and churn by plan" is three questions. Ask them separately, or one after another in the same chat. You'll get cleaner answers, and each result can be saved to a board on its own.
+
+## Ask for the shape you want
+
+If you want a chart, say so: "as a line chart", "as a bar chart by region", "a pie of signups by source". On the full chat page you can also pick the format from the output picker under the message box. See [Tables and charts](/chat/tables-and-charts).
+
+For long lists, say how many: "top 20", "the 50 most recent". Ledgerbeam limits detail queries to a sensible number of rows unless you ask for everything, and very large results get cut off. Aggregates ("count per day", "total by country") always give complete figures.
+
+## Help the AI by describing your data
+
+The AI reads table and column descriptions when it decides how to answer. If your schema has cryptic names (`acct_flg_2`, `t_ord`), open the connection from the **Connections** page and add short descriptions to the important tables and columns. A one-line note like "1 if the account is on a paid plan" saves the AI from guessing on every question. You can also set display names and the list of possible values for category columns there. See [Connections](/connections/overview).
+
+## When an answer looks wrong
+
+- Open **How this was answered** under the answer and read the SQL. Most wrong answers come from a filter or join you'd have done differently.
+- Tell it what's off: "That's counting cancelled orders too, exclude them." It will fix the query and answer again.
+- If your database changed recently (new tables or columns), resync the connection so Ledgerbeam sees the current schema. You can ask the assistant to "resync" it, or use `/resync`.
+- Try a different model from the model selector and click **Regenerate**.

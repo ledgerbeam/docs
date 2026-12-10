@@ -1,0 +1,94 @@
+---
+title: "Alerts"
+sidebarTitle: "Overview"
+description: "Get an email or Slack message when a widget's result crosses a line, like revenue below a target or any failed payments."
+---
+
+An alert watches one widget on a board. On a schedule you choose, Ledgerbeam runs the widget's query, checks a condition, and tells you by email or Slack when it holds. You stop refreshing a dashboard to see whether something broke; it comes to you.
+
+Some alerts people set up:
+
+- Daily signups drop below 10.
+- Any payment in the last hour has status `failed`.
+- The queue of unshipped orders returns no rows (good news, or a broken pipeline).
+- Monthly recurring revenue goes above a target.
+
+If you want the whole board sent on a schedule whether or not anything happened, that's a [scheduled report](/alerts/scheduled-reports) instead.
+
+## Before you start
+
+An alert needs a widget whose query returns what you want to check. Usually that's a number or a small table, like "signups today" or "failed payments in the last hour". If you don't have one yet, ask in chat and add the answer to a board, or build it in the [query editor](/query-editor/overview).
+
+You need edit access to the board to add an alert to it.
+
+## Create an alert
+
+There are three ways in:
+
+- **From the widget**: open the widget's menu on the board and choose **Create alert**. The widget is picked for you.
+- **From the Alerts page**: click **Alerts** in the sidebar, then **New alert**, and choose the board.
+- **From the board menu**: **... > Subscriptions & alerts**, then **New alert**.
+
+Or ask the assistant: "Alert me when daily signups drop below 10." It proposes the alert and creates it when you confirm.
+
+### Fill in the alert
+
+<Steps>
+  <Step title="Name and recipients">
+    **Subject** is the alert's name and the subject of the email. Under **Email**, add any addresses, inside your organization or not (press Enter after each). Recipients see what you can see on the board, so be careful with outside addresses.
+
+    Under **Slack**, pick one or more channels. This needs Slack connected first; see [Slack](/integrations/slack).
+  </Step>
+  <Step title="What to watch">
+    In the **Alert** section, choose the widget and the condition:
+
+    | Condition | Fires when |
+    | --- | --- |
+    | **Returns any rows** | The query returns at least one row. Good for "any failed payments" style queries. |
+    | **Returns no rows** | The query returns nothing. |
+    | **A value goes above** | A column's value is above the number you set. |
+    | **A value goes below** | A column's value is below the number you set. |
+
+    For above and below, pick the column and the threshold, and which row counts: **Any row**, **The first row**, or **The last row (latest)**. Use the last row when the widget is a time series and you care about the most recent point.
+  </Step>
+  <Step title="How often to tell you">
+    Choose how it repeats while the condition holds:
+
+    - **Every time it's checked**: you're told on every check while the condition holds.
+    - **Only when it starts**: you're told once, then it stays quiet until the condition stops and starts again.
+    - **Just once**: you're told the first time, then the alert turns itself off.
+  </Step>
+  <Step title="When to check">
+    Under **Check**, choose **Hourly**, **Daily**, **Weekly** or **Monthly**, the time (in 5-minute steps), and the timezone. Weekly alerts can run on several days; monthly ones on a day from 1 to 28 or the **Last day**. New alerts check every hour by default.
+  </Step>
+  <Step title="Filters and message">
+    If the board has filters, set the values the alert should use. Relative dates such as **Last 7 days** are worked out at each check. Optionally add a **Message** that appears at the top of the email.
+  </Step>
+  <Step title="Save">
+    Click **Create alert**. To try it straight away, use **Send now** (or **Save and send now** after editing). If the condition doesn't hold, you'll see "The condition doesn't hold right now, so nothing was sent."
+  </Step>
+</Steps>
+
+## The Alerts page
+
+Click **Alerts** in the sidebar to see every alert on every board you can see. Each row shows what the alert watches, the board it's on, who it tells, and how the last run went.
+
+- Filter the list with **All**, **On**, **Paused** and **Failing**, or search by alert, board or recipient.
+- Use the switch on a row to pause or turn an alert back on.
+- From a row's menu, **Check now** runs the check immediately, **Open board** takes you to the board, and you can delete the alert.
+
+**Check now** tells you what happened: "It holds: sent.", "It still holds; everyone was already told." (when it's set to only tell you when the condition starts), or that the condition doesn't hold.
+
+## When an alert fails
+
+An alert shows as **Failing** when its last run couldn't complete. Common reasons:
+
+- The widget was removed from the board, or the board was deleted.
+- The person who created the alert can no longer open the board.
+- The widget's query failed, for example because the database was unreachable or a column was renamed.
+
+Open the board, fix the widget, then use **Check now** to confirm it's working again.
+
+## Managing alerts with the assistant
+
+The assistant can list alerts ("Which alerts are on right now?"), change them, pause or resume them ("Pause the reports that failed last time"), send or check one right away, and delete them. Every change waits for your confirmation. Slack channels are picked in the app, not through the assistant.

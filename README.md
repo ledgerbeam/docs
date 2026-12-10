@@ -1,32 +1,37 @@
-# Mintlify Starter Kit
+# Ledgerbeam docs
 
-Click on `Use this template` to copy the Mintlify starter kit. The starter kit contains examples including
+The source for [docs.ledgerbeam.com](https://docs.ledgerbeam.com), built with [Mintlify](https://mintlify.com). Navigation and redirects live in `docs.json`.
 
-- Guide pages
-- Navigation
-- Customizations
-- API Reference pages
-- Use of popular components
-
-### Development
-
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview the documentation changes locally. To install, use the following command
+## Preview locally
 
 ```
 npm i -g mint
-```
-
-Run the following command at the root of your documentation (where docs.json is)
-
-```
 mint dev
 ```
 
-### Publishing Changes
+Before you push, run `mint broken-links` to catch dead links.
 
-Install our Github App to auto propagate changes from your repo to your deployment. Changes will be deployed to production automatically after pushing to the default branch. Find the link to install on your dashboard. 
+## Connection pages
 
-#### Troubleshooting
+Most pages under `connections/` are generated from the connector specs in the API repo, so they stay in step with the real fields and tables. Don't edit them by hand. Instead:
 
-- If the dev environment isn't running - Run `mint update` to ensure you have the most recent version of the CLI.
-- Page loads as a 404 - Make sure you are running in a folder with `docs.json`
+1. Change the spec in the API repo (`internal/common/connector/apps/catalog/`), or the hand-written parts here:
+   - `scripts/connections/extras/<id>.md` for extra sections on one connection's page
+   - `scripts/connections/questions.json` for the example questions
+2. Export the catalog from the API repo:
+   ```
+   DOCS_DUMP=$PWD/../../Sites/ledgerbeam/docs/scripts/connections/catalog.json \
+     go test -count=1 -run TestDocsDump ./internal/common/connector/apps/catalog
+   ```
+   Adjust the path to wherever this repo lives.
+3. From this repo's root, run `python3 scripts/connections/generate.py`. It rewrites the connection pages, the catalog on `connections/overview.mdx` and the Connections tab in `docs.json`.
+
+PostgreSQL, MySQL, Supabase and Slack aren't in the connector registry, so their pages are written by hand. They're listed in `HAND_WRITTEN` in the generator.
+
+## Writing style
+
+Write like you're helping a colleague: plain words, short sentences, "you". No em dashes, and no marketing filler like "seamless" or "powerful".
+
+## Publishing
+
+Pushing to the default branch deploys automatically through the Mintlify GitHub app.

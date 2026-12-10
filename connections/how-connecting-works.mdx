@@ -1,0 +1,57 @@
+---
+title: "How connecting works"
+description: "Signing in versus keys, what Ledgerbeam reads, and how to change or remove a connection."
+icon: "key"
+---
+
+This page covers the parts that are the same for every connection. The page for each app or database has the specific steps.
+
+## Signing in or using a key
+
+Many apps give you a choice at the top of the form: **Sign in with ...** or **Use an API key**.
+
+**Signing in** is the quickest. You're sent to the app, you approve read-only access, and you land back in Ledgerbeam with everything set up. There's nothing to copy, and the access is tied to the account you signed in with. Ledgerbeam keeps the sign-in fresh on its own.
+
+**Using a key** is handy when you'd rather not sign in as a person, when your admin hands out keys instead of approving apps, or when you want a key with a very narrow set of permissions. You'll find step-by-step instructions next to every field in the form, and on each connection's page here.
+
+You get the same data either way. If an app only has one option, the form just shows that one.
+
+Some accounting and CRM tools (QuickBooks, Xero, Sage, FreshBooks, Zoho, Salesforce, Gusto) also let you connect through an app you create in your own developer account. It takes a few extra minutes, but it doesn't depend on anyone approving Ledgerbeam. Those pages walk through it.
+
+## What Ledgerbeam can see
+
+Only what the key or the signed-in account can see. If a key can't read refunds, neither can Ledgerbeam. That makes a read-only key, or a read-only database user, the simplest way to control exactly what's shared. There's a [guide with the exact commands](/guides/read-only-users) for every database we support.
+
+When you sign in, Ledgerbeam asks for read scopes only. Each connection's page lists them.
+
+## How your data is read
+
+Apps are read live. When you ask a question, Ledgerbeam fetches what it needs from the app's API at that moment, answers, and doesn't keep a copy. A couple of limits keep things fast:
+
+- Each table holds up to 5,000 rows unless its page says otherwise.
+- Time-based tables, like orders, invoices or events, cover the last 365 days.
+
+Databases are queried directly with SQL (or the database's own query language), so totals and averages are worked out by the database itself. When you first connect a database, Ledgerbeam reads its schema (tables, columns and how they relate) so it knows how to write good queries. If you add tables later, open the connection and click resync.
+
+## Keeping credentials safe
+
+Keys, tokens and passwords are encrypted with AES-256 the moment you save them. They're used only to talk to the app or database you connected, and they're never sent to the AI model. The model sees table and column names and the results of queries, never your credentials. There's more detail in [Security](/security/overview).
+
+Databases see every connection from a single address, `178.156.173.145`. If yours only accepts known addresses, [add that one](/guides/whitelist-ip-addresses).
+
+## Connection status
+
+Every connection on the **Connections** page shows one of these:
+
+| Status | What it means |
+| --- | --- |
+| **Ready** | Connected and ready for questions. |
+| **Setting up** | Ledgerbeam is reading the schema for the first time. This usually takes under a minute. |
+| **Syncing** | Ledgerbeam is reading the schema again after a resync. |
+| **Needs attention** | Ledgerbeam couldn't connect. Usually a key was revoked, a password changed, or a firewall rule was removed. Open the connection to fix it. |
+
+## Changing or removing a connection
+
+Open the connection from the **Connections** page and go to its settings. From there you can update credentials, test the connection again, or delete it.
+
+Deleting a connection removes its saved credentials from Ledgerbeam. To cut off access on the app's side as well, revoke the key you created, or remove Ledgerbeam from the app's list of connected apps if you signed in.

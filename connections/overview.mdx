@@ -1,0 +1,572 @@
+---
+title: "Connections"
+sidebarTitle: "Overview"
+description: "Everything Ledgerbeam can connect to, and where to start."
+icon: "plug"
+---
+
+A connection is anything Ledgerbeam can read from: a database, a spreadsheet, or one of the business tools your team already uses. Once something is connected, you can ask about it in plain English, mix it with your other connections in the same question, and pin the answers to a board.
+
+All connections are read-only. Ledgerbeam reads your data live when you ask a question, so you always see the current numbers, and nothing is copied into a warehouse on our side.
+
+## Adding a connection
+
+1. Go to **Connections** in the dashboard and click **Add connection**.
+2. Pick what you want to connect. You can search, or press <kbd>/</kbd> to jump to the search box.
+3. Sign in, or paste in a key, depending on the app. Each page below explains exactly what to fill in.
+4. Click **Test connection**, then **Connect**.
+
+Databases take a minute to show up as **Ready** while Ledgerbeam reads the schema. Apps are usually ready straight away.
+
+<CardGroup cols={2}>
+  <Card title="How connecting works" icon="key" href="/connections/how-connecting-works">
+    Signing in versus using keys, what Ledgerbeam can see, and how to remove access.
+  </Card>
+  <Card title="Allow Ledgerbeam's IP" icon="network-wired" href="/guides/whitelist-ip-addresses">
+    Your database only accepts known addresses? Start here.
+  </Card>
+  <Card title="Create a read-only user" icon="user-lock" href="/guides/read-only-users">
+    Copy-paste commands for every database we support.
+  </Card>
+  <Card title="Connect through SSH" icon="terminal" href="/guides/ssh-tunnel">
+    Reach a private database through a bastion host.
+  </Card>
+</CardGroup>
+
+## Can't find your tool?
+
+If it has an API, the [REST API](/connections/rest-api) and [GraphQL](/connections/graphql) connections can usually reach it. And if you'd like a proper connection for it, email [support@ledgerbeam.com](mailto:support@ledgerbeam.com) and tell us what you'd want to ask about. Requests genuinely shape what we build next.
+
+## Everything you can connect
+
+{/* catalog:start */}
+
+### Databases
+
+<CardGroup cols={2}>
+  <Card title="MySQL" href="/connections/mysql" icon="https://cdn.ledgerbeam.com/resources/mysql.svg" horizontal>
+    Tables and views in MySQL and MariaDB databases.
+  </Card>
+  <Card title="PostgreSQL" href="/connections/postgresql" icon="https://cdn.ledgerbeam.com/resources/postgresql.svg" horizontal>
+    Tables, views and schemas in any PostgreSQL database.
+  </Card>
+  <Card title="Supabase" href="/connections/supabase" icon="https://cdn.ledgerbeam.com/resources/supabase.png" horizontal>
+    The Postgres database behind your Supabase project.
+  </Card>
+  <Card title="Elasticsearch" href="/connections/elasticsearch" icon="https://cdn.ledgerbeam.com/resources/elasticsearch.svg" horizontal>
+    Indices as tables: up to 5,000 documents of each.
+  </Card>
+  <Card title="MongoDB" href="/connections/mongodb" icon="https://cdn.ledgerbeam.com/resources/mongodb.svg" horizontal>
+    Collections as tables: the latest 5,000 documents of each, nested fields flattened.
+  </Card>
+  <Card title="Oracle" href="/connections/oracle" icon="https://cdn.ledgerbeam.com/resources/oracle.svg" horizontal>
+    Tables of a schema, up to 5,000 rows each.
+  </Card>
+  <Card title="Redis" href="/connections/redis" icon="https://cdn.ledgerbeam.com/resources/redis.svg" horizontal>
+    Keys with their types, sizes, expiry and values, plus server stats.
+  </Card>
+</CardGroup>
+
+### Payments
+
+<CardGroup cols={2}>
+  <Card title="Braintree" href="/connections/braintree" icon="https://logos.ledgerbeam.com/braintreepayments.com" horizontal>
+    Transactions, refunds, disputes, customers and subscriptions.
+  </Card>
+  <Card title="Chargebee" href="/connections/chargebee" icon="https://logos.ledgerbeam.com/chargebee.com" horizontal>
+    Customers, subscriptions with MRR, invoices, transactions, credit notes and item prices.
+  </Card>
+  <Card title="Checkout.com" href="/connections/checkout-com" icon="https://logos.ledgerbeam.com/checkout.com" horizontal>
+    Payments, disputes and financial reports.
+  </Card>
+  <Card title="Flutterwave" href="/connections/flutterwave" icon="https://logos.ledgerbeam.com/flutterwave.com" horizontal>
+    Transactions, transfers, subscriptions, payment plans, settlements and chargebacks.
+  </Card>
+  <Card title="GoCardless" href="/connections/gocardless" icon="https://logos.ledgerbeam.com/gocardless.com" horizontal>
+    Direct Debit payments, mandates, subscriptions, customers, payouts and refunds.
+  </Card>
+  <Card title="Lemon Squeezy" href="/connections/lemon-squeezy" icon="https://logos.ledgerbeam.com/lemonsqueezy.com" horizontal>
+    Orders, subscriptions, subscription invoices, customers and products.
+  </Card>
+  <Card title="Maxio" href="/connections/maxio" icon="https://logos.ledgerbeam.com/maxio.com" horizontal>
+    Subscriptions, customers, invoices, payments and products from Maxio Advanced Billing (Chargify).
+  </Card>
+  <Card title="Mollie" href="/connections/mollie" icon="https://logos.ledgerbeam.com/mollie.com" horizontal>
+    Payments, refunds, chargebacks, customers, subscriptions and settlements.
+  </Card>
+  <Card title="Monnify" href="/connections/monnify" icon="https://logos.ledgerbeam.com/monnify.com" horizontal>
+    Collections (transactions), invoices, refunds and transfers.
+  </Card>
+  <Card title="Paddle" href="/connections/paddle" icon="https://logos.ledgerbeam.com/paddle.com" horizontal>
+    Transactions, subscriptions, customers, adjustments, products and prices from Paddle Billing.
+  </Card>
+  <Card title="PayPal" href="/connections/paypal" icon="https://logos.ledgerbeam.com/paypal.com" horizontal>
+    Transactions, invoices, disputes, subscription plans and products.
+  </Card>
+  <Card title="Paystack" href="/connections/paystack" icon="https://logos.ledgerbeam.com/paystack.com" horizontal>
+    Transactions, customers, subscriptions, refunds, disputes, transfers and settlements.
+  </Card>
+  <Card title="Razorpay" href="/connections/razorpay" icon="https://logos.ledgerbeam.com/razorpay.com" horizontal>
+    Payments, orders, refunds, settlements, customers, subscriptions and disputes.
+  </Card>
+  <Card title="Recurly" href="/connections/recurly" icon="https://logos.ledgerbeam.com/recurly.com" horizontal>
+    Accounts, subscriptions, invoices, transactions and plans.
+  </Card>
+  <Card title="Square" href="/connections/square" icon="https://logos.ledgerbeam.com/squareup.com" horizontal>
+    Payments, orders, refunds, customers, invoices and payouts across locations.
+  </Card>
+  <Card title="Stripe" href="/connections/stripe" icon="https://logos.ledgerbeam.com/stripe.com" horizontal>
+    Payments, customers, subscriptions, invoices and payouts.
+  </Card>
+  <Card title="Wise" href="/connections/wise" icon="https://logos.ledgerbeam.com/wise.com" horizontal>
+    Profiles, multi-currency balances, transfers and account activity.
+  </Card>
+  <Card title="Xendit" href="/connections/xendit" icon="https://logos.ledgerbeam.com/xendit.co" horizontal>
+    Transactions, invoices, disputes and the cash balance.
+  </Card>
+</CardGroup>
+
+### E-commerce
+
+<CardGroup cols={2}>
+  <Card title="BigCommerce" href="/connections/bigcommerce" icon="https://logos.ledgerbeam.com/bigcommerce.com" horizontal>
+    Orders, customers and products.
+  </Card>
+  <Card title="eBay" href="/connections/ebay" icon="https://logos.ledgerbeam.com/ebay.com" horizontal>
+    Seller orders, payout transactions (sales, refunds, fees) and payouts.
+  </Card>
+  <Card title="Ecwid" href="/connections/ecwid" icon="https://logos.ledgerbeam.com/ecwid.com" horizontal>
+    Store orders, customers and products.
+  </Card>
+  <Card title="Etsy" href="/connections/etsy" icon="https://logos.ledgerbeam.com/etsy.com" horizontal>
+    Shop orders (receipts), sold items, listings and reviews.
+  </Card>
+  <Card title="Gumroad" href="/connections/gumroad" icon="https://logos.ledgerbeam.com/gumroad.com" horizontal>
+    Products, sales and membership subscribers.
+  </Card>
+  <Card title="ShipStation" href="/connections/shipstation" icon="https://logos.ledgerbeam.com/shipstation.com" horizontal>
+    Orders from every connected store, shipments with label costs, and customers.
+  </Card>
+  <Card title="Shopify" href="/connections/shopify" icon="https://logos.ledgerbeam.com/shopify.com" horizontal>
+    Orders, customers, products, abandoned checkouts and payouts.
+  </Card>
+  <Card title="Squarespace" href="/connections/squarespace" icon="https://logos.ledgerbeam.com/squarespace.com" horizontal>
+    Store orders, transactions (payments, fees, refunds), products and customer profiles.
+  </Card>
+  <Card title="Wix" href="/connections/wix" icon="https://logos.ledgerbeam.com/wix.com" horizontal>
+    Wix Stores and eCommerce orders, and site contacts.
+  </Card>
+  <Card title="WooCommerce" href="/connections/woocommerce" icon="https://logos.ledgerbeam.com/woocommerce.com" horizontal>
+    Orders, customers, products, coupons and refunds.
+  </Card>
+</CardGroup>
+
+### Accounting & finance
+
+<CardGroup cols={2}>
+  <Card title="Brex" href="/connections/brex" icon="https://logos.ledgerbeam.com/brex.com" horizontal>
+    Card and cash transactions, expenses, accounts, cards, users and transfers.
+  </Card>
+  <Card title="Expensify" href="/connections/expensify" icon="https://logos.ledgerbeam.com/expensify.com" horizontal>
+    Expense reports, expenses, workspaces (policies) and company cards.
+  </Card>
+  <Card title="FreshBooks" href="/connections/freshbooks" icon="https://logos.ledgerbeam.com/freshbooks.com" horizontal>
+    Invoices, payments, expenses and clients.
+  </Card>
+  <Card title="Mercury" href="/connections/mercury" icon="https://logos.ledgerbeam.com/mercury.com" horizontal>
+    Bank accounts, transactions, cards, recipients and invoices.
+  </Card>
+  <Card title="Mono" href="/connections/mono" icon="https://logos.ledgerbeam.com/mono.co" horizontal>
+    Bank accounts linked to your Mono app, their transactions and customers.
+  </Card>
+  <Card title="QuickBooks Online" href="/connections/quickbooks" icon="https://logos.ledgerbeam.com/quickbooks.intuit.com" horizontal>
+    Invoices, payments, bills, expenses, customers, vendors and accounts.
+  </Card>
+  <Card title="Ramp" href="/connections/ramp" icon="https://logos.ledgerbeam.com/ramp.com" horizontal>
+    Card transactions, reimbursements, bills, transfers, cards, users and departments.
+  </Card>
+  <Card title="Sage Accounting" href="/connections/sage-accounting" icon="https://logos.ledgerbeam.com/sage.com" horizontal>
+    Sales and purchase invoices, contact payments, contacts, bank and ledger accounts.
+  </Card>
+  <Card title="Wave" href="/connections/wave" icon="https://logos.ledgerbeam.com/waveapps.com" horizontal>
+    Invoices, customers, chart of accounts and products from Wave Accounting.
+  </Card>
+  <Card title="Xero" href="/connections/xero" icon="https://logos.ledgerbeam.com/xero.com" horizontal>
+    Invoices, bills, credit notes, payments, bank transactions, contacts and accounts.
+  </Card>
+  <Card title="Zoho Books" href="/connections/zoho-books" icon="https://logos.ledgerbeam.com/zoho.com" horizontal>
+    Invoices, customer payments, bills, expenses and contacts.
+  </Card>
+</CardGroup>
+
+### CRM & sales
+
+<CardGroup cols={2}>
+  <Card title="Apollo.io" href="/connections/apollo" icon="https://logos.ledgerbeam.com/apollo.io" horizontal>
+    Contacts, accounts, deals, sequences, tasks and calls.
+  </Card>
+  <Card title="Attio" href="/connections/attio" icon="https://logos.ledgerbeam.com/attio.com" horizontal>
+    People, companies, deals, tasks, notes and workspace members.
+  </Card>
+  <Card title="Calendly" href="/connections/calendly" icon="https://logos.ledgerbeam.com/calendly.com" horizontal>
+    Scheduled meetings, invitees, event types and members.
+  </Card>
+  <Card title="Close" href="/connections/close" icon="https://logos.ledgerbeam.com/close.com" horizontal>
+    Leads, contacts, opportunities, calls and pipeline statuses.
+  </Card>
+  <Card title="Copper" href="/connections/copper" icon="https://logos.ledgerbeam.com/copper.com" horizontal>
+    People, companies, opportunities, leads, pipelines and users.
+  </Card>
+  <Card title="Freshsales" href="/connections/freshsales" icon="https://logos.ledgerbeam.com/freshworks.com" horizontal>
+    Contacts, accounts and deals from Freshsales (Freshworks CRM).
+  </Card>
+  <Card title="HubSpot" href="/connections/hubspot" icon="https://logos.ledgerbeam.com/hubspot.com" horizontal>
+    Contacts, companies, deals, tickets, owners and deal pipelines.
+  </Card>
+  <Card title="Insightly" href="/connections/insightly" icon="https://logos.ledgerbeam.com/insightly.com" horizontal>
+    Contacts, organisations, opportunities, leads, projects and tasks.
+  </Card>
+  <Card title="Keap" href="/connections/keap" icon="https://logos.ledgerbeam.com/keap.com" horizontal>
+    Contacts, companies, opportunities, orders, payments and subscriptions.
+  </Card>
+  <Card title="Outreach" href="/connections/outreach" icon="https://logos.ledgerbeam.com/outreach.io" horizontal>
+    Prospects, accounts, opportunities, sequences, emails and calls.
+  </Card>
+  <Card title="Pipedrive" href="/connections/pipedrive" icon="https://logos.ledgerbeam.com/pipedrive.com" horizontal>
+    Deals, people, organizations, leads, activities, pipelines and stages.
+  </Card>
+  <Card title="Salesforce" href="/connections/salesforce" icon="https://logos.ledgerbeam.com/salesforce.com" horizontal>
+    Accounts, contacts, leads, opportunities, cases and users.
+  </Card>
+  <Card title="Salesloft" href="/connections/salesloft" icon="https://logos.ledgerbeam.com/salesloft.com" horizontal>
+    People, accounts, opportunities, cadences, calls and emails.
+  </Card>
+  <Card title="Zoho CRM" href="/connections/zoho-crm" icon="https://logos.ledgerbeam.com/zoho.com" horizontal>
+    Leads, contacts, accounts, deals and users.
+  </Card>
+</CardGroup>
+
+### Marketing & email
+
+<CardGroup cols={2}>
+  <Card title="ActiveCampaign" href="/connections/activecampaign" icon="https://logos.ledgerbeam.com/activecampaign.com" horizontal>
+    Contacts, lists, email campaigns with their stats, and automations.
+  </Card>
+  <Card title="beehiiv" href="/connections/beehiiv" icon="https://logos.ledgerbeam.com/beehiiv.com" horizontal>
+    Newsletter posts with open and click stats, and subscribers.
+  </Card>
+  <Card title="Brevo" href="/connections/brevo" icon="https://logos.ledgerbeam.com/brevo.com" horizontal>
+    Contacts, lists, email campaigns with their stats, and transactional email events.
+  </Card>
+  <Card title="Constant Contact" href="/connections/constant-contact" icon="https://logos.ledgerbeam.com/constantcontact.com" horizontal>
+    Contacts, email campaigns and campaign results (sends, opens, clicks, bounces, unsubscribes).
+  </Card>
+  <Card title="Customer.io" href="/connections/customer-io" icon="https://logos.ledgerbeam.com/customer.io" horizontal>
+    Automations, one-time sends, segments and message deliveries with their opens and clicks.
+  </Card>
+  <Card title="Drip" href="/connections/drip" icon="https://logos.ledgerbeam.com/drip.com" horizontal>
+    Subscribers with lifetime value and lead score, single-email campaigns and email series.
+  </Card>
+  <Card title="Eventbrite" href="/connections/eventbrite" icon="https://logos.ledgerbeam.com/eventbrite.com" horizontal>
+    Events, ticket orders and attendees for your organizations.
+  </Card>
+  <Card title="Google Ads" href="/connections/google-ads" icon="https://logos.ledgerbeam.com/ads.google.com" horizontal>
+    Campaigns, ad groups, ads and daily spend, impressions, clicks and conversions.
+  </Card>
+  <Card title="Iterable" href="/connections/iterable" icon="https://logos.ledgerbeam.com/iterable.com" horizontal>
+    Campaigns, journeys and lists.
+  </Card>
+  <Card title="Kit" href="/connections/kit" icon="https://logos.ledgerbeam.com/kit.com" horizontal>
+    Subscribers, broadcasts with their stats, tags, forms and sequences (formerly ConvertKit).
+  </Card>
+  <Card title="Klaviyo" href="/connections/klaviyo" icon="https://logos.ledgerbeam.com/klaviyo.com" horizontal>
+    Profiles, lists, campaigns, flows, metrics and events.
+  </Card>
+  <Card title="Mailchimp" href="/connections/mailchimp" icon="https://logos.ledgerbeam.com/mailchimp.com" horizontal>
+    Audiences, members, campaigns and campaign reports.
+  </Card>
+  <Card title="MailerLite" href="/connections/mailerlite" icon="https://logos.ledgerbeam.com/mailerlite.com" horizontal>
+    Subscribers, groups and email campaigns with opens, clicks and unsubscribes.
+  </Card>
+  <Card title="Mailgun" href="/connections/mailgun" icon="https://logos.ledgerbeam.com/mailgun.com" horizontal>
+    Email events, daily sending stats, bounces, unsubscribes and complaints for a sending domain.
+  </Card>
+  <Card title="Meta Ads" href="/connections/meta-ads" icon="https://logos.ledgerbeam.com/meta.com" horizontal>
+    Facebook and Instagram campaigns, ad sets, ads and daily spend, reach, clicks and conversions.
+  </Card>
+  <Card title="Omnisend" href="/connections/omnisend" icon="https://logos.ledgerbeam.com/omnisend.com" horizontal>
+    Contacts with their subscription status, email and SMS campaigns, and products.
+  </Card>
+  <Card title="Postmark" href="/connections/postmark" icon="https://logos.ledgerbeam.com/postmarkapp.com" horizontal>
+    Outbound messages, bounces and daily sending, open, click and spam stats for a server.
+  </Card>
+  <Card title="Resend" href="/connections/resend" icon="https://logos.ledgerbeam.com/resend.com" horizontal>
+    Sent emails and their delivery status, domains, contacts, segments and broadcasts.
+  </Card>
+  <Card title="SendGrid" href="/connections/sendgrid" icon="https://logos.ledgerbeam.com/sendgrid.com" horizontal>
+    Daily email stats, Marketing Campaigns lists and single sends, bounces and unsubscribes.
+  </Card>
+</CardGroup>
+
+### Customer support
+
+<CardGroup cols={2}>
+  <Card title="Crisp" href="/connections/crisp" icon="https://logos.ledgerbeam.com/crisp.chat" horizontal>
+    Conversations, contacts (people profiles), operators and teams.
+  </Card>
+  <Card title="Freshdesk" href="/connections/freshdesk" icon="https://logos.ledgerbeam.com/freshdesk.com" horizontal>
+    Tickets, contacts, companies, agents, groups and satisfaction ratings.
+  </Card>
+  <Card title="Front" href="/connections/front" icon="https://logos.ledgerbeam.com/front.com" horizontal>
+    Conversations, contacts, teammates, inboxes and tags.
+  </Card>
+  <Card title="Gorgias" href="/connections/gorgias" icon="https://logos.ledgerbeam.com/gorgias.com" horizontal>
+    Tickets, customers, users and satisfaction surveys.
+  </Card>
+  <Card title="Help Scout" href="/connections/help-scout" icon="https://logos.ledgerbeam.com/helpscout.com" horizontal>
+    Conversations, customers, inboxes, users and tags.
+  </Card>
+  <Card title="Intercom" href="/connections/intercom" icon="https://logos.ledgerbeam.com/intercom.com" horizontal>
+    Contacts, conversations, companies, teammates and tags.
+  </Card>
+  <Card title="LiveChat" href="/connections/livechat" icon="https://logos.ledgerbeam.com/livechat.com" horizontal>
+    Archived chats, agents and groups.
+  </Card>
+  <Card title="Zendesk" href="/connections/zendesk" icon="https://logos.ledgerbeam.com/zendesk.com" horizontal>
+    Tickets, users, organizations, groups and satisfaction ratings.
+  </Card>
+</CardGroup>
+
+### Communication
+
+<CardGroup cols={2}>
+  <Card title="Aircall" href="/connections/aircall" icon="https://logos.ledgerbeam.com/aircall.io" horizontal>
+    Call logs, users, phone numbers and contacts.
+  </Card>
+  <Card title="Dialpad" href="/connections/dialpad" icon="https://logos.ledgerbeam.com/dialpad.com" horizontal>
+    Call logs, users, phone numbers and offices.
+  </Card>
+  <Card title="Slack" href="/connections/slack" icon="https://logos.ledgerbeam.com/slack.com" horizontal>
+    Channels, messages and members in your Slack workspace.
+  </Card>
+  <Card title="Twilio" href="/connections/twilio" icon="https://logos.ledgerbeam.com/twilio.com" horizontal>
+    SMS and WhatsApp messages and voice calls, with status and price.
+  </Card>
+  <Card title="Zoom" href="/connections/zoom" icon="https://logos.ledgerbeam.com/zoom.us" horizontal>
+    Users and their scheduled meetings.
+  </Card>
+</CardGroup>
+
+### Product analytics
+
+<CardGroup cols={2}>
+  <Card title="Amplitude" href="/connections/amplitude" icon="https://logos.ledgerbeam.com/amplitude.com" horizontal>
+    Event types, daily active and new users, and session length.
+  </Card>
+  <Card title="Fathom Analytics" href="/connections/fathom" icon="https://logos.ledgerbeam.com/usefathom.com" horizontal>
+    Sites, visitors and pageviews, top pages, referrers, countries, devices, UTM campaigns and events.
+  </Card>
+  <Card title="FullStory" href="/connections/fullstory" icon="https://logos.ledgerbeam.com/fullstory.com" horizontal>
+    Identified users with their custom properties, and saved segments.
+  </Card>
+  <Card title="Google Analytics" href="/connections/google-analytics" icon="https://logos.ledgerbeam.com/analytics.google.com" horizontal>
+    GA4 traffic: users, sessions, pages, sources, countries, devices and events by day.
+  </Card>
+  <Card title="Hotjar" href="/connections/hotjar" icon="https://logos.ledgerbeam.com/hotjar.com" horizontal>
+    Surveys and survey responses.
+  </Card>
+  <Card title="Matomo" href="/connections/matomo" icon="https://logos.ledgerbeam.com/matomo.org" horizontal>
+    Daily visits and goal revenue, pages, referrers, countries, devices and recent visits.
+  </Card>
+  <Card title="Mixpanel" href="/connections/mixpanel" icon="https://logos.ledgerbeam.com/mixpanel.com" horizontal>
+    Events, daily event counts, top events and user profiles.
+  </Card>
+  <Card title="Plausible" href="/connections/plausible" icon="https://logos.ledgerbeam.com/plausible.io" horizontal>
+    Daily visitors and pageviews, top pages, sources, countries, devices and goals.
+  </Card>
+  <Card title="PostHog" href="/connections/posthog" icon="https://logos.ledgerbeam.com/posthog.com" horizontal>
+    Events, persons, daily event counts and daily active users.
+  </Card>
+</CardGroup>
+
+### Productivity
+
+<CardGroup cols={2}>
+  <Card title="Airtable" href="/connections/airtable" icon="https://logos.ledgerbeam.com/airtable.com" horizontal>
+    Every table in the bases you share with the token, with typed columns.
+  </Card>
+  <Card title="Asana" href="/connections/asana" icon="https://logos.ledgerbeam.com/asana.com" horizontal>
+    Projects, tasks and people in an Asana workspace.
+  </Card>
+  <Card title="Basecamp" href="/connections/basecamp" icon="https://logos.ledgerbeam.com/basecamp.com" horizontal>
+    Projects, open and completed to-dos, messages and people.
+  </Card>
+  <Card title="Cal.com" href="/connections/cal-com" icon="https://logos.ledgerbeam.com/cal.com" horizontal>
+    Bookings with attendees and status, out-of-office entries and teams.
+  </Card>
+  <Card title="ClickUp" href="/connections/clickup" icon="https://logos.ledgerbeam.com/clickup.com" horizontal>
+    Workspaces, spaces, tasks and your time entries.
+  </Card>
+  <Card title="Coda" href="/connections/coda" icon="https://logos.ledgerbeam.com/coda.io" horizontal>
+    Every table in your Coda (Superhuman Docs) docs, with typed columns.
+  </Card>
+  <Card title="Jotform" href="/connections/jotform" icon="https://logos.ledgerbeam.com/jotform.com" horizontal>
+    Forms, submissions with answers, and account usage.
+  </Card>
+  <Card title="monday.com" href="/connections/monday" icon="https://logos.ledgerbeam.com/monday.com" horizontal>
+    Workspaces, boards, items with their column values, and users.
+  </Card>
+  <Card title="Notion" href="/connections/notion" icon="https://logos.ledgerbeam.com/notion.com" horizontal>
+    Rows of the Notion databases shared with your integration.
+  </Card>
+  <Card title="Smartsheet" href="/connections/smartsheet" icon="https://logos.ledgerbeam.com/smartsheet.com" horizontal>
+    Every sheet the token can see, one table each, with typed columns.
+  </Card>
+  <Card title="SurveyMonkey" href="/connections/surveymonkey" icon="https://logos.ledgerbeam.com/surveymonkey.com" horizontal>
+    Surveys with response counts, and each survey's responses with answers.
+  </Card>
+  <Card title="Tally" href="/connections/tally" icon="https://logos.ledgerbeam.com/tally.so" horizontal>
+    Forms, submissions with answers, and workspaces.
+  </Card>
+  <Card title="Todoist" href="/connections/todoist" icon="https://logos.ledgerbeam.com/todoist.com" horizontal>
+    Open and completed tasks, projects, sections and labels.
+  </Card>
+  <Card title="Trello" href="/connections/trello" icon="https://logos.ledgerbeam.com/trello.com" horizontal>
+    Boards, lists, cards and board activity.
+  </Card>
+  <Card title="Typeform" href="/connections/typeform" icon="https://logos.ledgerbeam.com/typeform.com" horizontal>
+    Forms and their completed responses, with answers and scores.
+  </Card>
+  <Card title="Wrike" href="/connections/wrike" icon="https://logos.ledgerbeam.com/wrike.com" horizontal>
+    Tasks, projects, timelogs, people and workflow statuses.
+  </Card>
+</CardGroup>
+
+### Engineering
+
+<CardGroup cols={2}>
+  <Card title="Bitbucket" href="/connections/bitbucket" icon="https://logos.ledgerbeam.com/bitbucket.org" horizontal>
+    Repositories, pull requests, Pipelines runs, projects and members of a Bitbucket Cloud workspace.
+  </Card>
+  <Card title="GitHub" href="/connections/github" icon="https://logos.ledgerbeam.com/github.com" horizontal>
+    Repositories, issues, pull requests, releases and Actions runs.
+  </Card>
+  <Card title="GitLab" href="/connections/gitlab" icon="https://logos.ledgerbeam.com/gitlab.com" horizontal>
+    Projects, issues, merge requests and CI pipelines.
+  </Card>
+  <Card title="Jira" href="/connections/jira" icon="https://logos.ledgerbeam.com/atlassian.com" horizontal>
+    Issues, projects, boards and users from Jira Cloud.
+  </Card>
+  <Card title="Linear" href="/connections/linear" icon="https://logos.ledgerbeam.com/linear.app" horizontal>
+    Issues, projects, cycles, teams and members.
+  </Card>
+  <Card title="PagerDuty" href="/connections/pagerduty" icon="https://logos.ledgerbeam.com/pagerduty.com" horizontal>
+    Incidents, services, on-call shifts, users, teams and escalation policies.
+  </Card>
+  <Card title="Sentry" href="/connections/sentry" icon="https://logos.ledgerbeam.com/sentry.io" horizontal>
+    Projects, unresolved issues and releases.
+  </Card>
+  <Card title="Shortcut" href="/connections/shortcut" icon="https://logos.ledgerbeam.com/shortcut.com" horizontal>
+    Stories, epics, iterations, workflow states, teams and members.
+  </Card>
+</CardGroup>
+
+### HR & people
+
+<CardGroup cols={2}>
+  <Card title="Ashby" href="/connections/ashby" icon="https://logos.ledgerbeam.com/ashbyhq.com" horizontal>
+    Jobs, candidates, applications, offers and departments from Ashby.
+  </Card>
+  <Card title="BambooHR" href="/connections/bamboohr" icon="https://logos.ledgerbeam.com/bamboohr.com" horizontal>
+    Employees, time off, who's out and hiring (job openings and applications).
+  </Card>
+  <Card title="Clockify" href="/connections/clockify" icon="https://logos.ledgerbeam.com/clockify.me" horizontal>
+    Time entries, users, projects and clients for one workspace.
+  </Card>
+  <Card title="Deel" href="/connections/deel" icon="https://logos.ledgerbeam.com/deel.com" horizontal>
+    Contracts, people, timesheets, invoice adjustments and legal entities.
+  </Card>
+  <Card title="Greenhouse" href="/connections/greenhouse" icon="https://logos.ledgerbeam.com/greenhouse.com" horizontal>
+    Candidates, applications, jobs and offers from Greenhouse Recruiting.
+  </Card>
+  <Card title="Gusto" href="/connections/gusto" icon="https://logos.ledgerbeam.com/gusto.com" horizontal>
+    Employees, contractors, payrolls and contractor payments.
+  </Card>
+  <Card title="Harvest" href="/connections/harvest" icon="https://logos.ledgerbeam.com/getharvest.com" horizontal>
+    Time entries, projects, clients and invoices.
+  </Card>
+  <Card title="HiBob" href="/connections/hibob" icon="https://logos.ledgerbeam.com/hibob.com" horizontal>
+    Employees, departments and time off from Bob.
+  </Card>
+  <Card title="Lever" href="/connections/lever" icon="https://logos.ledgerbeam.com/lever.co" horizontal>
+    Opportunities (candidates in the pipeline), job postings, requisitions and users.
+  </Card>
+  <Card title="Personio" href="/connections/personio" icon="https://logos.ledgerbeam.com/personio.com" horizontal>
+    Employees (persons), absences, absence types and attendances.
+  </Card>
+  <Card title="Remote" href="/connections/remote" icon="https://logos.ledgerbeam.com/remote.com" horizontal>
+    Employments, time off, expenses and incentives from Remote.
+  </Card>
+  <Card title="Rippling" href="/connections/rippling" icon="https://logos.ledgerbeam.com/rippling.com" horizontal>
+    Workers, users, departments, teams and leave requests.
+  </Card>
+  <Card title="Teamtailor" href="/connections/teamtailor" icon="https://logos.ledgerbeam.com/teamtailor.com" horizontal>
+    Jobs, candidates, job applications, stages and departments from Teamtailor.
+  </Card>
+  <Card title="Toggl Track" href="/connections/toggl-track" icon="https://logos.ledgerbeam.com/toggl.com" horizontal>
+    Your time entries, plus workspaces, projects and clients.
+  </Card>
+  <Card title="Workable" href="/connections/workable" icon="https://logos.ledgerbeam.com/workable.com" horizontal>
+    Jobs, candidates and requisitions.
+  </Card>
+</CardGroup>
+
+### Identity & KYC
+
+<CardGroup cols={2}>
+  <Card title="Onfido" href="/connections/onfido" icon="https://logos.ledgerbeam.com/onfido.com" horizontal>
+    Applicants, identity checks and verification workflow runs.
+  </Card>
+  <Card title="Persona" href="/connections/persona" icon="https://logos.ledgerbeam.com/withpersona.com" horizontal>
+    Identity verification inquiries, accounts, cases and reports.
+  </Card>
+  <Card title="Sumsub" href="/connections/sumsub" icon="https://logos.ledgerbeam.com/sumsub.com" horizontal>
+    Verification levels and compliance cases with their applicants.
+  </Card>
+</CardGroup>
+
+### Google
+
+<CardGroup cols={2}>
+  <Card title="Gmail" href="/connections/gmail" icon="https://logos.ledgerbeam.com/mail.google.com" horizontal>
+    Email metadata: who wrote, subjects, labels and when. Message bodies aren't read.
+  </Card>
+  <Card title="Google Calendar" href="/connections/google-calendar" icon="https://logos.ledgerbeam.com/calendar.google.com" horizontal>
+    Calendars and events: meetings, attendees and time spent.
+  </Card>
+  <Card title="Google Drive" href="/connections/google-drive" icon="https://logos.ledgerbeam.com/drive.google.com" horizontal>
+    Files and folders: names, types, sizes, owners and when they changed. File contents aren't read.
+  </Card>
+  <Card title="Google Search Console" href="/connections/google-search-console" icon="https://logos.ledgerbeam.com/search.google.com" horizontal>
+    Search performance: clicks, impressions, CTR and position by query, page, country and device.
+  </Card>
+  <Card title="Google Sheets" href="/connections/google-sheets" icon="https://logos.ledgerbeam.com/sheets.google.com" horizontal>
+    Every tab of your spreadsheets as a table, with the first row as column names.
+  </Card>
+</CardGroup>
+
+### APIs
+
+<CardGroup cols={2}>
+  <Card title="Authenticated GraphQL API" href="/connections/authenticated-graphql" icon="https://cdn.ledgerbeam.com/resources/graphql.png" horizontal>
+    A GraphQL API with headers for auth: each query you write becomes a table.
+  </Card>
+  <Card title="GraphQL API" href="/connections/graphql" icon="https://cdn.ledgerbeam.com/resources/graphql.png" horizontal>
+    A public GraphQL API: each query you write becomes a table.
+  </Card>
+  <Card title="REST API" href="/connections/rest-api" icon="https://cdn.ledgerbeam.com/resources/rest-api.svg" horizontal>
+    Any JSON API: each endpoint you list becomes a table.
+  </Card>
+</CardGroup>
+
+{/* catalog:end */}

@@ -1,0 +1,66 @@
+---
+title: "Quickstart"
+description: "Sign up, connect your first data source, ask a question and save the answer to a board."
+---
+
+This takes about ten minutes. By the end you'll have a connection, a chat with a real answer in it, and a board with that answer saved on it.
+
+<Steps>
+  <Step title="Create your account">
+    Go to [app.ledgerbeam.com](https://app.ledgerbeam.com) and create an account with your name, work email and a password (at least 8 characters). We'll email you a 6-digit code to confirm the address. You can also sign in with Google or GitHub instead.
+  </Step>
+  <Step title="Create your organization">
+    An organization is your team's workspace: connections, boards, alerts, credits and members all belong to it. Give it a name, pick your industry and your team, and you're in.
+
+    If a teammate already uses Ledgerbeam, ask them to invite you instead. The invitation email puts you straight into their organization. See [Team members and roles](/workspace/team).
+  </Step>
+  <Step title="Pick a plan">
+    Questions and queries use credits, so you need a plan before you can ask anything. Open **Settings > Billing**, choose a plan on the **Recurring** tab and finish checkout. Your monthly credits show up under **Settings > Credits**. More on this in [Billing and credits](/workspace/billing-and-credits).
+  </Step>
+  <Step title="Add a connection">
+    Click **Connections** in the sidebar, then **Add connection**. Pick what you want to connect (a database like PostgreSQL or MySQL, or an app like Stripe or HubSpot) and fill in the details.
+
+    For a database you'll need the host, port, database name and a user. We recommend a read-only user. Click **Test connection** to check it works, then save. Ledgerbeam reads your tables and columns in the background and the connection shows **Ready** when it's done, usually within a minute.
+
+    <Tip>
+      If your database only accepts connections from known addresses, allow `178.156.173.145` first. The [IP allowlisting guide](/guides/whitelist-ip-addresses) has steps for AWS, Google Cloud and others.
+    </Tip>
+
+    Each connection has its own page with exactly what to enter: start from [Connections](/connections/overview), or jump to [PostgreSQL](/connections/postgresql) or [Stripe](/connections/stripe).
+  </Step>
+  <Step title="Ask your first question">
+    Click **New Chat** at the top of the sidebar. Your first connection is already selected under the message box; click it to switch to another one.
+
+    Type a question and press Enter. Some good first ones:
+
+    - "Which tables hold customer and payment data, and how do they connect?"
+    - "How many new customers did we get each week for the last 3 months?"
+    - "Who are our top 10 customers by total spend?"
+
+    While it works you'll see each step: reading table details, checking values, running queries. Then you get a written answer, usually with a table or chart. Click the **Show SQL** icon on the result to see exactly what ran.
+
+    Ask a follow-up in the same chat, like "now split that by country". It remembers what you were talking about.
+  </Step>
+  <Step title="Save the answer to a board">
+    On the table or chart in the answer, click the **Add to board** icon. Choose a board, or pick **Create New Board** from the list to make one, give the widget a name and save. A toast appears with an **Open board** link.
+
+    On the board you can drag the widget around, resize it, refresh it, and share the board with your team. See [Boards](/boards/overview).
+  </Step>
+</Steps>
+
+## What to try next
+
+<CardGroup cols={2}>
+  <Card title="Write better questions" icon="pen" href="/chat/writing-good-questions">
+    How to phrase questions so the answers come back right the first time.
+  </Card>
+  <Card title="Set up an alert" icon="bell" href="/alerts/overview">
+    Get an email or Slack message when a number crosses a line.
+  </Card>
+  <Card title="Invite your team" icon="users" href="/workspace/team">
+    Add teammates and share boards with them.
+  </Card>
+  <Card title="Ask from Slack" icon="slack" href="/integrations/slack">
+    Mention @ledgerbeam in a channel and get answers in the thread.
+  </Card>
+</CardGroup>

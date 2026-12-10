@@ -1,0 +1,59 @@
+---
+title: "Scheduled reports"
+description: "Send a board by email or to a Slack channel every hour, day, week or month."
+---
+
+A scheduled report (the app calls it a subscription) sends a board's widgets to people on a schedule: the weekly revenue board to the leadership channel every Monday at 9, or a daily operations summary to your inbox at 7. The numbers come to you instead of you going to the board.
+
+Unlike an [alert](/alerts/overview), a report sends every time, whatever the numbers say (unless you tell it to skip empty ones).
+
+## Create a report
+
+Open the board, then **... > Subscriptions & alerts** and click **New subscription**. You need edit access to the board.
+
+Or ask the assistant from the board: "Email this board to me every Monday at 9." It proposes the report and creates it when you confirm.
+
+<Steps>
+  <Step title="Subject and recipients">
+    **Subject** names the report and is used as the email subject. Add addresses under **Email** (press Enter after each). Anyone can receive it, inside your organization or not, and they see what you can see on the board.
+
+    Under **Slack**, pick channels to post to. This needs [Slack](/integrations/slack) connected. If it isn't, the form links you to **Integrations**.
+  </Step>
+  <Step title="Schedule">
+    Choose **Hourly**, **Daily**, **Weekly** or **Monthly**, then the time and timezone. Weekly reports can go out on several days; monthly ones on any day from 1 to 28 or the **Last day**. New reports default to weekly on Monday at 9:00. The form spells out the schedule in words so you can check it, for example "Every Monday at 09:00".
+  </Step>
+  <Step title="Filters">
+    If the board has filters, set the values each report should use. They start from whatever you have selected on the board right now. Relative dates like **Last 7 days** are worked out when the report is sent, so a weekly report always covers the past week.
+  </Step>
+  <Step title="Widgets">
+    Send **Every widget, including ones added later**, or tick only the widgets you want.
+  </Step>
+  <Step title="Message and options">
+    Add an optional **Message** that appears at the top. Then choose:
+
+    - **Attach tables as CSV**: email only. Each table widget is attached as a CSV file.
+    - **Don't send when there's nothing to report**: skips the send when every widget comes back without rows.
+  </Step>
+  <Step title="Schedule it">
+    Click **Schedule**. A toast confirms the schedule. To see what it looks like now, open it again and click **Send now**.
+  </Step>
+</Steps>
+
+## What recipients get
+
+- **By email**: the board's widgets with their current results, your message, and CSV attachments if you turned them on.
+- **In Slack**: a message in each chosen channel showing the first rows of each widget, with a link to the board for the rest.
+
+Reports run with the access of the person who set them up. If that person can no longer open the board, the report stops sending and shows as failed.
+
+## Manage reports
+
+The **Subscriptions & alerts** dialog on each board lists its reports and alerts, with:
+
+- a switch to pause or turn each one back on,
+- the status of the last run,
+- **Edit** to change it, **Send now** to send it immediately, and **Delete for good** to remove it.
+
+The **Alerts** page in the sidebar lists alerts across all your boards. Reports are managed from their board.
+
+You can also ask the assistant: "Pause the weekly revenue report", "Send the Monday report now", or "What reports do we have?"

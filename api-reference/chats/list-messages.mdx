@@ -1,9 +1,7 @@
 ---
-title: "List Messages"
+title: "List messages"
 openapi: "GET /chats/threads/{thread_id}/messages"
+description: "List every message in a thread, oldest first."
 ---
 
-## Overview
-
-Retrieve all messages in a specific conversation thread. Messages are returned in chronological order.
-
+Each message has a `role` (`user` or `assistant`) and a `content` list. See [Create message](/api-reference/chats/create-message#reading-the-answer) for how to read the content of assistant messages.

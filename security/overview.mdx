@@ -1,0 +1,90 @@
+---
+title: "Security overview"
+sidebarTitle: "Overview"
+description: "How Ledgerbeam stores your credentials, what it reads from your data, and how to cut off its access."
+---
+
+Connecting a production database or a payments account to a new tool is a big step, so here's exactly what Ledgerbeam does with the access you give it.
+
+The short version: your credentials are encrypted, your data is read live with read-only access, the AI model never sees a password or key, and you can revoke everything in a couple of clicks.
+
+## Credentials
+
+When you save a connection, the secret parts are encrypted with AES-256 (in GCM mode) before they're stored:
+
+- Database passwords for PostgreSQL, MySQL and Supabase. For Supabase, Ledgerbeam takes the password out of the connection string, encrypts it on its own, and stores the string without it.
+- SSH private keys, passphrases and passwords for connections that go through an [SSH tunnel](/guides/ssh-tunnel).
+- SSL client keys you upload or paste for PostgreSQL and MySQL.
+- API keys, tokens, connection strings and header values for every app connection, including OAuth access and refresh tokens from signing in.
+- The bot token from installing the [Slack integration](/integrations/slack).
+
+Once saved, passwords, keys and tokens are never sent back to your browser or returned by the API. When you edit a connection, secret fields come back empty, and you only fill them in if you want to change them. Leave them blank and the saved value is kept.
+
+If an app's error message happens to echo your key back, Ledgerbeam blanks it out before showing you the error.
+
+## What's read live and what's stored
+
+Ledgerbeam doesn't copy your data into a warehouse. Each time you ask a question:
+
+- **Databases** (PostgreSQL, MySQL, Supabase): Ledgerbeam runs a SQL query against your database and returns the result.
+- **Apps** (Stripe, Slack, Airtable, MongoDB, Google Sheets and the rest): Ledgerbeam reads the data from the app's API, loads it into a temporary in-memory database for that one query, then drops it. To avoid re-reading the same data for every chart on a board, the last read is kept in memory for up to two minutes. It's never written to disk.
+
+What Ledgerbeam does store:
+
+- **Connection settings**: things like host, port, database name and username, plus the encrypted secrets above.
+- **Your schema**: table and column names, types, keys and the descriptions Ledgerbeam writes for them.
+- **Common values for some columns**: for databases, up to 50 distinct values of whole-number columns that aren't keys (like status codes), with how often each appears. These help Ledgerbeam filter on the right values.
+- **Your chats and boards**: the questions you ask and the answers you get, which can include numbers and tables from query results.
+
+## Read-only by design
+
+For SQL databases, Ledgerbeam has two layers of protection before anything reaches your server:
+
+1. Every query is checked first. It must be a single `SELECT` or `WITH` statement. Anything that writes, changes structure, locks rows, sleeps, reads files or calls out to other servers is refused, and so is access to system catalogs like `pg_catalog` or `mysql.*`.
+2. The query then runs inside a read-only transaction with a statement timeout, and the transaction is always rolled back.
+
+For apps, connectors only call list and read endpoints. When you sign in to an app, Ledgerbeam asks for read-only access where the app offers it. Google connections, for example, only request `.readonly` scopes, and Airtable gets `data.records:read` and `schema.bases:read`.
+
+The one exception is Slack. Its install also lets Ledgerbeam post messages, because the [Slack integration](/integrations/slack) answers when you mention it in a channel. Reading Slack data for your questions only uses the read permissions.
+
+On top of all that, we recommend connecting with a read-only user or key. It's the guarantee that doesn't depend on our code. See [Create read-only users](/guides/read-only-users).
+
+## What the AI model sees
+
+To answer a question, the AI model gets your schema (table and column names, types and descriptions), the common column values above, your question, and the results of the queries it runs.
+
+It never gets your credentials. Passwords, keys and tokens stay on Ledgerbeam's servers and are only decrypted at the moment of connecting to your database or app. The model is also told never to ask for or repeat secrets.
+
+## Outgoing connections
+
+Every connection takes an address from you: a database host, or a URL for REST and GraphQL APIs, Elasticsearch and apps with a custom domain. Ledgerbeam refuses to connect to private, loopback, link-local and carrier-grade NAT addresses (like `10.x.x.x`, `192.168.x.x`, `127.0.0.1` and the `169.254.169.254` cloud metadata address), checked at the moment of connecting so a DNS trick can't get around it. That stops a connection being used to reach Ledgerbeam's own internal network. The same check covers every database driver, the SSH bastion for tunnelled connections, and your own AI model endpoint if you add one.
+
+To reach a database on your private network, use an [SSH tunnel](/guides/ssh-tunnel). The bastion has to be a public address, and Ledgerbeam checks its host key on every connection.
+
+Database connections come from one fixed IP address, `178.156.173.145`, so you can allow just that address in your firewall. See [Allow Ledgerbeam's IP](/guides/whitelist-ip-addresses).
+
+## Revoke access
+
+To disconnect a database or app from Ledgerbeam:
+
+1. Go to **Connections** and open the connection.
+2. Click **Settings**, then **Delete**, and confirm.
+
+That deletes the connection, its saved credentials, and the schema and descriptions Ledgerbeam stored for it.
+
+To be certain, also revoke access on your side, which works even if you can't sign in to Ledgerbeam:
+
+| Connection | How to revoke |
+| --- | --- |
+| PostgreSQL, Supabase | `DROP ROLE ledgerbeam_readonly;` (see [Create read-only users](/guides/read-only-users) for the full steps) |
+| MySQL, MariaDB | `DROP USER 'ledgerbeam_readonly'@'178.156.173.145';` |
+| MongoDB | `db.getSiblingDB("admin").dropUser("ledgerbeam")`, or delete the user in Atlas under **Database Access** |
+| Redis | `ACL DELUSER ledgerbeam` |
+| Elasticsearch | Invalidate the API key |
+| Apps with an API key | Delete or roll the key in the app's settings |
+| Apps you signed in to | Remove Ledgerbeam from the app's connected apps. For Google, that's [myaccount.google.com/permissions](https://myaccount.google.com/permissions) |
+| Slack | Click **Uninstall** on the Slack page in Ledgerbeam, then remove the app from your workspace in Slack |
+
+You can also remove `178.156.173.145` from your firewall rules.
+
+Questions about security? Email [support@ledgerbeam.com](mailto:support@ledgerbeam.com).

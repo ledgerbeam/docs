@@ -2,20 +2,16 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Ledgerbeam API",
-    "description": "Conversational analytics API for querying data using natural language, managing resources, and interacting with data sources",
     "version": "1.0.0",
+    "description": "Ask questions about your connected data, manage connections, and enrich bank transactions.",
     "contact": {
       "name": "Ledgerbeam Support",
       "email": "support@ledgerbeam.com"
-    },
-    "license": {
-      "name": "MIT"
     }
   },
   "servers": [
     {
-      "url": "https://api.ledgerbeam.com/v1",
-      "description": "Production server"
+      "url": "https://api.ledgerbeam.com/v1"
     }
   ],
   "security": [
@@ -23,12 +19,32 @@
       "apiKeyAuth": []
     }
   ],
+  "tags": [
+    {
+      "name": "Chat"
+    },
+    {
+      "name": "Connections"
+    },
+    {
+      "name": "Connection schema"
+    },
+    {
+      "name": "Transactions"
+    },
+    {
+      "name": "Billing"
+    }
+  ],
   "paths": {
     "/transactions": {
       "post": {
+        "tags": [
+          "Transactions"
+        ],
         "summary": "Enrich a transaction",
-        "description": "Enrich a transaction with entity identification, categorization, and recurrence detection",
         "operationId": "enrichTransaction",
+        "description": "Turns a raw bank or card transaction description into a named merchant, any payment intermediaries, a category, a recurrence guess and a location. Costs 100, 400 or 1,200 credits depending on how the match is found.",
         "requestBody": {
           "required": true,
           "content": {
@@ -37,411 +53,94 @@
                 "$ref": "#/components/schemas/EnrichTransactionRequest"
               },
               "example": {
-                "description": "APPLE.COM/BILL"
+                "description": "SQ* STARBUCKS 10 Union Sq",
+                "id": "txn_8f2c91",
+                "amount": -5.45,
+                "currency": "USD",
+                "date": "2026-12-01",
+                "entry_type": "debit"
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Transaction enriched successfully",
+            "description": "The enriched transaction.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/EnrichTransactionResponse"
+                  "$ref": "#/components/schemas/EnrichedTransaction"
                 },
                 "example": {
-                  "id": "ee02c3be-3825-449c-a35f-7b7cc47675e8",
+                  "id": "txn_8f2c91",
+                  "created_at": "2026-12-01T14:03:22Z",
                   "entity": {
-                    "description": "Apple is a multinational technology company known for its consumer electronics, software, and online services. The transaction was processed through Apple's own payment system, with no external intermediaries involved.",
-                    "id": "6890b942-df95-43f5-8f38-a5dcee46d24a",
-                    "intermediaries": [],
-                    "logo": "https://logos.ledgerbeam.com/www.apple.com",
-                    "name": "Apple",
+                    "name": "Starbucks",
                     "type": "merchant",
-                    "website": "https://www.apple.com"
+                    "website": "https://www.starbucks.com",
+                    "description": "Starbucks is a coffeehouse chain. The payment went through Square.",
+                    "logo": "https://logos.ledgerbeam.com/www.starbucks.com",
+                    "intermediaries": [
+                      {
+                        "name": "Square",
+                        "website": "https://squareup.com",
+                        "logo": "https://logos.ledgerbeam.com/squareup.com"
+                      }
+                    ]
                   },
                   "category": {
-                    "primary": "Entertainment",
+                    "primary": "Food & Beverage",
                     "secondary": [
-                      "Streaming Service",
-                      "Digital Content",
-                      "Subscription Service"
+                      "Coffee Shop"
                     ],
-                    "accounting_category": "Subscriptions",
+                    "accounting_category": "Meals and Entertainment",
                     "tags": [
-                      "streaming",
-                      "digital-content",
-                      "subscription"
+                      "coffee",
+                      "beverages"
                     ]
-                  },
-                  "location": {
-                    "address": "1 Infinite Loop, Cupertino, CA 95014, USA",
-                    "street": "1 Infinite Loop",
-                    "city": "Cupertino",
-                    "state": "California",
-                    "country": "United States",
-                    "country_code": "US",
-                    "postal_code": "95014",
-                    "latitude": 37.33182,
-                    "longitude": -122.03118,
-                    "maps": {
-                      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=1+Infinite+Loop,+Cupertino,+CA+95014+USA",
-                      "apple_maps_url": "https://maps.apple.com/?q=1+Infinite+Loop,+Cupertino,+CA+95014+USA",
-                      "waze_url": "https://waze.com/ul?q=1+Infinite+Loop,+Cupertino,+CA+95014+USA"
-                    }
                   },
                   "recurrence": {
-                    "is_recurring": true,
-                    "frequency": "monthly",
-                    "next_occurrence": "2025-07-24",
-                    "confidence_score": 0.95
+                    "is_recurring": false,
+                    "frequency": "",
+                    "next_occurrence": "",
+                    "confidence_score": 0.9
                   },
-                  "confidence_score": 0.95
+                  "location": {
+                    "address": "10 Union Square E, New York, NY 10003, USA",
+                    "street": "10 Union Square E",
+                    "city": "New York",
+                    "state": "NY",
+                    "country": "United States",
+                    "country_code": "US",
+                    "postal_code": "10003",
+                    "latitude": 40.7347,
+                    "longitude": -73.9897,
+                    "maps": {
+                      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=10+Union+Square+E+New+York",
+                      "apple_maps_url": "https://maps.apple.com/?q=10+Union+Square+E+New+York",
+                      "waze_url": "https://waze.com/ul?q=10+Union+Square+E+New+York"
+                    }
+                  },
+                  "confidence_score": 0.9
                 }
               }
             }
           },
           "400": {
-            "description": "Bad request - invalid parameters",
+            "description": "Not enough credits, or the enrichment failed.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 },
                 "example": {
-                  "error": {
-                    "description": [
-                      "This field is required"
-                    ]
-                  }
+                  "error": "insufficient credits for transaction enrichment, please purchase credits"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized - invalid API key",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                },
-                "example": {
-                  "error": "Unauthorized access"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too many requests - rate limit exceeded",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                },
-                "example": {
-                  "error": "Rate limit exceeded"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      },
-      "get": {
-        "summary": "List transactions",
-        "description": "Retrieve a list of transactions with optional filtering",
-        "operationId": "listTransactions",
-        "parameters": [
-          {
-            "name": "account_holder_id",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Filter transactions by account holder ID"
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 500,
-              "default": 25
-            },
-            "description": "Number of transactions to return"
-          },
-          {
-            "name": "cursor",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Pagination cursor"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Transactions retrieved successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TransactionListResponse"
-                },
-                "example": {
-                  "next_cursor": "XjdHaksD",
-                  "data": [
-                    {
-                      "id": "2dc6SE8A7cTQ2jUdUadCg",
-                      "description": "APPLE.COM/BILL",
-                      "amount": 9.99,
-                      "currency": "USD",
-                      "date": "2024-01-15",
-                      "entry_type": "outgoing",
-                      "account_holder_id": "35b927b6-6fda-40aa-93b8-95b47c2b2cad",
-                      "entity": {
-                        "id": "6890b942-df95-43f5-8f38-a5dcee46d24a",
-                        "name": "Apple",
-                        "type": "merchant",
-                        "website": "https://www.apple.com",
-                        "logo": "https://logos.ledgerbeam.com/www.apple.com"
-                      },
-                      "category": {
-                        "primary": "Entertainment",
-                        "secondary": [
-                          "Streaming Service"
-                        ],
-                        "accounting_category": "Subscriptions"
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/transactions/{id}": {
-      "get": {
-        "summary": "Get transaction",
-        "description": "Retrieve a specific transaction by ID",
-        "operationId": "getTransaction",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Transaction ID"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Transaction retrieved successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/EnrichTransactionResponse"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Transaction not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "summary": "Delete transaction",
-        "description": "Delete a specific transaction",
-        "operationId": "deleteTransaction",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Transaction ID"
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Transaction deleted successfully"
-          },
-          "404": {
-            "description": "Transaction not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/transactions/{id}/assign": {
-      "post": {
-        "summary": "Assign transaction to account holder",
-        "description": "Assign a transaction to a specific account holder",
-        "operationId": "assignTransaction",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Transaction ID"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "account_holder_id"
-                ],
-                "properties": {
-                  "account_holder_id": {
-                    "type": "string",
-                    "description": "Account holder ID to assign the transaction to",
-                    "example": "35b927b6-6fda-40aa-93b8-95b47c2b2cad"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Transaction assigned successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TransactionAssignmentResponse"
-                },
-                "example": {
-                  "id": "ee02c3be-3825-449c-a35f-7b7cc47675e8",
-                  "account_holder_id": "35b927b6-6fda-40aa-93b8-95b47c2b2cad",
-                  "assigned_at": "2024-01-15T10:30:00Z",
-                  "status": "assigned"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Transaction or account holder not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/account_holders": {
-      "post": {
-        "summary": "Create account holder",
-        "description": "Create a new account holder",
-        "operationId": "createAccountHolder",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateAccountHolderRequest"
-              },
-              "example": {
-                "id": "35b927b6-6fda-40aa-93b8-95b47c2b2cad",
-                "type": "consumer",
-                "name": "John Doe"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Account holder created successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AccountHolder"
-                },
-                "example": {
-                  "id": "35b927b6-6fda-40aa-93b8-95b47c2b2cad",
-                  "type": "consumer",
-                  "created_at": "2024-03-30T00:00:00Z",
-                  "name": "John Doe",
-                  "category_id": "category_id"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad request",
+            "description": "The API key is missing, wrong or deleted.",
             "content": {
               "application/json": {
                 "schema": {
@@ -451,1072 +150,11 @@
             }
           },
           "422": {
-            "description": "Validation error",
+            "description": "A field failed validation.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      },
-      "get": {
-        "summary": "List account holders",
-        "description": "Retrieve a list of account holders",
-        "operationId": "listAccountHolders",
-        "parameters": [
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 50,
-              "default": 10
-            },
-            "description": "Number of account holders to return"
-          },
-          {
-            "name": "cursor",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Pagination cursor"
-          },
-          {
-            "name": "created_after",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "format": "date-time"
-            },
-            "description": "Filter account holders created after this date"
-          },
-          {
-            "name": "created_before",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "format": "date-time"
-            },
-            "description": "Filter account holders created before this date"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Account holders retrieved successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AccountHolderListResponse"
-                },
-                "example": {
-                  "next_cursor": "XjdHaksD",
-                  "data": [
-                    {
-                      "id": "35b927b6-6fda-40aa-93b8-95b47c2b2cad",
-                      "type": "consumer",
-                      "created_at": "2024-03-30T00:00:00Z",
-                      "name": "John Doe",
-                      "category_id": "category_id"
-                    }
-                  ]
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/account_holders/{id}": {
-      "get": {
-        "summary": "Get account holder",
-        "description": "Retrieve a specific account holder by ID",
-        "operationId": "getAccountHolder",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Account holder ID"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Account holder retrieved successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AccountHolder"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Account holder not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "summary": "Delete account holder",
-        "description": "Delete an account holder and all their transactions",
-        "operationId": "deleteAccountHolder",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Account holder ID"
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Account holder deleted successfully"
-          },
-          "404": {
-            "description": "Account holder not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/account_holders/{id}/recurring": {
-      "get": {
-        "summary": "Get account holder recurring transactions",
-        "description": "Find recurring groups in a transaction history of the account holder",
-        "operationId": "getAccountHolderRecurring",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Account holder ID"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Recurring groups retrieved successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/RecurringGroup"
-                  }
-                },
-                "example": [
-                  {
-                    "id": "8efbac45-9bd5-4b67-be29-334106198c40",
-                    "start_date": "2024-03-01",
-                    "end_date": "2024-03-30",
-                    "total_amount": 300,
-                    "average_amount": 10,
-                    "periodicity_in_days": 1,
-                    "periodicity": "daily",
-                    "counterparty": {
-                      "type": "organization",
-                      "id": "d4bc3c80-ec1a-3da2-836e-2a4ca4758be5",
-                      "name": "Starbucks",
-                      "website": "starbucks.com",
-                      "logo": "https://logos.ledgerbeam.com/starbucks.com",
-                      "mccs": [
-                        5814
-                      ]
-                    },
-                    "categories": {
-                      "general": "coffee shop",
-                      "accounting": "operational expenses"
-                    },
-                    "transaction_ids": [
-                      "2dc6SE8A7cTQ2jUdUadCg",
-                      "tQYAhhl0XNkl1wasacpVQ",
-                      "NNJTqvockIdKnYxBqPlJw"
-                    ],
-                    "entry_type": "outgoing"
-                  }
-                ]
-              }
-            }
-          },
-          "404": {
-            "description": "Account holder not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/bank_statements": {
-      "post": {
-        "summary": "Submit bank statement",
-        "description": "Submit a bank statement for processing",
-        "operationId": "submitBankStatement",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "url"
-                ],
-                "properties": {
-                  "url": {
-                    "type": "string",
-                    "format": "uri",
-                    "description": "URL of the bank statement file",
-                    "example": "https://example.com/statement.pdf"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Bank statement submitted successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/BankStatement"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      },
-      "get": {
-        "summary": "List bank statements",
-        "description": "Retrieve a list of bank statements",
-        "operationId": "listBankStatements",
-        "responses": {
-          "200": {
-            "description": "Bank statements retrieved successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/BankStatementListResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/bank_statements/{id}": {
-      "get": {
-        "summary": "Get bank statement",
-        "description": "Retrieve a specific bank statement by ID",
-        "operationId": "getBankStatement",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Bank statement ID"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Bank statement retrieved successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/BankStatement"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Bank statement not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "summary": "Delete bank statement",
-        "description": "Delete a specific bank statement",
-        "operationId": "deleteBankStatement",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Bank statement ID"
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Bank statement deleted successfully"
-          },
-          "404": {
-            "description": "Bank statement not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/bank_statements/{id}/results": {
-      "get": {
-        "summary": "Get bank statement results",
-        "description": "Retrieve the processing results of a bank statement",
-        "operationId": "getBankStatementResults",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Bank statement ID"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Bank statement results retrieved successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/BankStatementResults"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Bank statement not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/bank_statements/{id}/enrich": {
-      "get": {
-        "summary": "Enrich bank statement",
-        "description": "Enrich transactions from a bank statement",
-        "operationId": "enrichBankStatement",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Bank statement ID"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Bank statement enriched successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/BankStatementEnrichment"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Bank statement not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/entities/resolve": {
-      "post": {
-        "summary": "Find entity by name",
-        "description": "Find an entity by its name",
-        "operationId": "findEntityByName",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "name"
-                ],
-                "properties": {
-                  "name": {
-                    "type": "string",
-                    "description": "Entity name to search for",
-                    "example": "Apple"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Entity found successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Entity"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Entity not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/entities/{id}": {
-      "get": {
-        "summary": "Get entity by ID",
-        "description": "Retrieve a specific entity by its ID",
-        "operationId": "getEntityById",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Entity ID"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Entity retrieved successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Entity"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Entity not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/resources": {
-      "get": {
-        "summary": "List resources",
-        "description": "Retrieve a list of resources",
-        "operationId": "listResources",
-        "responses": {
-          "200": {
-            "description": "Resources retrieved successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ResourceListResponse"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "summary": "Create resource",
-        "description": "Create a new resource",
-        "operationId": "createResource",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateResourceRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Resource created successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Resource"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/resources/{id}": {
-      "get": {
-        "summary": "Get resource",
-        "description": "Retrieve a specific resource by ID",
-        "operationId": "getResource",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Resource ID"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Resource retrieved successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Resource"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Resource not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      },
-      "put": {
-        "summary": "Update resource",
-        "description": "Update a specific resource",
-        "operationId": "updateResource",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Resource ID"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateResourceRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Resource updated successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Resource"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Resource not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "summary": "Delete resource",
-        "description": "Delete a specific resource",
-        "operationId": "deleteResource",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Resource ID"
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Resource deleted successfully"
-          },
-          "404": {
-            "description": "Resource not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/resources/check-connection/{id}": {
-      "post": {
-        "summary": "Check connection status",
-        "description": "Check the connection status of a resource",
-        "operationId": "checkConnectionStatus",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Resource ID"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Connection status checked successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ConnectionStatus"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Resource not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/resources/validate-connection": {
-      "post": {
-        "summary": "Validate connection",
-        "description": "Validate a resource connection before creating",
-        "operationId": "validateConnection",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ValidateConnectionRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Connection validated successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ConnectionStatus"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/resources/{resource_id}/containers": {
-      "get": {
-        "summary": "List containers",
-        "description": "List containers for a specific resource",
-        "operationId": "listContainers",
-        "parameters": [
-          {
-            "name": "resource_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Resource ID"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Containers retrieved successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ContainerListResponse"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Resource not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/resources/{resource_id}/containers/{container_id}/fields": {
-      "get": {
-        "summary": "List fields",
-        "description": "List fields for a specific container",
-        "operationId": "listFields",
-        "parameters": [
-          {
-            "name": "resource_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Resource ID"
-          },
-          {
-            "name": "container_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Container ID"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Fields retrieved successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FieldListResponse"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Resource or container not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/resources/{resource_id}/containers/{container_id}/fields/{field_id}": {
-      "put": {
-        "summary": "Update field",
-        "description": "Update a specific field",
-        "operationId": "updateField",
-        "parameters": [
-          {
-            "name": "resource_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Resource ID"
-          },
-          {
-            "name": "container_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Container ID"
-          },
-          {
-            "name": "field_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Field ID"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateFieldRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Field updated successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Field"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Resource, container, or field not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/resources/{resource_id}/containers/{container_id}/fields/{field_id}/possible_values": {
-      "get": {
-        "summary": "Get field possible values",
-        "description": "Get possible values for a specific field",
-        "operationId": "getFieldPossibleValues",
-        "parameters": [
-          {
-            "name": "resource_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Resource ID"
-          },
-          {
-            "name": "container_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Container ID"
-          },
-          {
-            "name": "field_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Field ID"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Field possible values retrieved successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FieldPossibleValues"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Resource, container, or field not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/billing/plans": {
-      "get": {
-        "summary": "List plans",
-        "description": "Retrieve available billing plans",
-        "operationId": "listPlans",
-        "responses": {
-          "200": {
-            "description": "Plans retrieved successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlanListResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/billing/credit-history": {
-      "get": {
-        "summary": "List credit history",
-        "description": "Retrieve credit usage history",
-        "operationId": "listCreditHistory",
-        "responses": {
-          "200": {
-            "description": "Credit history retrieved successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CreditHistoryResponse"
+                  "$ref": "#/components/schemas/ValidationError"
                 }
               }
             }
@@ -1526,22 +164,29 @@
     },
     "/chats/messages": {
       "post": {
+        "tags": [
+          "Chat"
+        ],
         "summary": "Create message",
-        "description": "Create a new message in a chat thread to query your data using natural language",
         "operationId": "createMessage",
+        "description": "Asks a question about one of your connections and returns the answer. Leave out `thread_id` to start a new thread, or pass one to continue it. Set `stream` to `true` to get Server-Sent Events instead of a single JSON response.",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateMessageRequest"
+              },
+              "example": {
+                "resource_id": "9b1f3c2e-6a4d-4f6e-9c1a-2d7e8f0a1b2c",
+                "content": "What was our revenue by month this year?"
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Message created successfully",
+            "description": "The question and the answer, or an event stream when `stream` is true.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1551,11 +196,34 @@
             }
           },
           "400": {
-            "description": "Bad request",
+            "description": "The connection wasn't found, you're out of credits, or the request couldn't be run.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "pick a data source to ask about"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationError"
                 }
               }
             }
@@ -1565,12 +233,15 @@
     },
     "/chats/threads": {
       "get": {
+        "tags": [
+          "Chat"
+        ],
         "summary": "List threads",
-        "description": "Retrieve a list of all conversation threads",
         "operationId": "listThreads",
+        "description": "Lists the chat threads that belong to the caller, pinned threads first, then by latest message.",
         "responses": {
           "200": {
-            "description": "Threads retrieved successfully",
+            "description": "The threads.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1581,24 +252,38 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
     },
     "/chats/threads/{thread_id}": {
       "put": {
+        "tags": [
+          "Chat"
+        ],
         "summary": "Update thread",
-        "description": "Update a conversation thread's metadata",
         "operationId": "updateThread",
+        "description": "Renames a thread.",
         "parameters": [
           {
             "name": "thread_id",
             "in": "path",
             "required": true,
+            "description": "The thread's `id`.",
             "schema": {
-              "type": "string"
-            },
-            "description": "Thread ID"
+              "type": "string",
+              "format": "uuid"
+            }
           }
         ],
         "requestBody": {
@@ -1607,29 +292,39 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateThreadRequest"
+              },
+              "example": {
+                "name": "Monthly revenue"
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Thread updated successfully",
+            "description": "Done.",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string",
-                      "example": "Thread updated successfully"
-                    }
-                  }
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Thread updated successfully"
                 }
               }
             }
           },
-          "404": {
-            "description": "Thread not found",
+          "400": {
+            "description": "The thread wasn't found or couldn't be updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1641,39 +336,50 @@
         }
       },
       "delete": {
+        "tags": [
+          "Chat"
+        ],
         "summary": "Delete thread",
-        "description": "Permanently delete a conversation thread and all its messages",
         "operationId": "deleteThread",
+        "description": "Deletes a thread and its messages. This can't be undone.",
         "parameters": [
           {
             "name": "thread_id",
             "in": "path",
             "required": true,
+            "description": "The thread's `id`.",
             "schema": {
-              "type": "string"
-            },
-            "description": "Thread ID"
+              "type": "string",
+              "format": "uuid"
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Thread deleted successfully",
+            "description": "Done.",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string",
-                      "example": "Thread deleted successfully"
-                    }
-                  }
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Thread deleted successfully"
                 }
               }
             }
           },
-          "404": {
-            "description": "Thread not found",
+          "400": {
+            "description": "The thread wasn't found or couldn't be deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1687,39 +393,50 @@
     },
     "/chats/threads/{thread_id}/archive": {
       "put": {
+        "tags": [
+          "Chat"
+        ],
         "summary": "Archive thread",
-        "description": "Archive a conversation thread",
         "operationId": "archiveThread",
+        "description": "Archives a thread so it no longer shows up in List threads.",
         "parameters": [
           {
             "name": "thread_id",
             "in": "path",
             "required": true,
+            "description": "The thread's `id`.",
             "schema": {
-              "type": "string"
-            },
-            "description": "Thread ID"
+              "type": "string",
+              "format": "uuid"
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Thread archived successfully",
+            "description": "Done.",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string",
-                      "example": "Thread archived successfully"
-                    }
-                  }
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Thread archived successfully"
                 }
               }
             }
           },
-          "404": {
-            "description": "Thread not found",
+          "400": {
+            "description": "The thread wasn't found or couldn't be archived.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1733,36 +450,50 @@
     },
     "/chats/threads/{thread_id}/messages": {
       "get": {
+        "tags": [
+          "Chat"
+        ],
         "summary": "List messages",
-        "description": "Retrieve all messages in a specific conversation thread",
         "operationId": "listMessages",
+        "description": "Lists every message in a thread, oldest first.",
         "parameters": [
           {
             "name": "thread_id",
             "in": "path",
             "required": true,
+            "description": "The thread's `id`.",
             "schema": {
-              "type": "string"
-            },
-            "description": "Thread ID"
+              "type": "string",
+              "format": "uuid"
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Messages retrieved successfully",
+            "description": "The messages.",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Message"
+                    "$ref": "#/components/schemas/ChatMessage"
                   }
                 }
               }
             }
           },
-          "404": {
-            "description": "Thread not found",
+          "400": {
+            "description": "The thread wasn't found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1776,12 +507,15 @@
     },
     "/chats/render-options": {
       "get": {
+        "tags": [
+          "Chat"
+        ],
         "summary": "List render options",
-        "description": "Retrieve available render options for message content",
         "operationId": "listRenderOptions",
+        "description": "Lists the content types a message can contain (text, table, bar, pie and line charts, schema diagram) and their numeric keys. Use it to map `content[].type` in a message to how you should display it.",
         "responses": {
           "200": {
-            "description": "Render options retrieved successfully",
+            "description": "The render options.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1792,13 +526,1150 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/connections": {
+      "get": {
+        "tags": [
+          "Connections"
+        ],
+        "summary": "List connections",
+        "operationId": "listConnections",
+        "description": "Lists every connection in the workspace.",
+        "responses": {
+          "200": {
+            "description": "The connections.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Connection"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Connections"
+        ],
+        "summary": "Create connection",
+        "operationId": "createConnection",
+        "description": "Adds a connection and starts reading its schema in the background. The response doesn't include the new connection's ID: call List resources to get it. The status is `analyzing` until the schema has been read, then `active` (or `error`).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateConnectionRequest"
+              },
+              "example": {
+                "name": "Production DB",
+                "description": "Read replica",
+                "type": "postgres",
+                "meta": {
+                  "host": "db.example.com",
+                  "port": 5432,
+                  "database": "app",
+                  "username": "ledgerbeam_ro",
+                  "password": "••••••••",
+                  "schema": [
+                    "public"
+                  ],
+                  "ssl_mode": "require"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Done.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Connection created"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The connection couldn't be created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/connections/{connection_id}": {
+      "get": {
+        "tags": [
+          "Connections"
+        ],
+        "summary": "Get connection",
+        "operationId": "getConnection",
+        "parameters": [
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "description": "The connection's `id`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "description": "Returns one connection. Passwords, SSH secrets and app credentials are never returned.",
+        "responses": {
+          "200": {
+            "description": "The connection.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Connection"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The connection wasn't found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Connections"
+        ],
+        "summary": "Update connection",
+        "operationId": "updateConnection",
+        "parameters": [
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "description": "The connection's `id`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "description": "Updates a connection's name, description and connection settings.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateConnectionRequest"
+              },
+              "example": {
+                "name": "Production DB",
+                "description": "Read replica, EU",
+                "type": "postgres",
+                "meta": {
+                  "host": "db-eu.example.com",
+                  "port": 5432,
+                  "database": "app",
+                  "username": "ledgerbeam_ro",
+                  "schema": [
+                    "public"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Done.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Connection updated"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The connection wasn't found or couldn't be updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Connections"
+        ],
+        "summary": "Delete connection",
+        "operationId": "deleteConnection",
+        "parameters": [
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "description": "The connection's `id`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "description": "Deletes a connection.",
+        "responses": {
+          "200": {
+            "description": "Done.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Connection deleted"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The connection wasn't found or couldn't be deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/connections/{connection_id}/resync": {
+      "post": {
+        "tags": [
+          "Connections"
+        ],
+        "summary": "Resync connection",
+        "operationId": "resyncConnection",
+        "parameters": [
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "description": "The connection's `id`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "description": "Re-reads the connection's schema in the background, for example after you've added tables. The status is `resyncing` until it finishes.",
+        "responses": {
+          "200": {
+            "description": "Done.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Connection resync started"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The connection wasn't found or the resync couldn't be queued.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/connections/check-connection/{connection_id}": {
+      "post": {
+        "tags": [
+          "Connections"
+        ],
+        "summary": "Check connection",
+        "operationId": "checkConnection",
+        "parameters": [
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "description": "The connection's `id`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "description": "Tests whether Ledgerbeam can still reach a saved connection.",
+        "responses": {
+          "200": {
+            "description": "Whether the connection works.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionResult"
+                },
+                "example": {
+                  "success": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The connection wasn't found or the test failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/connections/validate-connection": {
+      "post": {
+        "tags": [
+          "Connections"
+        ],
+        "summary": "Validate connection",
+        "operationId": "validateConnection",
+        "description": "Tests connection settings without saving anything. Use it before Create resource.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValidateConnectionRequest"
+              },
+              "example": {
+                "resource_type": "postgres",
+                "meta": {
+                  "host": "db.example.com",
+                  "port": 5432,
+                  "database": "app",
+                  "username": "ledgerbeam_ro",
+                  "password": "••••••••",
+                  "ssl_mode": "require"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Whether the settings work.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionResult"
+                },
+                "example": {
+                  "success": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The test failed. The message says why.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/connections/{connection_id}/containers": {
+      "get": {
+        "tags": [
+          "Connection schema"
+        ],
+        "summary": "List containers",
+        "operationId": "listContainers",
+        "parameters": [
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "description": "The connection's `id`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "description": "Lists the tables, views, collections or sheets Ledgerbeam found in a connection.",
+        "responses": {
+          "200": {
+            "description": "The containers.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Container"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The connection wasn't found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/connections/{connection_id}/containers/{container_id}": {
+      "put": {
+        "tags": [
+          "Connection schema"
+        ],
+        "summary": "Update container",
+        "operationId": "updateContainer",
+        "parameters": [
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "description": "The connection's `id`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "container_id",
+            "in": "path",
+            "required": true,
+            "description": "The container's `id` (a table, collection or sheet).",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "description": "Sets a container's description. The AI reads it when deciding which tables to query, so a sentence like \"One row per paid invoice\" helps.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateContainerRequest"
+              },
+              "example": {
+                "description": "One row per paid invoice. Amounts are in cents."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Done.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Container updated successfully"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The container wasn't found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/connections/{connection_id}/containers/{container_id}/fields": {
+      "get": {
+        "tags": [
+          "Connection schema"
+        ],
+        "summary": "List fields",
+        "operationId": "listFields",
+        "parameters": [
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "description": "The connection's `id`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "container_id",
+            "in": "path",
+            "required": true,
+            "description": "The container's `id` (a table, collection or sheet).",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "description": "Lists the columns or fields in a container.",
+        "responses": {
+          "200": {
+            "description": "The fields.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Field"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The container wasn't found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/connections/{connection_id}/containers/{container_id}/fields/{field_id}": {
+      "put": {
+        "tags": [
+          "Connection schema"
+        ],
+        "summary": "Update field",
+        "operationId": "updateField",
+        "parameters": [
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "description": "The connection's `id`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "container_id",
+            "in": "path",
+            "required": true,
+            "description": "The container's `id` (a table, collection or sheet).",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "field_id",
+            "in": "path",
+            "required": true,
+            "description": "The field's `id`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "description": "Changes how the AI sees a field: its description, display name, semantic type, or whether it's hidden.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateFieldRequest"
+              },
+              "example": {
+                "description": "Invoice total in cents, before tax",
+                "display_name": "Amount",
+                "visibility": "show",
+                "semantic_type": "currency"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Done.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Field updated successfully"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The field wasn't found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/connections/{connection_id}/containers/{container_id}/fields/{field_id}/possible-values": {
+      "get": {
+        "tags": [
+          "Connection schema"
+        ],
+        "summary": "Get possible values",
+        "operationId": "getPossibleValues",
+        "parameters": [
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "description": "The connection's `id`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "container_id",
+            "in": "path",
+            "required": true,
+            "description": "The container's `id` (a table, collection or sheet).",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "field_id",
+            "in": "path",
+            "required": true,
+            "description": "The field's `id`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "description": "Returns the known values for a field (for example the statuses in a `status` column) with a readable name and how often each appears.",
+        "responses": {
+          "200": {
+            "description": "The values.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PossibleValue"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The field wasn't found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Connection schema"
+        ],
+        "summary": "Update possible values",
+        "operationId": "updatePossibleValues",
+        "parameters": [
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "description": "The connection's `id`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "container_id",
+            "in": "path",
+            "required": true,
+            "description": "The container's `id` (a table, collection or sheet).",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "field_id",
+            "in": "path",
+            "required": true,
+            "description": "The field's `id`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "description": "Replaces the known values for a field, so you can give codes readable names (for example `3` means \"Refunded\").",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePossibleValuesRequest"
+              },
+              "example": {
+                "possible_values": [
+                  {
+                    "value": 1,
+                    "display_name": "Paid",
+                    "count": 1204
+                  },
+                  {
+                    "value": 3,
+                    "display_name": "Refunded",
+                    "count": 37
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Done.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "example": {
+                  "message": "Field possible values updated successfully"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The field wasn't found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/billing/plans": {
+      "get": {
+        "tags": [
+          "Billing"
+        ],
+        "summary": "List plans",
+        "operationId": "listPlans",
+        "security": [],
+        "description": "Lists the subscription plans and pay-as-you-go credit packs. This endpoint doesn't need an API key.",
+        "responses": {
+          "200": {
+            "description": "The plans.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlansResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/billing/credit-history": {
+      "get": {
+        "tags": [
+          "Billing"
+        ],
+        "summary": "List credit history",
+        "operationId": "listCreditHistory",
+        "description": "Lists credit movements for the workspace, newest first: usage, purchases, subscription top-ups, refunds, bonuses and expiries.",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "How many entries to return. Leave it out to get all of them.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "How many entries to skip.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of credit history.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreditHistoryResponse"
+                },
+                "example": {
+                  "total": 2,
+                  "limit": 2,
+                  "offset": 0,
+                  "credit_history": [
+                    {
+                      "id": "5d0c3c7e-0b1e-4a8c-9a41-7f0f0e3c6a10",
+                      "transaction_type": "usage",
+                      "description": "Transaction enrichment",
+                      "source": "system",
+                      "previous_credits": 48800,
+                      "current_credits": 47600,
+                      "meta": {},
+                      "created_at": "2026-12-01T14:03:23Z"
+                    },
+                    {
+                      "id": "c1a9e7a2-3f55-4d0e-8a7b-6b1d2e9f4c33",
+                      "transaction_type": "usage",
+                      "description": "Chat - Success",
+                      "source": "system",
+                      "previous_credits": 49000,
+                      "current_credits": 48800,
+                      "meta": {},
+                      "created_at": "2026-12-01T13:58:10Z"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
     }
   },
   "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Your API key from Settings > Developer. `Api-Key` works too."
+      }
+    },
     "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "What went wrong."
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "ValidationError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "description": "Field name (snake_case) mapped to a list of problems.",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "example": {
+          "error": {
+            "description": [
+              "This field is required"
+            ]
+          }
+        }
+      },
+      "Message": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      },
       "EnrichTransactionRequest": {
         "type": "object",
         "required": [
@@ -1807,150 +1678,101 @@
         "properties": {
           "description": {
             "type": "string",
-            "description": "Transaction description to enrich",
-            "example": "APPLE.COM/BILL"
+            "description": "The raw description from the bank or card statement, exactly as you received it. Identical descriptions are matched from cache, so don't clean it up."
           },
           "id": {
             "type": "string",
-            "description": "Optional transaction ID",
-            "example": "txn_123"
-          },
-          "account_holder_id": {
-            "type": "string",
-            "description": "Account holder ID for enhanced categorization",
-            "example": "ah_456"
-          },
-          "date": {
-            "type": "string",
-            "format": "date",
-            "description": "Transaction date (YYYY-MM-DD)",
-            "example": "2024-01-15"
+            "description": "Your own ID for the transaction. A fresh enrichment echoes it back as `id`; if you leave it out you get a generated UUID."
           },
           "amount": {
             "type": "number",
-            "format": "float",
-            "description": "Transaction amount",
-            "example": 9.99
+            "description": "Transaction amount. Negative for money going out is fine."
           },
           "currency": {
             "type": "string",
-            "description": "Transaction currency code",
-            "example": "USD"
+            "description": "ISO 4217 code, for example `USD`."
+          },
+          "date": {
+            "type": "string",
+            "description": "Transaction date, for example `2026-12-01`."
           },
           "entry_type": {
             "type": "string",
-            "enum": [
-              "incoming",
-              "outgoing"
-            ],
-            "description": "Transaction direction",
-            "example": "outgoing"
+            "description": "`debit` or `credit`, if you know it."
           },
           "merchant_name": {
             "type": "string",
-            "description": "Optional merchant name",
-            "example": "Apple"
+            "description": "Merchant name from your card processor, if you have one."
           },
           "mcc": {
             "type": "string",
-            "description": "Optional mcc",
-            "example": "5816"
+            "description": "Merchant category code, if you have one."
           },
           "location": {
-            "$ref": "#/components/schemas/TransactionLocation"
+            "$ref": "#/components/schemas/TransactionLocationInput"
           }
         }
       },
-      "TransactionLocation": {
+      "TransactionLocationInput": {
         "type": "object",
+        "description": "Any location your bank gave you.",
         "properties": {
           "address": {
-            "type": "string",
-            "description": "Full address",
-            "example": "1 Infinite Loop, Cupertino, CA 95014, USA"
+            "type": "string"
           },
           "country": {
-            "type": "string",
-            "description": "Country name",
-            "example": "United States"
+            "type": "string"
           }
         }
       },
-      "EnrichTransactionResponse": {
+      "Intermediary": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "string",
-            "description": "Transaction ID",
-            "example": "ee02c3be-3825-449c-a35f-7b7cc47675e8"
-          },
-          "entity": {
-            "$ref": "#/components/schemas/Entity"
-          },
-          "category": {
-            "$ref": "#/components/schemas/Category"
-          },
-          "location": {
-            "$ref": "#/components/schemas/Location"
-          },
-          "recurrence": {
-            "$ref": "#/components/schemas/Recurrence"
-          },
-          "confidence_score": {
-            "type": "number",
-            "format": "float",
-            "description": "Overall confidence score for the enrichment",
-            "example": 0.95
-          }
-        }
-      },
-      "Entity": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Entity ID",
-            "example": "6890b942-df95-43f5-8f38-a5dcee46d24a"
-          },
           "name": {
-            "type": "string",
-            "description": "Entity name",
-            "example": "Apple"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "merchant",
-              "person",
-              "organization"
-            ],
-            "description": "Entity type",
-            "example": "merchant"
+            "type": "string"
           },
           "website": {
-            "type": "string",
-            "format": "uri",
-            "description": "Entity website",
-            "example": "https://www.apple.com"
+            "type": "string"
           },
           "logo": {
             "type": "string",
-            "format": "uri",
-            "description": "Entity logo URL",
-            "example": "https://logos.ledgerbeam.com/www.apple.com"
+            "description": "Logo URL for the website, served from logos.ledgerbeam.com."
+          }
+        }
+      },
+      "EnrichedEntity": {
+        "type": "object",
+        "description": "The merchant or counterparty.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Ledgerbeam's ID for the entity. Present when the result came from a previous match."
+          },
+          "name": {
+            "type": "string",
+            "description": "Clean business name without suffixes like Inc. or Ltd."
+          },
+          "type": {
+            "type": "string",
+            "description": "Usually `merchant`. Can also be `intermediary`, `marketplace` or `person`."
+          },
+          "website": {
+            "type": "string"
           },
           "description": {
             "type": "string",
-            "description": "Entity description",
-            "example": "Apple is a multinational technology company..."
+            "description": "A short description of the business and why it was picked over any intermediaries."
+          },
+          "logo": {
+            "type": "string",
+            "description": "Logo URL for the website, served from logos.ledgerbeam.com."
           },
           "intermediaries": {
             "type": "array",
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/Intermediary"
             },
-            "description": "List of payment processors or intermediaries",
-            "example": []
+            "description": "Payment processors or platforms the payment went through, such as Square, Stripe or PayPal. Empty when there were none, and always empty on cached matches."
           }
         }
       },
@@ -1959,113 +1781,25 @@
         "properties": {
           "primary": {
             "type": "string",
-            "description": "Primary category",
-            "example": "Entertainment"
+            "description": "Broad category, for example `Food & Beverage`, `Entertainment`, `Transportation`, `Shopping`, `Services` or `Financial`."
           },
           "secondary": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Secondary categories",
-            "example": [
-              "Streaming Service",
-              "Digital Content"
-            ]
+            "description": "Up to three narrower categories."
           },
           "accounting_category": {
             "type": "string",
-            "description": "Accounting category for business transactions",
-            "example": "Subscriptions"
+            "description": "An accounting-style category, for example `Subscriptions`."
           },
           "tags": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Category tags",
-            "example": [
-              "streaming",
-              "digital-content"
-            ]
-          }
-        }
-      },
-      "Location": {
-        "type": "object",
-        "properties": {
-          "address": {
-            "type": "string",
-            "description": "Full address",
-            "example": "1 Infinite Loop, Cupertino, CA 95014, USA"
-          },
-          "street": {
-            "type": "string",
-            "description": "Street address",
-            "example": "1 Infinite Loop"
-          },
-          "city": {
-            "type": "string",
-            "description": "City",
-            "example": "Cupertino"
-          },
-          "state": {
-            "type": "string",
-            "description": "State or province",
-            "example": "California"
-          },
-          "country": {
-            "type": "string",
-            "description": "Country name",
-            "example": "United States"
-          },
-          "country_code": {
-            "type": "string",
-            "description": "Country code",
-            "example": "US"
-          },
-          "postal_code": {
-            "type": "string",
-            "description": "Postal code",
-            "example": "95014"
-          },
-          "latitude": {
-            "type": "number",
-            "format": "float",
-            "description": "Latitude coordinate",
-            "example": 37.33182
-          },
-          "longitude": {
-            "type": "number",
-            "format": "float",
-            "description": "Longitude coordinate",
-            "example": -122.03118
-          },
-          "maps": {
-            "$ref": "#/components/schemas/Maps"
-          }
-        }
-      },
-      "Maps": {
-        "type": "object",
-        "properties": {
-          "google_maps_url": {
-            "type": "string",
-            "format": "uri",
-            "description": "Google Maps URL",
-            "example": "https://www.google.com/maps/search/?api=1&query=1+Infinite+Loop,+Cupertino,+CA+95014+USA"
-          },
-          "apple_maps_url": {
-            "type": "string",
-            "format": "uri",
-            "description": "Apple Maps URL",
-            "example": "https://maps.apple.com/?q=1+Infinite+Loop,+Cupertino,+CA+95014+USA"
-          },
-          "waze_url": {
-            "type": "string",
-            "format": "uri",
-            "description": "Waze URL",
-            "example": "https://waze.com/ul?q=1+Infinite+Loop,+Cupertino,+CA+95014+USA"
+            "description": "Up to three lowercase, hyphenated tags. Trials get a `trial` tag."
           }
         }
       },
@@ -2073,528 +1807,360 @@
         "type": "object",
         "properties": {
           "is_recurring": {
-            "type": "boolean",
-            "description": "Whether the transaction is recurring",
-            "example": true
+            "type": "boolean"
           },
           "frequency": {
             "type": "string",
-            "enum": [
-              "daily",
-              "weekly",
-              "monthly",
-              "yearly"
-            ],
-            "description": "Recurrence frequency",
-            "example": "monthly"
+            "description": "`daily`, `weekly`, `monthly` or `yearly`, or empty."
           },
           "next_occurrence": {
             "type": "string",
-            "format": "date",
-            "description": "Predicted next occurrence date",
-            "example": "2025-07-24"
+            "description": "ISO 8601 date of the expected next charge, or empty."
           },
           "confidence_score": {
             "type": "number",
-            "format": "float",
-            "description": "Confidence score for recurrence detection",
-            "example": 0.95
+            "description": "0 to 1."
           }
         }
       },
-      "Error": {
+      "Location": {
         "type": "object",
+        "description": "Where the merchant is. Fields are empty strings when no location was found.",
         "properties": {
-          "error": {
-            "oneOf": [
-              {
+          "address": {
+            "type": "string"
+          },
+          "street": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "country_code": {
+            "type": "string"
+          },
+          "postal_code": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "maps": {
+            "type": "object",
+            "properties": {
+              "google_maps_url": {
                 "type": "string"
               },
-              {
-                "type": "object",
-                "properties": {
-                  "description": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  }
-                }
+              "apple_maps_url": {
+                "type": "string"
+              },
+              "waze_url": {
+                "type": "string"
               }
-            ],
-            "description": "Error message or validation errors",
-            "example": "Unauthorized access"
+            }
           }
         }
       },
-      "CreateAccountHolderRequest": {
-        "type": "object",
-        "required": [
-          "id",
-          "type"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 1,
-            "description": "The unique ID of the account holder",
-            "example": "35b927b6-6fda-40aa-93b8-95b47c2b2cad"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "consumer",
-              "business"
-            ],
-            "description": "The type of the account holder",
-            "example": "consumer"
-          },
-          "name": {
-            "type": "string",
-            "description": "The name of the account holder",
-            "example": "John Doe"
-          },
-          "category_id": {
-            "type": "string",
-            "description": "The category set ID to use for this account holder's transactions",
-            "example": "category_id"
-          }
-        }
-      },
-      "AccountHolder": {
+      "EnrichedTransaction": {
         "type": "object",
         "properties": {
           "id": {
             "type": "string",
-            "minLength": 1,
-            "description": "The unique ID of the account holder",
-            "example": "35b927b6-6fda-40aa-93b8-95b47c2b2cad"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "consumer",
-              "business"
-            ],
-            "description": "The type of the account holder",
-            "example": "consumer"
+            "description": "Your `id` on a fresh enrichment, otherwise a generated UUID."
           },
           "created_at": {
             "type": "string",
             "format": "date-time",
-            "description": "The timestamp of when the account holder was created",
-            "example": "2024-03-30T00:00:00Z"
-          },
-          "name": {
-            "type": "string",
-            "nullable": true,
-            "description": "The name of the account holder",
-            "example": "John Doe"
-          },
-          "category_id": {
-            "type": "string",
-            "nullable": true,
-            "description": "The category set ID to use for this account holder's transactions",
-            "example": "category_id"
-          }
-        }
-      },
-      "AccountHolderListResponse": {
-        "type": "object",
-        "properties": {
-          "next_cursor": {
-            "type": "string",
-            "description": "Pagination cursor for next page",
-            "example": "XjdHaksD"
-          },
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AccountHolder"
-            },
-            "description": "List of account holders"
-          }
-        }
-      },
-      "TransactionListResponse": {
-        "type": "object",
-        "properties": {
-          "next_cursor": {
-            "type": "string",
-            "description": "Pagination cursor for next page",
-            "example": "XjdHaksD"
-          },
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TransactionSummary"
-            },
-            "description": "List of transactions"
-          }
-        }
-      },
-      "TransactionSummary": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Transaction ID",
-            "example": "2dc6SE8A7cTQ2jUdUadCg"
-          },
-          "description": {
-            "type": "string",
-            "description": "Transaction description",
-            "example": "APPLE.COM/BILL"
-          },
-          "amount": {
-            "type": "number",
-            "format": "float",
-            "description": "Transaction amount",
-            "example": 9.99
-          },
-          "currency": {
-            "type": "string",
-            "description": "Transaction currency",
-            "example": "USD"
-          },
-          "date": {
-            "type": "string",
-            "format": "date",
-            "description": "Transaction date",
-            "example": "2024-01-15"
-          },
-          "entry_type": {
-            "type": "string",
-            "enum": [
-              "incoming",
-              "outgoing"
-            ],
-            "description": "Transaction direction",
-            "example": "outgoing"
-          },
-          "account_holder_id": {
-            "type": "string",
-            "description": "Account holder ID",
-            "example": "35b927b6-6fda-40aa-93b8-95b47c2b2cad"
+            "description": "Only present on a fresh enrichment."
           },
           "entity": {
-            "$ref": "#/components/schemas/Entity"
+            "$ref": "#/components/schemas/EnrichedEntity"
           },
           "category": {
             "$ref": "#/components/schemas/Category"
+          },
+          "recurrence": {
+            "$ref": "#/components/schemas/Recurrence"
+          },
+          "location": {
+            "$ref": "#/components/schemas/Location"
+          },
+          "confidence_score": {
+            "type": "number",
+            "description": "0 to 1. How sure the model was about the overall result."
           }
         }
       },
-      "RecurringGroup": {
+      "CreateMessageRequest": {
+        "type": "object",
+        "required": [
+          "content",
+          "resource_id"
+        ],
+        "properties": {
+          "resource_id": {
+            "type": "string",
+            "description": "The `id` of the connection to ask about. Required when you call with an API key."
+          },
+          "content": {
+            "type": "string",
+            "description": "Your question in plain language."
+          },
+          "thread_id": {
+            "type": "string",
+            "description": "Continue an existing thread. Leave it out to start a new one."
+          },
+          "stream": {
+            "type": "boolean",
+            "default": false,
+            "description": "Return Server-Sent Events as the answer is worked out."
+          },
+          "text_only": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only return a written answer, no table or chart."
+          },
+          "model": {
+            "type": "string",
+            "description": "A model ID such as `claude-sonnet-5-5`, or `custom:<id>` for a model added under Settings > Models. Leave it out to use the default."
+          }
+        }
+      },
+      "MessageContent": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "integer",
+            "description": "Render option key: 1 text, 2 table, 3 bar chart, 4 pie chart, 5 line chart, 6 schema diagram."
+          },
+          "value": {
+            "type": "string",
+            "description": "Markdown for text. For tables and charts, a JSON string with the rendered data."
+          },
+          "meta": {
+            "type": "object",
+            "description": "For charts and tables: `title`, `display`, and the axis columns."
+          }
+        }
+      },
+      "ChatMessage": {
         "type": "object",
         "properties": {
           "id": {
+            "type": "string"
+          },
+          "role": {
             "type": "string",
-            "description": "A unique UUID identifier for the group",
-            "example": "8efbac45-9bd5-4b67-be29-334106198c40"
+            "enum": [
+              "user",
+              "assistant"
+            ]
           },
-          "start_date": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MessageContent"
+            }
+          },
+          "meta": {
+            "type": "object",
+            "description": "Assistant messages only. Includes `query` (the SQL that ran), `columns`, `rows` (up to 200), `row_count`, `follow_ups`, `duration_ms` and `model`."
+          }
+        }
+      },
+      "CreateMessageResponse": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "user_message": {
+            "$ref": "#/components/schemas/ChatMessage"
+          },
+          "assistant_message": {
+            "$ref": "#/components/schemas/ChatMessage"
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "answer": {
+                "type": "string",
+                "description": "The written answer."
+              },
+              "metrics": {
+                "type": "object",
+                "description": "Same as `assistant_message.meta`."
+              }
+            }
+          }
+        }
+      },
+      "Thread": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "pinned_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
             "type": "string",
-            "format": "date",
-            "description": "The date of the oldest transaction in the group",
-            "example": "2024-03-01"
+            "format": "date-time"
           },
-          "end_date": {
+          "updated_at": {
             "type": "string",
-            "format": "date",
-            "description": "The date of the most recent transaction in the group",
-            "example": "2024-03-30"
+            "format": "date-time"
+          }
+        }
+      },
+      "UpdateThreadRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "RenderOption": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "integer"
           },
-          "total_amount": {
-            "type": "number",
-            "format": "double",
-            "description": "The sum of all transaction amounts in this group",
-            "example": 300
+          "text": {
+            "type": "string"
           },
-          "average_amount": {
-            "type": "number",
-            "format": "double",
-            "description": "The average amount per transaction in this group",
-            "example": 10
+          "icon": {
+            "type": "string"
           },
-          "periodicity_in_days": {
-            "type": "number",
-            "format": "double",
-            "description": "The estimated number of days between transactions in this group",
-            "example": 1
+          "hidden": {
+            "type": "boolean"
           },
-          "periodicity": {
+          "available": {
+            "type": "boolean"
+          },
+          "colors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Chart variants, for charts."
+          }
+        }
+      },
+      "ConnectionMeta": {
+        "type": "object",
+        "description": "Connection settings. Which fields you need depends on `type`; see the connection guides.",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "port": {
+            "type": "integer"
+          },
+          "database": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          },
+          "password": {
             "type": "string",
-            "description": "A human-readable description of the transaction frequency",
-            "example": "daily"
+            "description": "Write-only. Encrypted with AES-256 and never returned."
           },
-          "counterparty": {
-            "$ref": "#/components/schemas/Counterparty"
-          },
-          "categories": {
-            "$ref": "#/components/schemas/RecurringCategories"
-          },
-          "transaction_ids": {
+          "schema": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Transactions in this recurrence group",
-            "example": [
-              "2dc6SE8A7cTQ2jUdUadCg",
-              "tQYAhhl0XNkl1wasacpVQ",
-              "NNJTqvockIdKnYxBqPlJw"
-            ]
+            "description": "Database schemas to read, for example `[\"public\"]`."
           },
-          "entry_type": {
+          "uri": {
             "type": "string",
-            "enum": [
-              "incoming",
-              "outgoing"
-            ],
-            "description": "The direction of the flow of the money for the transactions within the group",
-            "example": "outgoing"
+            "description": "Connection string, used by Supabase and MongoDB."
+          },
+          "ssl_mode": {
+            "type": "string"
+          },
+          "ssh_host": {
+            "type": "string"
+          },
+          "ssh_port": {
+            "type": "integer"
+          },
+          "ssh_username": {
+            "type": "string"
+          },
+          "ssh_authentication": {
+            "type": "string"
+          },
+          "ssh_key": {
+            "type": "string"
+          },
+          "ssh_password": {
+            "type": "string",
+            "description": "Write-only."
+          },
+          "ssh_passphrase": {
+            "type": "string",
+            "description": "Write-only."
           }
         }
       },
-      "Counterparty": {
+      "Connection": {
         "type": "object",
         "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "merchant",
-              "person",
-              "organization"
-            ],
-            "description": "Counterparty type",
-            "example": "organization"
-          },
           "id": {
-            "type": "string",
-            "description": "Counterparty ID",
-            "example": "d4bc3c80-ec1a-3da2-836e-2a4ca4758be5"
+            "type": "string"
           },
           "name": {
-            "type": "string",
-            "description": "Counterparty name",
-            "example": "Starbucks"
+            "type": "string"
           },
-          "website": {
-            "type": "string",
-            "description": "Counterparty website",
-            "example": "starbucks.com"
+          "description": {
+            "type": "string"
           },
-          "logo": {
+          "type": {
             "type": "string",
-            "format": "uri",
-            "description": "Counterparty logo URL",
-            "example": "https://logos.ledgerbeam.com/starbucks.com"
+            "description": "For example `postgres`, `mysql`, `supabase`, `mongo` or `slack`."
           },
-          "mccs": {
-            "type": "array",
-            "items": {
-              "type": "integer"
-            },
-            "description": "Merchant category codes",
-            "example": [
-              5814
+          "status": {
+            "type": "string",
+            "enum": [
+              "analyzing",
+              "active",
+              "error",
+              "resyncing"
             ]
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ConnectionMeta"
           }
         }
       },
-      "RecurringCategories": {
-        "type": "object",
-        "properties": {
-          "general": {
-            "type": "string",
-            "description": "General category",
-            "example": "coffee shop"
-          },
-          "accounting": {
-            "type": "string",
-            "description": "Accounting category",
-            "example": "operational expenses"
-          }
-        }
-      },
-      "BankStatement": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Bank statement ID",
-            "example": "bs_123456789"
-          },
-          "url": {
-            "type": "string",
-            "format": "uri",
-            "description": "URL of the bank statement file",
-            "example": "https://example.com/statement.pdf"
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "processing",
-              "completed",
-              "failed"
-            ],
-            "description": "Processing status",
-            "example": "processing"
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Creation timestamp",
-            "example": "2024-01-15T10:30:00Z"
-          },
-          "processed_at": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true,
-            "description": "Processing completion timestamp",
-            "example": "2024-01-15T10:35:00Z"
-          }
-        }
-      },
-      "BankStatementListResponse": {
-        "type": "object",
-        "properties": {
-          "next_cursor": {
-            "type": "string",
-            "description": "Pagination cursor for next page",
-            "example": "XjdHaksD"
-          },
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/BankStatement"
-            },
-            "description": "List of bank statements"
-          }
-        }
-      },
-      "BankStatementResults": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Bank statement ID",
-            "example": "bs_123456789"
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "processing",
-              "completed",
-              "failed"
-            ],
-            "description": "Processing status",
-            "example": "completed"
-          },
-          "transactions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TransactionSummary"
-            },
-            "description": "Extracted transactions"
-          },
-          "summary": {
-            "type": "object",
-            "properties": {
-              "total_transactions": {
-                "type": "integer",
-                "description": "Total number of transactions",
-                "example": 45
-              },
-              "total_amount": {
-                "type": "number",
-                "format": "float",
-                "description": "Total amount",
-                "example": 1250.75
-              },
-              "currency": {
-                "type": "string",
-                "description": "Currency",
-                "example": "USD"
-              }
-            }
-          }
-        }
-      },
-      "BankStatementEnrichment": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Bank statement ID",
-            "example": "bs_123456789"
-          },
-          "enriched_transactions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/EnrichTransactionResponse"
-            },
-            "description": "Enriched transactions"
-          },
-          "enrichment_summary": {
-            "type": "object",
-            "properties": {
-              "total_enriched": {
-                "type": "integer",
-                "description": "Total enriched transactions",
-                "example": 45
-              },
-              "entities_identified": {
-                "type": "integer",
-                "description": "Number of entities identified",
-                "example": 38
-              },
-              "categories_assigned": {
-                "type": "integer",
-                "description": "Number of categories assigned",
-                "example": 42
-              },
-              "recurring_patterns_found": {
-                "type": "integer",
-                "description": "Number of recurring patterns found",
-                "example": 5
-              }
-            }
-          }
-        }
-      },
-      "TransactionAssignmentResponse": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Transaction ID",
-            "example": "ee02c3be-3825-449c-a35f-7b7cc47675e8"
-          },
-          "account_holder_id": {
-            "type": "string",
-            "description": "Assigned account holder ID",
-            "example": "35b927b6-6fda-40aa-93b8-95b47c2b2cad"
-          },
-          "assigned_at": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Assignment timestamp",
-            "example": "2024-01-15T10:30:00Z"
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "assigned",
-              "unassigned"
-            ],
-            "description": "Assignment status",
-            "example": "assigned"
-          }
-        }
-      },
-      "CreateResourceRequest": {
+      "CreateConnectionRequest": {
         "type": "object",
         "required": [
           "name",
@@ -2603,190 +2169,34 @@
         ],
         "properties": {
           "name": {
-            "type": "string",
-            "description": "Resource name",
-            "example": "My Database"
+            "type": "string"
           },
           "description": {
-            "type": "string",
-            "description": "Resource description",
-            "example": "Production database connection"
+            "type": "string"
           },
           "type": {
             "type": "string",
-            "description": "Resource type",
-            "example": "postgresql"
+            "description": "`postgres`, `mysql`, `supabase` or `mongo`."
           },
           "meta": {
-            "type": "object",
-            "description": "Resource connection metadata",
-            "properties": {
-              "connection": {
-                "type": "string",
-                "example": "postgresql"
-              },
-              "host": {
-                "type": "string",
-                "example": "localhost"
-              },
-              "port": {
-                "type": "string",
-                "example": "5432"
-              },
-              "name": {
-                "type": "string",
-                "example": "mydb"
-              },
-              "username": {
-                "type": "string",
-                "example": "user"
-              },
-              "password": {
-                "type": "string",
-                "example": "password"
-              },
-              "options": {
-                "type": "array",
-                "items": {},
-                "example": []
-              },
-              "ssl": {
-                "type": "object",
-                "properties": {
-                  "ssl_mode": {
-                    "type": "string",
-                    "example": "require"
-                  },
-                  "certificate_type": {
-                    "type": "string",
-                    "example": "server"
-                  },
-                  "client_ca_certificate_file": {
-                    "type": "string"
-                  },
-                  "server_ca_certificate_file": {
-                    "type": "string"
-                  },
-                  "client_key_file": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
+            "$ref": "#/components/schemas/ConnectionMeta"
           }
         }
       },
-      "UpdateResourceRequest": {
+      "UpdateConnectionRequest": {
         "type": "object",
         "properties": {
           "name": {
-            "type": "string",
-            "description": "Resource name",
-            "example": "My Updated Database"
+            "type": "string"
           },
           "description": {
-            "type": "string",
-            "description": "Resource description",
-            "example": "Updated production database connection"
+            "type": "string"
           },
           "type": {
-            "type": "string",
-            "description": "Resource type",
-            "example": "postgresql"
+            "type": "string"
           },
           "meta": {
-            "type": "object",
-            "description": "Resource connection metadata"
-          }
-        }
-      },
-      "Resource": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Resource ID",
-            "example": "res_123456789"
-          },
-          "name": {
-            "type": "string",
-            "description": "Resource name",
-            "example": "My Database"
-          },
-          "description": {
-            "type": "string",
-            "description": "Resource description",
-            "example": "Production database connection"
-          },
-          "type": {
-            "type": "string",
-            "description": "Resource type",
-            "example": "postgresql"
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "active",
-              "inactive",
-              "error"
-            ],
-            "description": "Resource status",
-            "example": "active"
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Creation timestamp",
-            "example": "2024-01-15T10:30:00Z"
-          },
-          "updated_at": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Last update timestamp",
-            "example": "2024-01-15T10:35:00Z"
-          }
-        }
-      },
-      "ResourceListResponse": {
-        "type": "object",
-        "properties": {
-          "next_cursor": {
-            "type": "string",
-            "description": "Pagination cursor for next page",
-            "example": "XjdHaksD"
-          },
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Resource"
-            },
-            "description": "List of resources"
-          }
-        }
-      },
-      "ConnectionStatus": {
-        "type": "object",
-        "properties": {
-          "status": {
-            "type": "string",
-            "enum": [
-              "connected",
-              "disconnected",
-              "error"
-            ],
-            "description": "Connection status",
-            "example": "connected"
-          },
-          "message": {
-            "type": "string",
-            "description": "Status message",
-            "example": "Connection successful"
-          },
-          "checked_at": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Check timestamp",
-            "example": "2024-01-15T10:30:00Z"
+            "$ref": "#/components/schemas/ConnectionMeta"
           }
         }
       },
@@ -2799,12 +2209,18 @@
         "properties": {
           "resource_type": {
             "type": "string",
-            "description": "Resource type to validate",
-            "example": "postgresql"
+            "description": "`postgres`, `mysql`, `supabase` or `mongo`."
           },
           "meta": {
-            "type": "object",
-            "description": "Connection metadata to validate"
+            "$ref": "#/components/schemas/ConnectionMeta"
+          }
+        }
+      },
+      "ConnectionResult": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
           }
         }
       },
@@ -2812,41 +2228,26 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "string",
-            "description": "Container ID",
-            "example": "cont_123456789"
+            "type": "string"
           },
           "name": {
-            "type": "string",
-            "description": "Container name",
-            "example": "users"
+            "type": "string"
           },
-          "type": {
-            "type": "string",
-            "description": "Container type",
-            "example": "table"
+          "meta": {
+            "type": "object",
+            "description": "Depends on the source. For databases: `namespace`, `table_type`, `table_row_count`, `size_bytes`, `description`."
           },
-          "description": {
+          "created_at": {
             "type": "string",
-            "description": "Container description",
-            "example": "User accounts table"
+            "format": "date-time"
           }
         }
       },
-      "ContainerListResponse": {
+      "UpdateContainerRequest": {
         "type": "object",
         "properties": {
-          "next_cursor": {
-            "type": "string",
-            "description": "Pagination cursor for next page",
-            "example": "XjdHaksD"
-          },
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Container"
-            },
-            "description": "List of containers"
+          "description": {
+            "type": "string"
           }
         }
       },
@@ -2854,61 +2255,50 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "string",
-            "description": "Field ID",
-            "example": "field_123456789"
+            "type": "string"
           },
-          "name": {
-            "type": "string",
-            "description": "Field name",
-            "example": "email"
+          "field_name": {
+            "type": "string"
           },
-          "display_name": {
-            "type": "string",
-            "description": "Field display name",
-            "example": "Email Address"
-          },
-          "description": {
-            "type": "string",
-            "description": "Field description",
-            "example": "User email address"
+          "field_path": {
+            "type": "string"
           },
           "data_type": {
-            "type": "string",
-            "description": "Field data type",
-            "example": "varchar"
+            "type": "string"
           },
-          "semantic_type": {
-            "type": "string",
-            "description": "Field semantic type",
-            "example": "email"
+          "data_format": {
+            "type": "string"
+          },
+          "is_nullable": {
+            "type": "boolean"
+          },
+          "is_primary_key": {
+            "type": "boolean"
+          },
+          "is_foreign_key": {
+            "type": "boolean"
+          },
+          "foreign_key_reference": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
           },
           "visibility": {
             "type": "string",
             "enum": [
-              "public",
-              "private",
-              "hidden"
-            ],
-            "description": "Field visibility",
-            "example": "public"
-          }
-        }
-      },
-      "FieldListResponse": {
-        "type": "object",
-        "properties": {
-          "next_cursor": {
-            "type": "string",
-            "description": "Pagination cursor for next page",
-            "example": "XjdHaksD"
+              "show",
+              "hide"
+            ]
           },
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Field"
-            },
-            "description": "List of fields"
+          "semantic_type": {
+            "type": "string"
+          },
+          "sample_value": {
+            "type": "string"
           }
         }
       },
@@ -2916,418 +2306,208 @@
         "type": "object",
         "properties": {
           "description": {
-            "type": "string",
-            "description": "Field description",
-            "example": "Updated field description"
+            "type": "string"
           },
           "display_name": {
-            "type": "string",
-            "description": "Field display name",
-            "example": "Updated Display Name"
+            "type": "string"
           },
           "visibility": {
             "type": "string",
             "enum": [
-              "public",
-              "private",
-              "hidden"
+              "show",
+              "hide"
             ],
-            "description": "Field visibility",
-            "example": "public"
+            "description": "`hide` keeps the AI from using the field."
           },
           "data_type": {
-            "type": "string",
-            "description": "Field data type",
-            "example": "varchar"
+            "type": "string"
           },
           "semantic_type": {
-            "type": "string",
-            "description": "Field semantic type",
-            "example": "email"
+            "type": "string"
           }
         }
       },
-      "FieldPossibleValues": {
+      "PossibleValue": {
         "type": "object",
         "properties": {
-          "field_id": {
-            "type": "string",
-            "description": "Field ID",
-            "example": "field_123456789"
+          "value": {
+            "description": "The raw value stored in the field."
           },
+          "display_name": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          }
+        }
+      },
+      "UpdatePossibleValuesRequest": {
+        "type": "object",
+        "properties": {
           "possible_values": {
             "type": "array",
             "items": {
-              "type": "string"
-            },
-            "description": "Possible values for the field",
-            "example": [
-              "active",
-              "inactive",
-              "pending"
-            ]
+              "$ref": "#/components/schemas/PossibleValue"
+            }
+          }
+        }
+      },
+      "PlanFeature": {
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "boolean"
           },
-          "total_count": {
-            "type": "integer",
-            "description": "Total number of possible values",
-            "example": 3
+          "value": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "custom_label": {
+            "type": "boolean"
           }
         }
       },
       "Plan": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "string",
-            "description": "Plan ID",
-            "example": "plan_free"
+          "slug": {
+            "type": "string"
           },
           "name": {
-            "type": "string",
-            "description": "Plan name",
-            "example": "Free Plan"
+            "type": "string"
           },
           "description": {
-            "type": "string",
-            "description": "Plan description",
-            "example": "Free tier with basic features"
+            "type": "string"
           },
-          "price": {
-            "type": "number",
-            "format": "float",
-            "description": "Plan price",
-            "example": 0.0
+          "billing_cycle": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "integer",
+            "description": "Price in the smallest currency unit (cents)."
           },
           "currency": {
-            "type": "string",
-            "description": "Plan currency",
-            "example": "USD"
+            "type": "string"
+          },
+          "credits_per_month": {
+            "type": "integer"
+          },
+          "max_team_members": {
+            "type": "integer"
+          },
+          "custom_pricing": {
+            "type": "boolean"
           },
           "features": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Plan features",
-            "example": [
-              "1000 requests/month",
-              "Basic support"
-            ]
-          },
-          "limits": {
             "type": "object",
-            "properties": {
-              "requests_per_month": {
-                "type": "integer",
-                "example": 1000
-              },
-              "rate_limit_per_minute": {
-                "type": "integer",
-                "example": 10
-              }
+            "additionalProperties": {
+              "$ref": "#/components/schemas/PlanFeature"
             }
           }
         }
       },
-      "PlanListResponse": {
+      "CreditPack": {
         "type": "object",
         "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Plan"
-            },
-            "description": "List of available plans"
+          "slug": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "integer",
+            "description": "Price in cents."
+          },
+          "currency": {
+            "type": "string"
+          },
+          "credits": {
+            "type": "integer"
+          },
+          "rate_per_credit": {
+            "type": "number"
           }
         }
       },
-      "CreditUsage": {
+      "PlansResponse": {
         "type": "object",
         "properties": {
-          "date": {
+          "recurring": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Plan"
+            }
+          },
+          "payg": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreditPack"
+            }
+          }
+        }
+      },
+      "CreditHistoryEntry": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "transaction_type": {
             "type": "string",
-            "format": "date",
-            "description": "Usage date",
-            "example": "2024-01-15"
+            "enum": [
+              "subscription",
+              "purchase",
+              "usage",
+              "refund",
+              "bonus",
+              "expiry"
+            ]
           },
-          "credits_used": {
-            "type": "integer",
-            "description": "Credits used on this date",
-            "example": 150
+          "description": {
+            "type": "string"
           },
-          "credits_remaining": {
-            "type": "integer",
-            "description": "Credits remaining",
-            "example": 850
+          "source": {
+            "type": "string",
+            "enum": [
+              "stripe",
+              "manual",
+              "system"
+            ]
           },
-          "total_credits": {
-            "type": "integer",
-            "description": "Total credits for the period",
-            "example": 1000
+          "previous_credits": {
+            "type": "integer"
+          },
+          "current_credits": {
+            "type": "integer"
+          },
+          "meta": {
+            "type": "object"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
       "CreditHistoryResponse": {
         "type": "object",
         "properties": {
-          "next_cursor": {
-            "type": "string",
-            "description": "Pagination cursor for next page",
-            "example": "XjdHaksD"
+          "total": {
+            "type": "integer"
           },
-          "data": {
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "credit_history": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/CreditUsage"
-            },
-            "description": "List of credit usage records"
-          },
-          "summary": {
-            "type": "object",
-            "properties": {
-              "total_credits_used": {
-                "type": "integer",
-                "description": "Total credits used",
-                "example": 5000
-              },
-              "current_credits": {
-                "type": "integer",
-                "description": "Current available credits",
-                "example": 500
-              },
-              "period_start": {
-                "type": "string",
-                "format": "date",
-                "description": "Period start date",
-                "example": "2024-01-01"
-              },
-              "period_end": {
-                "type": "string",
-                "format": "date",
-                "description": "Period end date",
-                "example": "2024-01-31"
-              }
+              "$ref": "#/components/schemas/CreditHistoryEntry"
             }
           }
         }
-      },
-      "CreateMessageRequest": {
-        "type": "object",
-        "required": [
-          "resource_id",
-          "content"
-        ],
-        "properties": {
-          "resource_id": {
-            "type": "string",
-            "description": "The unique identifier of the resource (data source) to query",
-            "example": "res_123456789"
-          },
-          "content": {
-            "type": "string",
-            "description": "Your natural language question or query",
-            "example": "What are my top 10 customers by revenue this month?"
-          },
-          "thread_id": {
-            "type": "string",
-            "description": "Optional. The thread ID to continue an existing conversation. If not provided, a new thread will be created.",
-            "example": "thread_abc123"
-          },
-          "stream": {
-            "type": "boolean",
-            "description": "Optional. Set to true to enable streaming responses via Server-Sent Events (SSE). Defaults to false.",
-            "default": false
-          },
-          "action": {
-            "type": "string",
-            "description": "Optional. Specify an action type for the query (e.g., 'analyze', 'visualize', 'summarize')."
-          }
-        }
-      },
-      "CreateMessageResponse": {
-        "type": "object",
-        "properties": {
-          "user_message": {
-            "$ref": "#/components/schemas/Message"
-          },
-          "assistant_message": {
-            "$ref": "#/components/schemas/Message"
-          },
-          "meta": {
-            "$ref": "#/components/schemas/QueryMetrics"
-          },
-          "thread_id": {
-            "type": "string",
-            "description": "Thread ID",
-            "example": "thread_abc123"
-          }
-        }
-      },
-      "Thread": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Thread ID",
-            "example": "thread_abc123"
-          },
-          "name": {
-            "type": "string",
-            "description": "Thread name",
-            "example": "Top customers this month"
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Creation timestamp",
-            "example": "2024-01-15T10:30:00Z"
-          },
-          "updated_at": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Last update timestamp",
-            "example": "2024-01-15T10:35:00Z"
-          }
-        }
-      },
-      "UpdateThreadRequest": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "The new name for the thread",
-            "example": "Q4 Sales Analysis"
-          }
-        }
-      },
-      "Message": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Message ID",
-            "example": "msg_abc123"
-          },
-          "content": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/MessageContent"
-            },
-            "description": "Message content"
-          },
-          "role": {
-            "type": "string",
-            "enum": [
-              "user",
-              "assistant"
-            ],
-            "description": "Message role",
-            "example": "user"
-          },
-          "meta": {
-            "type": "object",
-            "description": "Additional metadata",
-            "additionalProperties": true
-          }
-        }
-      },
-      "MessageContent": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "integer",
-            "description": "Content type (1 = text, 2 = table, etc.)",
-            "example": 1
-          },
-          "value": {
-            "type": "string",
-            "description": "Content value",
-            "example": "Here are your top customers..."
-          },
-          "meta": {
-            "type": "object",
-            "description": "Additional metadata",
-            "additionalProperties": true
-          }
-        }
-      },
-      "QueryMetrics": {
-        "type": "object",
-        "properties": {
-          "answer": {
-            "type": "string",
-            "description": "Natural language answer",
-            "example": "Your top 10 customers by revenue this month are..."
-          },
-          "row_count": {
-            "type": "integer",
-            "description": "Number of rows returned",
-            "example": 10
-          },
-          "query_time": {
-            "type": "string",
-            "description": "Query execution time",
-            "example": "0.45s"
-          },
-          "query_type": {
-            "type": "string",
-            "description": "Type of query executed",
-            "example": "SELECT"
-          },
-          "query": {
-            "type": "string",
-            "description": "Generated SQL query",
-            "example": "SELECT customer_name, SUM(revenue) as total_revenue FROM orders WHERE ..."
-          },
-          "rows": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": true
-            },
-            "description": "Query result rows"
-          },
-          "thinking": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "AI thinking steps"
-          },
-          "rendered": {
-            "type": "object",
-            "description": "Rendered content (tables, charts, etc.)",
-            "additionalProperties": true
-          }
-        }
-      },
-      "RenderOption": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "description": "Render option ID",
-            "example": 1
-          },
-          "name": {
-            "type": "string",
-            "description": "Render option name",
-            "example": "Text"
-          },
-          "key": {
-            "type": "string",
-            "description": "Render option key",
-            "example": "text"
-          }
-        }
-      }
-    },
-    "securitySchemes": {
-      "apiKeyAuth": {
-        "type": "apiKey",
-        "in": "header",
-        "name": "API-KEY",
-        "description": "API key for authentication"
       }
     }
   }

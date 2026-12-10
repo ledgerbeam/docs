@@ -1,63 +1,48 @@
 ---
 title: "Categorization"
-slug: "enrichment/categorization"
+description: "The categories, accounting category and tags Ledgerbeam assigns to each transaction."
 ---
 
-Transaction categorization automatically classifies financial transactions based on their purpose and nature. This intelligent classification system provides structured insights that help you understand spending patterns and organize financial data effectively.
+Every enriched transaction comes with a `category` object. It describes what the money was spent on, based on the merchant, the description and anything else you sent.
 
-### How Categorization Works
+```json
+"category": {
+  "primary": "Entertainment",
+  "secondary": ["Streaming Service"],
+  "accounting_category": "Subscriptions",
+  "tags": ["streaming", "entertainment"]
+}
+```
 
-Our AI-powered categorization engine automatically detects the appropriate category based on the entities involved in the transaction. When we identify merchants, payment processors, and other parties in the transaction description, our system uses this entity information to determine the most suitable category.
+## The fields
 
-For example, when we detect "Starbucks" as a merchant entity, we automatically categorize the transaction as "Food & Dining" with subcategories like "Coffee Shops" and "Restaurants." The system considers the merchant's business type, industry, and historical categorization patterns to ensure accurate classification.
+**`primary`** is a broad bucket. You'll mostly see these:
 
-### Category Types
+- Entertainment (streaming, gaming, media)
+- Food & Beverage (restaurants, cafes, delivery)
+- Transportation (rides, travel, fuel)
+- Shopping (retail, online stores)
+- Services (subscriptions, utilities)
+- Financial (banking, investments)
 
-Ledgerbeam provides comprehensive categorization across consumer and business transactions. Our system automatically assigns the most appropriate category based on the transaction details, merchant information, and account holder type.
+It's not a fixed list, though. A transaction that doesn't fit gets the closest sensible name, so handle values you haven't seen before.
 
-### Special Categories
+**`secondary`** narrows it down, with up to three entries. `Coffee Shop` under Food & Beverage, `E-commerce` under Shopping.
 
-**Missing Account Context**
+**`accounting_category`** is the line it would go on in a set of books: `Meals and Entertainment`, `Subscriptions`, `Retail Purchases`. Useful if you're building expense reports or bookkeeping.
 
-While providing account holder information can enhance categorization accuracy, our models are smart enough to identify appropriate categories even without this context. The system analyzes the transaction description, amount, and merchant information to make intelligent categorization decisions regardless of account holder details.
+**`tags`** are up to three lowercase, hyphenated keywords such as `coffee` or `online-shopping`. Free trials always get a `trial` tag, which makes them easy to find.
 
-**Entity-Based Categorization**
+## Examples
 
-Once we identify any entity in a transaction, we always assign an appropriate category. Our AI models are highly intelligent and can categorize transactions even with minimal data by analyzing patterns, amounts, and contextual clues. We never return insufficient information - if there's an entity, there's a category.
+| Description | Primary | Secondary | Accounting |
+| --- | --- | --- | --- |
+| `SQ* STARBUCKS 10 Union Sq` | Food & Beverage | Coffee Shop | Meals and Entertainment |
+| `PAYPAL *NETFLIX` | Entertainment | Streaming Service | Subscriptions |
+| `AMAZON.COM` | Shopping | E-commerce | Retail Purchases |
 
-For business transactions, we also provide accounting-specific categories that align with standard accounting practices and reporting requirements.
+## Using your own categories
 
-### Custom Categorization
+You can't send Ledgerbeam a category list to choose from. If your app has its own categories, map to them on your side. `primary` plus `secondary` is usually enough to drive a lookup table, and `tags` help with edge cases.
 
-**Creating Your Own Categories**
-
-Ledgerbeam allows you to define custom categories tailored to your specific needs. This enables you to create categorization systems that match your business requirements and reporting standards.
-
-### Best Practices for Custom Categories
-
-- **Be Specific**: Create clear, distinct categories that don't overlap
-- **Keep It Simple**: Avoid overly complex hierarchies
-- **Include Catch-All**: Always include an "other" category for unmatched transactions
-- **Test Thoroughly**: Validate your categories with sample transactions
-- **Document Clearly**: Provide clear descriptions for each category
-
-### Category Structure
-
-Custom categories should be organized into incoming and outgoing transaction types, with clear, non-overlapping category names. Each category should have a specific purpose and avoid ambiguity.
-
-### Managing Custom Categories
-
-You can create, view, update, and delete custom categories through our API. Custom categories are associated with account holders and automatically applied to their transactions. Check our [API Reference](./api) for detailed endpoint documentation and examples.
-
-### Category Accuracy
-
-Our categorization system achieves 95%\+ accuracy through:
-
-- **Advanced Machine Learning**: Models trained on millions of transactions
-- **Contextual Analysis**: Understanding transaction context and relationships
-- **Continuous Improvement**: Regular model updates and refinements
-- **Quality Validation**: Automated and manual accuracy checks
-
-### Getting Started
-
-Ready to implement custom categorization? Check out our [API Reference](./api) for detailed endpoint documentation, or visit our [Quick Start Guide](./quickstart) to begin categorizing transactions.
+Because categories are stored with the merchant, a cached match returns the categories from that merchant's most recent fresh enrichment.

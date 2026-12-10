@@ -1,0 +1,131 @@
+---
+title: "Supabase"
+description: "Connect the Postgres database behind your Supabase project with one connection string."
+icon: "https://cdn.ledgerbeam.com/resources/supabase.png"
+---
+
+Every Supabase project runs on PostgreSQL, and Ledgerbeam connects to that database directly. You paste one connection string, Ledgerbeam reads your schema, and then each question you ask runs as a read-only SQL query on your project. Your rows stay in Supabase.
+
+## What you need
+
+- A Supabase project, and access to its **SQL Editor**.
+- A database role for Ledgerbeam. You can use the `postgres` user, but a read-only role is safer, and it takes a minute to set up.
+- If you've turned on **Network Restrictions** for the project, allow `178.156.173.145`. See [Allow Ledgerbeam's IP](/guides/whitelist-ip-addresses).
+
+## Create a read-only role
+
+Open **SQL Editor** in your Supabase project and run this:
+
+```sql
+create role ledgerbeam_readonly with login password 'a-strong-password';
+
+grant usage on schema public to ledgerbeam_readonly;
+grant select on all tables in schema public to ledgerbeam_readonly;
+
+-- Tables you create later are readable too
+alter default privileges in schema public
+  grant select on tables to ledgerbeam_readonly;
+
+alter role ledgerbeam_readonly set default_transaction_read_only = on;
+```
+
+<Warning>
+  **Row Level Security applies to this role.** If a table has RLS turned on and no policy lets `ledgerbeam_readonly` read it, Ledgerbeam sees the table but gets zero rows. Add a read policy for each table you want it to see:
+
+  ```sql
+  create policy "Ledgerbeam can read"
+    on public.orders
+    for select
+    to ledgerbeam_readonly
+    using (true);
+  ```
+</Warning>
+
+## Get the connection string
+
+1. In your Supabase project, click **Connect** at the top of the dashboard.
+2. Copy the **Session pooler** connection string. It looks like this:
+
+   ```
+   postgresql://postgres.abcdefghijklmnop:[YOUR-PASSWORD]@aws-0-us-east-1.pooler.supabase.com:5432/postgres
+   ```
+
+3. Swap in your read-only role. Through the pooler, the username is the role name, a dot, then your project ref:
+
+   ```
+   postgresql://ledgerbeam_readonly.abcdefghijklmnop:a-strong-password@aws-0-us-east-1.pooler.supabase.com:5432/postgres
+   ```
+
+Use the session pooler rather than the direct connection (`db.<project-ref>.supabase.co`). Supabase's direct connection is IPv6 only unless you've bought the IPv4 add-on, and the pooler works over IPv4.
+
+<Tip>
+  If your password has characters like `@`, `:`, `/` or `#`, URL-encode them in the string (`@` becomes `%40`), or pick a password without them.
+</Tip>
+
+## Connect
+
+<Steps>
+  <Step title="Open the form">
+    In Ledgerbeam, go to **Connections**, click **Add connection** and pick **Supabase**.
+  </Step>
+  <Step title="Paste the URI">
+    Give the connection a **Name**, then paste the full connection string, password included, into **URI**.
+  </Step>
+  <Step title="Test and connect">
+    Click **Test connection**. When you see **Connected**, click **Connect**.
+  </Step>
+</Steps>
+
+### What happens to the URI
+
+Ledgerbeam takes the password out of the string, encrypts it with AES-256 and stores it separately. The URI it keeps has no password in it. If you leave out the database name, port or username, Ledgerbeam uses Supabase's defaults: `postgres`, `5432` and `postgres`.
+
+The connection is always encrypted. Ledgerbeam connects to Supabase with SSL required.
+
+## Read-only, always
+
+Every query runs inside a read-only transaction that's rolled back afterwards, and Ledgerbeam refuses anything that isn't a single `SELECT` or `WITH` statement. Each query also has a statement timeout, so nothing runs on your project for long. A read-only role on top of that means even a bug on our side couldn't change your data.
+
+## What Ledgerbeam reads
+
+When you connect (and each time you click **Resync**), Ledgerbeam reads the `public` schema:
+
+- **Table structure** from `information_schema`: table and view names, column names and types, nullability, defaults, primary keys and foreign keys. It only sees tables your role has privileges on.
+- **Common values** for whole-number columns that aren't keys: up to 50 distinct values with their counts.
+- **Keys inside `jsonb` columns**, sampled so you can ask about them like columns.
+
+Supabase's own schemas (`auth`, `storage`, `realtime` and so on) aren't read. If you need data from `auth.users`, the usual Supabase pattern is a `public.profiles` table, which Ledgerbeam can see.
+
+It then writes a short description of each table and column, which you can edit by opening the connection and picking a table. Rows aren't copied anywhere.
+
+## Example questions
+
+- How many users signed up each week this quarter?
+- Which teams have the most active projects?
+- What share of trials converted to paid last month?
+- Show the 20 most recent orders over $500.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="failed to extract password from URI: password not found in URI">
+    The string has no password in it. Make sure it looks like `postgresql://user:password@host:5432/postgres`, and that you replaced `[YOUR-PASSWORD]` (brackets too).
+  </Accordion>
+  <Accordion title="password authentication failed">
+    The password is wrong, or the username isn't in the form the pooler expects. Through the pooler, use `ledgerbeam_readonly.<project-ref>`, not just `ledgerbeam_readonly`. Copy the project ref from the pooler string Supabase gave you.
+  </Accordion>
+  <Accordion title="Tenant or user not found">
+    The pooler couldn't match the project. Check the project ref after the dot in the username, and that the host region (for example `aws-0-us-east-1`) matches your project.
+  </Accordion>
+  <Accordion title="timeout or no route to host">
+    Usually the direct `db.<project-ref>.supabase.co` host, which is IPv6 only. Use the **Session pooler** string instead. If you've set **Network Restrictions**, check `178.156.173.145` is allowed.
+  </Accordion>
+  <Accordion title="Tables show up but questions return no rows">
+    Row Level Security is filtering everything out for this role. Add a `select` policy for `ledgerbeam_readonly` (see the warning in [Create a read-only role](#create-a-read-only-role)).
+  </Accordion>
+  <Accordion title="permission denied for table">
+    The role can't read that table. Run `grant select on public.<table> to ledgerbeam_readonly;`, then click **Resync** if the table was missing.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Email [support@ledgerbeam.com](mailto:support@ledgerbeam.com) with the error you see.

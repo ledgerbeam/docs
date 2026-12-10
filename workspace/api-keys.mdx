@@ -1,0 +1,50 @@
+---
+title: "API keys"
+sidebarTitle: "API keys (Developer)"
+description: "Create and manage the API keys your code uses to call the Ledgerbeam API."
+---
+
+API keys let your own code use Ledgerbeam: ask questions, list connections, read chat history and more, over plain HTTPS. You manage them under **Settings > Developer**.
+
+Keys belong to the organization, not to one person, and any request made with a key uses the organization's credits. Treat them like passwords: anyone with a key can query your data and spend your credits.
+
+## Create a key
+
+1. Go to **Settings > Developer** and click **New API key**.
+2. Give it a **Name** that says what it's for, like "Backend" or "Zapier", and an optional **Description**.
+3. Click **Create**.
+
+The key appears in the list. Click the eye icon to show it, and the copy icon to copy it. Store it in your app's secrets or environment variables, never in browser code or a public repository.
+
+You can also ask the assistant: "Create an API key for our backend." When you confirm, the key is shown once on the confirmation card with a copy button. The assistant itself never sees the key.
+
+## Use a key
+
+Send it in the `API-KEY` header with every request to `https://api.ledgerbeam.com`:
+
+```bash
+curl https://api.ledgerbeam.com/v1/connections \
+  -H "API-KEY: YOUR_API_KEY"
+```
+
+To ask a question:
+
+```bash
+curl -X POST https://api.ledgerbeam.com/v1/chats/messages \
+  -H "API-KEY: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "resource_id": "YOUR_CONNECTION_ID",
+    "content": "How many new customers did we get last week?"
+  }'
+```
+
+Requests made with an API key answer data questions only. The workspace actions the assistant can take in the app (creating boards, inviting people and so on) need someone signed in to confirm them, so they aren't available over the API. Every question also needs a `resource_id`.
+
+The [API reference](/api-reference/introduction) covers every endpoint, and [Authentication](/authentication) has more on keys.
+
+## Delete a key
+
+Click the trash icon next to a key and confirm. Anything using it stops working immediately, and it can't be undone. If you think a key has leaked, create a new one, switch your code over, then delete the old one.
+
+The assistant can list your keys (names and dates, never the values) and revoke one: "Revoke the API key called Zapier."

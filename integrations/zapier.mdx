@@ -1,60 +1,23 @@
 ---
-title: "Zapier Integration"
-slug: "integrations/zapier"
+title: "Zapier"
+description: "The Zapier integration isn't available yet. Here's how to connect Ledgerbeam to other apps today."
 ---
 
-Connect Ledgerbeam to Zapier to export data through automated workflows to thousands of apps, enabling powerful automation and data synchronization.
+<Note>
+  The Zapier integration isn't available yet. It's listed in the app, but it can't be connected.
+</Note>
 
-## Features
+## Automating with Ledgerbeam today
 
-- Create automated workflows with Ledgerbeam data
-- Connect to thousands of apps through Zapier
-- Trigger actions based on data queries
-- Automate data exports and reporting
+**Scheduled reports and alerts cover most "send this somewhere" needs** without any automation tool. A [scheduled report](/alerts/scheduled-reports) emails a board or posts it to Slack on a schedule. An [alert](/alerts/overview) tells you by email or Slack when a widget crosses a line.
 
-## Setup Instructions
+**For anything else, call the API.** Zapier's webhook action can send HTTP requests, so a Zap can ask Ledgerbeam a question and pass the answer on:
 
-1. Navigate to the Integrations page in your Ledgerbeam dashboard
-2. Click on the Zapier integration card
-3. Click "Connect to Zapier" to open the Zapier integration page
-4. Authorize Ledgerbeam in your Zapier account
-5. Start creating Zaps with Ledgerbeam as a trigger or action
+1. Create an API key under **Settings > Developer**. Name it "Zapier" so you know what it's for. See [API keys](/workspace/api-keys).
+2. In your Zap, add a webhook **POST** step to `https://api.ledgerbeam.com/v1/chats/messages`.
+3. Add the header `API-KEY` with your key, and a JSON body with `resource_id` (the connection to ask) and `content` (the question).
+4. Use the answer from the response in your next step.
 
-## Creating Zaps
+Each request uses credits, the same as asking in the app. See [Billing and credits](/workspace/billing-and-credits).
 
-### Using Ledgerbeam as a Trigger
-
-1. Create a new Zap in Zapier
-2. Select "Ledgerbeam" as the trigger app
-3. Choose a trigger event (e.g., "New Query Result")
-4. Connect your Ledgerbeam account
-5. Configure the trigger settings
-
-### Using Ledgerbeam as an Action
-
-1. Create a new Zap in Zapier
-2. Set up your trigger (any app)
-3. Select "Ledgerbeam" as the action app
-4. Choose an action (e.g., "Run Query")
-5. Configure the query and parameters
-
-## Example Workflows
-
-- **Daily Reports**: Automatically query data and send results via email
-- **Data Sync**: Sync query results to Google Sheets or Airtable
-- **Notifications**: Send Slack messages when query results meet certain criteria
-- **CRM Updates**: Update CRM records based on query results
-
-## Troubleshooting
-
-If you're having issues:
-
-- Ensure your Zapier account is properly connected
-- Verify your Ledgerbeam API key is valid
-- Check that your Zap has the correct permissions
-- Review the Zap execution logs in Zapier
-
-## Need Help?
-
-For additional support, contact us at [support@ledgerbeam.com](mailto:support@ledgerbeam.com).
-
+Want the full integration? Tell us at [support@ledgerbeam.com](mailto:support@ledgerbeam.com).

@@ -1,9 +1,44 @@
 ---
-title: "Create Message"
+title: "Create message"
 openapi: "POST /chats/messages"
+description: "Ask a question about a connection and get the answer back."
 ---
 
-## Overview
+This is the endpoint behind the chat in the dashboard. You send a question in plain language and Ledgerbeam works out the query, runs it against the connection with read-only access, and replies with a written answer plus a table or chart when that helps.
 
-Create a new message in a chat thread to query your data using natural language. This endpoint processes your question, generates appropriate queries, executes them against your connected resource, and returns intelligent responses.
+```bash
+curl -X POST https://api.ledgerbeam.com/v1/chats/messages \
+  -H "X-API-Key: $LEDGERBEAM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "resource_id": "9b1f3c2e-6a4d-4f6e-9c1a-2d7e8f0a1b2c",
+    "content": "What was our revenue by month this year?"
+  }'
+```
 
+Get `resource_id` from [List connections](/api-reference/connections/list). To ask a follow-up in the same conversation, pass the `thread_id` from the response.
+
+## Reading the answer
+
+- `meta.answer` is the written answer as Markdown. If you only want text, this is all you need (or set `text_only: true`).
+- `assistant_message.content` is a list. The first item is the text answer. A second item, if present, is a table or chart: its `type` is a render option key (2 table, 3 bar, 4 pie, 5 line) and its `value` is a JSON string with the data. [List render options](/api-reference/chats/list-render-options) has the full list.
+- `assistant_message.meta.query` is the query that ran, and `rows` holds up to 200 result rows. For app connections like Slack, rows aren't stored, so `rows` is empty.
+
+## Streaming
+
+Set `"stream": true` to get Server-Sent Events. Each event is a `data:` line with a JSON object that has a `type`:
+
+| `type` | What it means |
+| --- | --- |
+| `user_message` | Your question was saved. `data.thread_id` is the thread. |
+| `status`, `step_start`, `step_end`, `note` | Progress while the query is worked out. `message` is a readable status line. |
+| `answer_delta` | A chunk of the written answer. Append them in order. |
+| `answer_reset` | Throw away the answer text you've collected so far. |
+| `presentation` | The table or chart is ready. |
+| `heartbeat` | Sent every 15 seconds so proxies don't close the connection. Ignore it. |
+| `complete` | Done. `data` has the same body as the non-streaming response. |
+| `error` | Something failed. `error` has the message. |
+
+## Credits
+
+Chat is billed by time: 25 credits per second the answer takes, rounded up, capped at 60 seconds (1,500 credits). You need a positive balance to start. Failed answers are billed for the time they took too.

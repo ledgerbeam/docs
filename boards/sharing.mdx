@@ -1,0 +1,110 @@
+---
+title: "Sharing and embedding boards"
+sidebarTitle: "Sharing and embedding"
+description: "Share a board with teammates or roles, publish it with a public link, or embed it in your own app."
+---
+
+Boards start private to the person who made them. There are three ways to open one up:
+
+- **Share with your team**: specific people or whole roles in your organization, with view or edit access.
+- **Public link**: a read-only link anyone can open, no account needed.
+- **Embed**: put the board inside your own product, with each customer seeing only their data.
+
+## Share with your team
+
+Click **Share** in the board header. (Once a board is shared, the header shows avatars of who has access instead; click the **+** next to them.) You need edit access to share.
+
+1. In **Add people or roles**, search for a teammate or a role. People and roles are in the same list.
+2. Choose the access they get: **View only** or **View and edit**.
+3. Add them.
+
+The dialog lists everyone with access: the owner first, then you, then everyone else, then roles. Change someone's access from the menu next to their name, or remove them. The owner's access is fixed, and nobody can change their own.
+
+Sharing with a role (for example, every analyst) means people who get that role later have access too.
+
+If the person isn't in your organization yet, pick **Invite someone to your team...** at the bottom of the search. See [Team members and roles](/workspace/team).
+
+### What each access level allows
+
+| | View only | View and edit | Owner |
+| --- | --- | --- | --- |
+| See the board and refresh widgets | Yes | Yes | Yes |
+| Change their own filter values | Yes | Yes | Yes |
+| Comment | Yes | Yes | Yes |
+| Add, edit, move and delete widgets | | Yes | Yes |
+| Add filters and tabs, edit board settings | | Yes | Yes |
+| Share the board, public links, alerts and reports | | Yes | Yes |
+| Restore an earlier version | | Yes | Yes |
+| Delete the board | | | Yes |
+
+You can also ask the assistant: "Share this board with sam@example.com, view only."
+
+## Public links
+
+A public link lets anyone who has it open the board read-only, without signing in. Good for a status page, an investor update or a client.
+
+1. Open the board's **...** menu and choose **Public link & embed**.
+2. Click **New public link**.
+3. Copy the link. It looks like `https://app.ledgerbeam.com/share/...`.
+
+Click **Settings** on a link to choose what viewers see:
+
+- **Filters**: for each board filter, choose **Viewers can change it**, **Locked** (to a value you pick, so they only see that slice), or **Hidden (uses its default)**. Viewers never see locked or hidden filters.
+- **Display**: **Show the board's title**, **Let viewers download tables** (CSV and Excel from each table's **Export** menu), and the theme (**Follow the viewer**, **Light** or **Dark**).
+
+Use the switch next to a link to turn it off and on. **New link** gives the link a new address; the old one stops working for everyone who has it. **Delete for good** removes it entirely.
+
+<Warning>
+  Anyone with a public link can see everything on the board that isn't locked or hidden. Use a locked filter, or a separate board, for anything that should stay narrower.
+</Warning>
+
+## Embed a board in your app
+
+An embed shows the board inside your own product in an iframe. Your server signs a short-lived token for each page view, so you control who sees it, and locked filters come from the token. That's how you show each customer only their own data from one board.
+
+1. Open **... > Public link & embed** and click **New embed**.
+2. Open its **Settings** and copy the secret. Store it on your server (for example as `LEDGERBEAM_EMBED_SECRET`). Never put it in browser code.
+3. Lock any filters that should come from your app, such as `customer_id`.
+4. On your server, sign a token for each page view and build the URL:
+
+```js
+// On your server, never in the browser: the secret signs every token.
+import jwt from "jsonwebtoken"
+
+const token = jwt.sign(
+  {
+    share: "YOUR_EMBED_SHARE_TOKEN",
+    params: {
+      customer_id: currentUser.customerId,
+    },
+  },
+  process.env.LEDGERBEAM_EMBED_SECRET,
+  { algorithm: "HS256", expiresIn: "10m" }
+)
+
+const url = "https://app.ledgerbeam.com/embed/board/" + token
+```
+
+5. Put it in your page:
+
+```html
+<iframe
+  src="https://app.ledgerbeam.com/embed/board/{SIGNED_TOKEN}"
+  style="width: 100%; height: 800px; border: 0"
+  allowtransparency="true"
+></iframe>
+```
+
+The embed's **Settings** shows both snippets with your real share token and your locked filters already filled in, so copying from there is the easiest route.
+
+A few rules the token has to follow:
+
+- It must be signed with HS256 using the embed's secret.
+- It must include `share` (the embed's token) and an expiry (`exp`, which `expiresIn` sets). Tokens without an expiry are rejected, so a leaked URL can't work forever.
+- Locked filters are read from `params` by the filter's name.
+
+If you think the secret has leaked, click **New secret**. The old secret stops working immediately, so update your server at the same time.
+
+## Sharing a single answer instead
+
+If you only want to share one conversation, not a whole board, [share the chat](/chat/pinning-and-sharing) with a read-only link.

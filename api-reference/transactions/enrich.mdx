@@ -1,0 +1,36 @@
+---
+title: "Enrich a transaction"
+openapi: "POST /transactions"
+description: "Turn a raw transaction description into a merchant, category, recurrence guess and location."
+---
+
+Send the description exactly as it appears on the statement. The more context you add (amount, currency, date, MCC), the better the result, but `description` is the only required field.
+
+```bash
+curl -X POST https://api.ledgerbeam.com/v1/transactions \
+  -H "X-API-Key: $LEDGERBEAM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "description": "SQ* STARBUCKS 10 Union Sq",
+    "id": "txn_8f2c91",
+    "amount": -5.45,
+    "currency": "USD",
+    "date": "2026-12-01"
+  }'
+```
+
+## Credits
+
+Each call costs between 100 and 1,200 credits, depending on how the match is found:
+
+| How it was matched | Credits |
+| --- | --- |
+| Exact description seen before | 100 |
+| Similar description seen before | 400 |
+| Fresh AI enrichment with location lookup | 1,200 |
+
+You need at least 100 credits to make the call, and at least 1,200 if it ends up needing a fresh enrichment. If you don't have enough, you get a `400` with `"insufficient credits for transaction enrichment, please purchase credits"`. See [How enrichment works](/enrichment/overview#credits) for details.
+
+## Cached results look slightly different
+
+When the description matches one Ledgerbeam has already enriched, you get the stored result back. It has the same shape, with a few differences: `entity.id` is set, `entity.intermediaries` is always empty, there's no `created_at`, and `id` is a new UUID rather than the `id` you sent.

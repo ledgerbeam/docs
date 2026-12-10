@@ -1,43 +1,137 @@
 ---
-title: "Overview"
-slug: "enrichment/overview"
+title: "Transaction enrichment"
+sidebarTitle: "Overview"
+description: "Turn raw bank and card descriptions into merchants, categories, recurrence and locations."
 ---
 
-Transaction enrichment transforms raw transaction descriptions into structured, actionable insights. At Ledgerbeam, we process the movement of money between entities and automatically identify the parties involved, categorize spending, and detect recurring patterns.
+Bank and card descriptions are hard to work with. `SQ* STARBUCKS 10 Union Sq`, `PAYPAL *NETFLIX` and `STRIPE*SONGBOX` all hide a merchant behind a payment processor, a store number or a truncated name. Transaction enrichment takes one of those descriptions and tells you who was paid, what kind of spend it was, whether it's likely to repeat, and where the merchant is.
 
-## How Transaction Enrichment Works
+You send one transaction to `POST /v1/transactions` and get the result back in the same response:
 
-When you send a transaction description like `"STRIPE*NETFLIX.COM"`, our AI engine performs several steps to enrich your data:
+```bash
+curl -X POST https://api.ledgerbeam.com/v1/transactions \
+  -H "X-API-Key: $LEDGERBEAM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"description": "PAYPAL *NETFLIX", "amount": -15.49, "currency": "USD", "date": "2026-12-01"}'
+```
 
-### 1. Entity Identification
+```json
+{
+  "id": "4c1d7e0a-8a52-4f0b-9a7e-2a3b1c9d6f10",
+  "created_at": "2026-12-01T14:03:22Z",
+  "entity": {
+    "name": "Netflix",
+    "type": "merchant",
+    "website": "https://www.netflix.com",
+    "description": "Netflix is a streaming service. The payment went through PayPal.",
+    "logo": "https://logos.ledgerbeam.com/www.netflix.com",
+    "intermediaries": [
+      { "name": "PayPal", "website": "https://www.paypal.com", "logo": "https://logos.ledgerbeam.com/www.paypal.com" }
+    ]
+  },
+  "category": {
+    "primary": "Entertainment",
+    "secondary": ["Streaming Service"],
+    "accounting_category": "Subscriptions",
+    "tags": ["streaming", "entertainment"]
+  },
+  "recurrence": {
+    "is_recurring": true,
+    "frequency": "monthly",
+    "next_occurrence": "2027-01-01T00:00:00Z",
+    "confidence_score": 0.95
+  },
+  "location": {
+    "address": "121 Albright Way, Los Gatos, CA 95032, USA",
+    "street": "121 Albright Way",
+    "city": "Los Gatos",
+    "state": "CA",
+    "country": "United States",
+    "country_code": "US",
+    "postal_code": "95032",
+    "latitude": 37.2571,
+    "longitude": -121.9636,
+    "maps": {
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=121+Albright+Way+Los+Gatos+CA",
+      "apple_maps_url": "https://maps.apple.com/?q=121+Albright+Way+Los+Gatos+CA",
+      "waze_url": "https://waze.com/ul?q=121+Albright+Way+Los+Gatos+CA"
+    }
+  },
+  "confidence_score": 0.95
+}
+```
 
-Our algorithm identifies entities present in the transaction description. For example, from `"STRIPE*NETFLIX.COM"`, it detects:
+Each part of the response has its own page:
 
-- **STRIPE**: Stripe Inc. (payment processor)
-- **NETFLIX.COM**: Netflix Inc. (merchant)
+<CardGroup cols={2}>
+  <Card title="Entity identification" href="/enrichment/entity-identification">
+    The merchant, plus any payment processors in between.
+  </Card>
+  <Card title="Categorization" href="/enrichment/categorization">
+    Primary and secondary categories, an accounting category and tags.
+  </Card>
+  <Card title="Recurrence" href="/enrichment/recurrence">
+    Whether the charge looks like a subscription, and when it might come back.
+  </Card>
+  <Card title="Location" href="/enrichment/location">
+    The merchant's address, coordinates and map links.
+  </Card>
+</CardGroup>
 
-The system then determines the roles of each entity:
+## What to send
 
-- **Stripe Inc.**: Intermediary (payment processor)
-- **Netflix Inc.**: Counterparty (merchant)
+Only `description` is required. Send it exactly as your bank or card processor gave it to you. Don't tidy it up: the raw string is what Ledgerbeam matches on.
 
-### 2. Categorization
+Everything else is optional context that helps a fresh enrichment get it right:
 
-The categorization algorithm analyzes the transaction description, amount, and identified entities to determine the appropriate spending category. For a consumer transaction with Netflix, it would categorize it as:
+| Field | Example | Why it helps |
+| --- | --- | --- |
+| `id` | `txn_8f2c91` | Your own reference. A fresh enrichment echoes it back as `id`. |
+| `amount` | `-15.49` | Tells a coffee apart from a catering order. |
+| `currency` | `USD` | Hints at the country. |
+| `date` | `2026-12-01` | Used to estimate the next charge for subscriptions. |
+| `entry_type` | `debit` | Money in or out. |
+| `merchant_name` | `NETFLIX.COM` | The cleaner name some processors give you. |
+| `mcc` | `4899` | Merchant category code from the card network. |
+| `location` | `{"country": "GB"}` | Any address or country you already have. |
 
-- **Primary Category**: Entertainment
-- **Secondary Category**: Streaming Service, Digital Content
-- **Accounting Category**: Subscriptions
+The full field list is in the [API reference](/api-reference/transactions/enrich).
 
-### 3. Recurrence Detection
+## How matching works
 
-Our system analyzes transaction patterns to identify recurring payments and subscriptions. It can detect:
+Ledgerbeam tries the cheapest way to answer first:
 
-- Monthly subscriptions
-- Weekly recurring expenses
-- Seasonal patterns
-- Predict future occurrences
+1. **Exact match.** If this exact description has been enriched before, you get the stored result.
+2. **Similar match.** If not, it looks for a description that's close enough in meaning (for example the same merchant with a different store number) and returns that merchant's stored result.
+3. **Fresh enrichment.** If nothing is close, an AI model with web search works out the merchant, category and recurrence, and a second lookup finds the location. The result is saved so the next identical or similar description is a match.
 
-## Getting Started
+Matches come from everything Ledgerbeam has enriched, not just your own transactions, so common merchants are usually already known. Only the description and the merchant details are kept for matching, not your amounts, dates or IDs.
 
-Ready to start enriching your transactions? Check out our [API Reference](./api) for detailed endpoint documentation and code examples, or visit our [Quick Start Guide](./quickstart) to get up and running in minutes.
+A cached match returns what was stored for that merchant, so a few things differ from a fresh result: `intermediaries` is empty, there's no `created_at`, `id` is a new UUID rather than yours, and `entity.id` is set. Fields like `next_occurrence` and `location` come from the merchant's most recent fresh enrichment, so for chains the location can be a different branch.
+
+## Credits
+
+Every enrichment uses credits from your workspace balance, depending on which step found the answer:
+
+| Step | Credits |
+| --- | --- |
+| Exact match | 100 |
+| Similar match | 400 |
+| Fresh enrichment | 1,200 |
+
+To start an enrichment your workspace needs at least 100 credits. If it reaches the fresh enrichment step, it needs at least 1,200. If you don't have enough you get a `400` with `"insufficient credits for transaction enrichment, please purchase credits"`, and nothing is charged. Each charge shows up in your credit history as **Transaction enrichment**.
+
+<Tip>
+  Enriching the same description twice costs 100 credits the second time. If you see the same merchant often, store the result on your side keyed by description and skip the call.
+</Tip>
+
+## Try it in the dashboard
+
+There's an **Enrichment Playground** at [app.ledgerbeam.com/playground](https://app.ledgerbeam.com/playground). Type a description, an amount and a currency, click **Enrich**, and you'll see the merchant, logo, website, recurrence and a map. It uses the same endpoint and the same credits as the API.
+
+## Good to know
+
+- Enrichment works one transaction at a time. There's no batch endpoint, so send requests in parallel if you have a backlog.
+- Results aren't stored per transaction, so there's no endpoint to list or fetch past enrichments. Save what you need from the response.
+- A fresh enrichment sends the fields you provide to an AI model with web search. Your API key is never sent.
+- A fresh enrichment does a live web search, so it takes noticeably longer than a match. Set a generous client timeout (30 seconds or more).

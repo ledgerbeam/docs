@@ -1,0 +1,93 @@
+---
+title: "The workspace assistant"
+sidebarTitle: "Overview"
+description: "Ask the assistant to build boards, schedule reports, set alerts, manage your team and more. It proposes each change and waits for you to confirm."
+---
+
+The assistant is the AI you talk to in chat. Besides answering questions about your data, it can do things in your workspace: create a board and fill it with charts, email you a report every Monday, add a teammate, create an API key. You describe what you want; it proposes the changes; nothing happens until you click **Confirm**.
+
+## Where to find it
+
+There's one assistant, in three layouts:
+
+- **Full page**: click **New Chat** in the sidebar.
+- **Side panel**: click the **Chat** button in the bottom-right corner of any page, or press `⌘ + Shift + L` (`Ctrl + Shift + L` on Windows). Press it again to close.
+- **Floating window**: in the panel, click the layout icon and choose **Floating**. Drag the window by its header to move it.
+
+In the panel you can switch between **Sidebar**, **Floating** and **Full page** from the layout menu. Drag the sidebar's left edge to make it wider (double-click the edge to reset it). Ledgerbeam remembers your layout, width and position.
+
+The panel has its own **New chat** and **History** buttons, and its conversations are the same chats you see on the **Chats** page.
+
+## It knows where you are
+
+When you open the panel on a page, a chip above the message box shows what the assistant knows about it: the board you're looking at, the query open in the editor, the Alerts page, the Team page and so on. That's why "summarize what this board shows" or "add a chart of signups per week to this board" work without naming the board.
+
+The suggestions on an empty chat change with the page, too. On a board you'll see things like "Make the first chart full width"; in the query editor, "Fix the error in this query".
+
+### In the query editor
+
+When you have a query open in the [query editor](/query-editor/overview), the assistant can see its SQL and edit it directly. Ask "add a date range variable to this query", "make this query faster" or "group this by month", and the new SQL goes straight into the editor as if you'd typed it. Press `⌘ + Z` to undo. This is the one kind of change that doesn't need a confirmation, since nothing is saved until you save it.
+
+## What it can look up
+
+The assistant can read your boards and their widgets, saved queries, connections, integrations, team members and pending invitations, API keys (names only, never the key values) and alerts. So you can ask things like:
+
+- "Which boards are shared with whom?"
+- "Who has admin access?"
+- "Which alerts are on right now?"
+- "What API keys do we have?"
+
+## What it can change
+
+| Area | Things you can ask for |
+| --- | --- |
+| Boards | Create, rename or delete a board. Add a table, chart or number widget. Change a widget's title, query, chart type or columns. Move or resize widgets, or move one to another tab. Remove a widget. |
+| Sharing | Share a board with a teammate (view or edit), or stop sharing it. |
+| Queries | Save a query, change one, or delete one. |
+| Alerts and reports | Create or edit a scheduled email report or an alert, pause or resume one, send or check one right now, or delete it. |
+| Team | Invite someone with a role, resend or cancel an invitation, remove a member. |
+| API keys | Create a key, or revoke one. |
+| Connections | Resync a connection's tables and columns, or disconnect a connection. Disconnect an integration such as Slack. |
+| The app | Switch between light, dark and system theme. Open any page for you. |
+
+Some examples:
+
+- "Create a board for weekly revenue with a line chart of revenue per week and a number for this month's total."
+- "Email this board to me every Monday at 9."
+- "Alert me when daily signups drop below 10."
+- "Invite sam@example.com as an analyst."
+- "Turn the bar charts on this board into line charts."
+- "Create an API key for our backend."
+- "Switch to dark mode."
+
+## Confirming changes
+
+When the assistant wants to change something, it shows a card for each change with a short description and the details (for example, the widget's name, chart type and SQL). Each card has:
+
+- **Confirm** to make that change, or **Yes, do it** for changes that can't be undone, like deleting a board. Those cards also say "This can't be undone."
+- **Cancel** to drop it.
+
+When there are several changes, **Confirm all** runs them in order. Order matters: a widget proposed for a brand-new board needs the board to exist first. If one fails, the rest stop so you can see what went wrong.
+
+After a change is made, the card shows the result and, where it makes sense, an **Open** link to the board, query or page.
+
+Changes run as you, with your permissions. If you can only view a board, the assistant can't edit it for you either.
+
+<Tip>
+  When you confirm a new API key, the key is shown once on the card with a copy button. Copy it then: you won't see it again, and the assistant itself never sees it.
+</Tip>
+
+## Slash commands and mentions
+
+Type `/` to pick a shortcut such as `/board`, `/widget`, `/invite` or `/api-key`. It fills in the start of a request for you to finish. Type `@` to mention a board, widget, saved query, connection, teammate, alert or table, so the assistant knows exactly which one you mean. The full list is in [Asking questions](/chat/asking-questions#use-slash-commands).
+
+## What it won't do
+
+- **Change your data.** The assistant only reads your databases and apps. Every query is read-only.
+- **Connect a database or an app, or handle billing.** Those need forms, sign-ins or checkout, so it opens the right page for you instead.
+- **Pick Slack channels for reports.** It can set up email reports and alerts; add Slack channels to them in the app. See [Scheduled reports](/alerts/scheduled-reports).
+- **Act from the API.** Requests made with an API key get answers to data questions only. Workspace changes need you in the app to confirm them.
+
+## Credits
+
+Assistant messages use credits the same way as any chat answer: by how long the work takes. See [Billing and credits](/workspace/billing-and-credits).

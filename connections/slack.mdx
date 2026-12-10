@@ -1,0 +1,125 @@
+---
+title: "Slack"
+description: "Ask questions about your Slack channels, people and recent messages."
+icon: "https://logos.ledgerbeam.com/slack.com"
+---
+
+Once Ledgerbeam is in your Slack workspace, you can ask about what's happening there: which channels are busiest, who's answering questions, how many support requests came in this week. Ledgerbeam reads Slack live each time you ask. Messages aren't copied out of Slack and stored.
+
+This page is about Slack as a data source. To chat with Ledgerbeam from inside Slack, see the [Slack integration](/integrations/slack). Both come from the same install.
+
+## Connect
+
+<Steps>
+  <Step title="Add Ledgerbeam to Slack">
+    Go to **Connections**, click **Add connection** and pick **Slack**. On the Slack page, click **Add Workspace** and approve Ledgerbeam in Slack.
+  </Step>
+  <Step title="Check the data source is on">
+    Back in **Connections**, your workspace appears under **Apps**. Ledgerbeam turns on its data automatically. If the card shows a **Turn on** button instead, click it.
+  </Step>
+  <Step title="Invite Ledgerbeam to channels">
+    Ledgerbeam only reads channels it's a member of. In each channel you want to ask about, type:
+
+    ```
+    /invite @Ledgerbeam
+    ```
+  </Step>
+</Steps>
+
+When the card shows **Ready**, start a chat and pick the Slack connection.
+
+## What you can ask about
+
+Slack shows up as three tables.
+
+**channels**: the channels Ledgerbeam has been added to.
+
+| Column | What it is |
+| --- | --- |
+| `id` | Slack's channel ID |
+| `name` | Channel name, without `#` |
+| `is_private` | 1 for private channels |
+| `members` | Number of members |
+| `topic`, `purpose` | The channel's topic and purpose |
+
+**users**: people and bots in the workspace.
+
+| Column | What it is |
+| --- | --- |
+| `id` | Slack's user ID |
+| `name` | Display name |
+| `real_name` | Full name |
+| `is_bot` | 1 for bots |
+| `deleted` | 1 if deactivated |
+
+**messages**: messages and thread replies in those channels.
+
+| Column | What it is |
+| --- | --- |
+| `ts` | Slack's message ID |
+| `posted_at` | When it was posted, in UTC |
+| `channel_id`, `channel` | The channel's ID and name |
+| `user_id`, `user_name` | The author's ID and display name |
+| `text` | The message, with mentions and links turned into plain text (`@maria`, `#support`) |
+| `thread_ts` | For replies, the parent message's `ts`. For a thread's first message, its own `ts`. Empty otherwise |
+| `is_reply` | 1 for thread replies |
+| `reply_count` | Replies in the thread |
+| `reactions` | Total reactions |
+| `is_bot` | 1 if a bot posted it |
+| `subtype` | Slack's subtype, like `channel_join`. Empty for ordinary messages |
+| `has_files` | 1 if files are attached |
+
+## How much Ledgerbeam reads
+
+Each time you ask, Ledgerbeam reads:
+
+- **Channels** that aren't archived and that Ledgerbeam is a member of, up to 50.
+- **Messages from the last 30 days**, up to 2,000 per channel, newest first.
+- **Thread replies** for messages that have them, up to 200 per thread.
+- **Everyone in the workspace**, so authors show up by name instead of ID.
+
+The data is kept in memory for up to two minutes, so a board with several charts on Slack reads it once. Nothing is written to disk.
+
+If a question needs more than 30 days of history, Ledgerbeam tells you the data only covers the last 30 days rather than guessing.
+
+## Example questions
+
+- Which channels had the most messages this week?
+- Who answered the most questions in #support in the last 30 days?
+- How many messages went unanswered (no replies) in #help this month?
+- What's the average number of replies per thread in #engineering?
+- Chart messages per day in #sales over the last 30 days.
+- Which bots post the most?
+
+## Permissions
+
+When you add Ledgerbeam to Slack, it asks for permission to read channel lists, public channel history and the member list, and to post messages. Posting is for the [Slack integration](/integrations/slack) (answering when someone mentions `@Ledgerbeam`). The data source itself only reads.
+
+## Troubleshooting
+
+When something stops Ledgerbeam reading part of Slack, it says so in its answer. Here's what those notes mean.
+
+<AccordionGroup>
+  <Accordion title="The Ledgerbeam app isn't in any channel yet">
+    Invite it to the channels you care about with `/invite @Ledgerbeam`, then ask again.
+  </Accordion>
+  <Accordion title="A channel I expected is missing">
+    Ledgerbeam only reads channels it's a member of, and skips archived ones. If you have more than 50 channels with Ledgerbeam in them, only the first 50 are read.
+  </Accordion>
+  <Accordion title="Couldn't read #channel: slack API error: missing_scope">
+    Usually a private channel. Ledgerbeam can list private channels it's been invited to, but it can't read their message history yet. Public channels work as normal.
+  </Accordion>
+  <Accordion title="Couldn't read #channel: slack API error: ratelimited">
+    Slack limits how fast apps can read history. Wait a minute and ask again.
+  </Accordion>
+  <Accordion title="Authors show as IDs like U04ABC123 instead of names">
+    Ledgerbeam couldn't read the member list. If the note mentions `users:read`, remove and re-add Ledgerbeam in Slack to grant it again.
+  </Accordion>
+  <Accordion title="the Slack workspace for this connection was disconnected">
+    The Slack integration was uninstalled from Ledgerbeam. Add the workspace again from **Connections**. You can delete the old Slack connection.
+  </Accordion>
+</AccordionGroup>
+
+## Disconnect
+
+To stop Ledgerbeam reading Slack, open **Connections**, click your Slack workspace and choose **Uninstall**. Then, to remove the app from Slack itself, go to your workspace's app settings in Slack and remove Ledgerbeam. That revokes its access token on Slack's side.

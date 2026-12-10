@@ -1,0 +1,73 @@
+---
+title: "Analyze"
+sidebarTitle: "Overview"
+description: "Trends, funnels and retention on your own event data, without writing SQL."
+---
+
+Analyze is for product questions about what people do: how many used a feature this week, where they drop off between signing up and paying, and how many come back. Point it at a table of events in a database you've connected, pick events from a list, and it writes the SQL for you.
+
+Open it from **Analyze** in the sidebar.
+
+## What you need: an events table
+
+Analyze works on any table where each row is something a person did at a point in time. That could be a dedicated events table (`events` with `user_id`, `event_name`, `created_at`), or an ordinary table where every row is one kind of event, like `orders`, where each row is "Order placed".
+
+The table needs at least a column for **who** (a user or account ID) and a date or time column for **when**.
+
+## Connect events
+
+The first time you open Analyze, click **Connect events** (or edit an existing source from the event source picker). Then fill in:
+
+| Field | What to choose |
+| --- | --- |
+| **Data source** | The connection the table lives in. |
+| **Events table** | The table. Only tables with a date or time column are listed. |
+| **Who** | The column identifying the person, such as `user_id`. |
+| **When** | The timestamp column, such as `created_at`. |
+| **What** | The column holding the event's name, such as `event_name`. If the table has no such column, choose **Every row is the same event** and give it a name like "Order placed". |
+| **Name** | What to call this event source, like "Product events". |
+
+Click **Connect**. You can connect several event sources (say, `events` and `orders`) and switch between them.
+
+## Trends
+
+**Trends** shows events over time. This is where you answer "how many people did X?".
+
+- **Events**: pick up to six events, labelled A to F. For each one, choose what to measure: **Unique users**, **Event totals**, **Average per user**, or the **Sum of property** or **Average of property** for a numeric column, like order value.
+- **Formula**: combine events with letters and `+ − × ÷`, such as `B / A * 100` for a conversion rate. Hide the raw events from the chart if you only want the formula.
+- **Where**: filter events by any column, like `plan = pro`.
+- **Segment by**: split each line by a column, such as country or plan.
+- **Interval**: **Hourly**, **Daily**, **Weekly** or **Monthly**. Hourly charts can cover at most 31 days.
+- **Range**: from **Last 7 days** to **Last 12 months**.
+- **Compare to the previous period** adds the range before it to the chart, so you can see the change.
+- **View**: line, bar, area, a single number, or a table.
+
+Summary cards above the chart show the totals for the range, and the change against the previous period when comparison is on.
+
+## Funnels
+
+**Funnels** shows how many people make it from one step to the next, such as *Signed up > Connected a database > Asked a question > Subscribed*.
+
+- **Steps**: list the events in order. Steps count in order, and a repeated step must be a later event.
+- **Completed within**: how long people have from their first step to finish, from **1 hour** to **90 days**.
+- **Where** and **Segment by** work as in Trends. When you split a funnel, groups are compared by conversion, using the property on each person's first step.
+- **View**: a funnel chart, or the steps as bars.
+
+## Retention
+
+**Retention** shows how many people come back after their first visit, grouped by when they started.
+
+- **Starting event**: what counts as starting, or **Any event**.
+- **Returning event**: what counts as coming back, or **Any event**.
+- **Interval**: **Daily** (7, 14 or 30 days), **Weekly** (4, 8 or 12 weeks) or **Monthly** (3, 6 or 12 months).
+- **View**: a **Curve** of all cohorts together, or **Cohorts**, a grid with one row per starting period.
+
+## Save a chart to a board
+
+Click **Save to board**, pick a board (or create one) and name the widget. Event charts on boards refresh like any other widget and can have [alerts](/alerts/overview).
+
+If you came from a board's **Add > Event chart**, that board is picked for you. To change an event chart later, choose **Edit** in the widget's menu on the board: it opens back in Analyze, and **Save to** *board name* updates it in place.
+
+<Tip>
+  Analyze writes ordinary SQL against your table. If you need something it can't do, start from the same table in the [query editor](/query-editor/overview), or just ask in chat.
+</Tip>

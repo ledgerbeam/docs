@@ -1,9 +1,7 @@
 ---
-title: "Archive Thread"
+title: "Archive thread"
 openapi: "PUT /chats/threads/{thread_id}/archive"
+description: "Hide a thread from the thread list."
 ---
 
-## Overview
-
-Archive a conversation thread. Archived threads are hidden from the default thread list but can still be accessed.
-
+Archived threads drop out of [List threads](/api-reference/chats/list-threads). If you want the thread and its messages gone for good, use [Delete thread](/api-reference/chats/delete-thread) instead.

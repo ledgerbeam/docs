@@ -1,0 +1,197 @@
+---
+title: "PostgreSQL"
+description: "Connect a PostgreSQL database and ask questions about its tables in plain English."
+icon: "https://cdn.ledgerbeam.com/resources/postgresql.svg"
+---
+
+Ledgerbeam connects to PostgreSQL with a normal database user. When you connect, it reads your schema once. After that, every question you ask turns into a read-only SQL query that runs against your database. Your rows stay where they are.
+
+This page covers Amazon RDS and Aurora, Google Cloud SQL, Azure, Neon, DigitalOcean, Render, Railway and self-hosted servers. If your database is on Supabase, use the [Supabase guide](/connections/supabase) instead, since it has its own form.
+
+## What you need
+
+- A host Ledgerbeam can reach over the internet: a public hostname or IP address, and the port (usually `5432`).
+- A database user for Ledgerbeam. A read-only user is strongly recommended. The SQL is below.
+- If your database only accepts known IP addresses, allow `178.156.173.145`. See [Allow Ledgerbeam's IP](/guides/whitelist-ip-addresses).
+
+## Create a read-only user
+
+Connect to the database with an admin user (for example with `psql`) and run this. Swap `app` for your database name and pick a strong password.
+
+```sql
+CREATE ROLE ledgerbeam_readonly WITH LOGIN PASSWORD 'a-strong-password';
+
+GRANT CONNECT ON DATABASE app TO ledgerbeam_readonly;
+GRANT USAGE ON SCHEMA public TO ledgerbeam_readonly;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO ledgerbeam_readonly;
+
+-- Tables you create later are readable too
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+  GRANT SELECT ON TABLES TO ledgerbeam_readonly;
+
+-- Belt and braces: every session starts read-only
+ALTER ROLE ledgerbeam_readonly SET default_transaction_read_only = on;
+```
+
+Repeat the `USAGE`, `SELECT` and `ALTER DEFAULT PRIVILEGES` lines for each extra schema you want Ledgerbeam to see. `ALTER DEFAULT PRIVILEGES` only covers tables created by the role that runs it, so run it as the role that creates your tables (often your migration user).
+
+On PostgreSQL 14 or later you can grant read access to every table, view and schema in one line instead:
+
+```sql
+GRANT pg_read_all_data TO ledgerbeam_readonly;
+```
+
+More options, and the commands for other databases, are in [Create read-only users](/guides/read-only-users).
+
+## Connect
+
+<Steps>
+  <Step title="Open the form">
+    In Ledgerbeam, go to **Connections**, click **Add connection** and pick **PostgreSQL**.
+  </Step>
+  <Step title="Fill in the details">
+    Enter the host, port, database and the read-only user's credentials. Each field is explained below.
+  </Step>
+  <Step title="Pick schemas (optional)">
+    Click **Load schemas** and choose the schemas you want, or **All schemas**. If you skip this, Ledgerbeam reads the `public` schema only.
+  </Step>
+  <Step title="Test and connect">
+    Click **Test connection**. When you see **Connected**, click **Connect**.
+  </Step>
+</Steps>
+
+The connection shows **Setting up** while Ledgerbeam reads your schema, then **Ready**. For a database with a lot of tables this can take a few minutes.
+
+### Fields
+
+| Field | What to enter |
+| --- | --- |
+| **Name** | A label you'll recognise, like `Production` or `Analytics replica`. |
+| **Description** | Optional. A note for your team. |
+| **Connection Method** | **Standard** connects straight to the host. **SSH Tunnel** goes through a bastion host first. See [SSH tunnels](#ssh-tunnels). |
+| **Host address** | The hostname or IP, for example `mydb.abc123.us-east-1.rds.amazonaws.com`. No `postgres://` prefix and no port. With an SSH tunnel, this is the address as the bastion sees it, so a private IP is fine. |
+| **Port** | Usually `5432`. |
+| **Database name** | The database to connect to, for example `app`. One connection reads one database. |
+| **Schemas** | The schemas to read. Click **Load schemas** to list the ones the user can see. Empty means `public`. |
+| **Username** | The user you created above, for example `ledgerbeam_readonly`. |
+| **Password** | That user's password. It's encrypted with AES-256 when you save, along with every other secret on the form. |
+| **SSL Mode** | How the connection is encrypted. See [SSL](#ssl). |
+
+<Tip>
+  Have a read replica? Point Ledgerbeam at it. Analytics queries then never compete with your app for the primary.
+</Tip>
+
+## SSL
+
+Here's what each **SSL Mode** does:
+
+| SSL Mode | What happens |
+| --- | --- |
+| **Default** | Same as **Prefer**. |
+| **Prefer**, **Allow** | Tries SSL first and falls back to an unencrypted connection if the server doesn't offer it. The certificate isn't checked. |
+| **Require** | Always encrypted, and fails if the server doesn't support SSL. The certificate isn't checked. |
+| **Verify CA** | Encrypted, and Ledgerbeam checks the server's certificate was signed by a trusted authority. The host name isn't checked. |
+| **Verify Full** | Encrypted, and Ledgerbeam checks both the certificate and that it matches the host name. The strictest option. |
+| **Disable** | Never encrypted. Only use this on a private network or through an SSH tunnel. |
+
+If you're not sure, **Require** is a good choice for anything on the internet. Pick **Verify Full** when you want Ledgerbeam to prove it's talking to your server and not something pretending to be it.
+
+### Certificates
+
+With **Verify CA** or **Verify Full**, the form shows certificate fields. Fill in the ones you need and leave the rest empty:
+
+- **Server CA Certificate.** The authority that signed your server's certificate. Without it, Ledgerbeam trusts the usual public authorities, which is enough for providers like Neon. Amazon RDS and Google Cloud SQL sign with their own authority, so download their CA bundle and add it here. For RDS, that's the `global-bundle.pem` file from AWS.
+- **Client CA Certificate** and **Client Key.** Only if your server asks clients to present their own certificate (Cloud SQL calls this "require trusted client certificates"). Add both, or neither.
+
+**Certificate Type** decides how you provide them. **Upload File** takes the `.pem` files. **Base64 String** takes pasted text, either the PEM itself (the block that starts with `-----BEGIN CERTIFICATE-----`) or a base64-encoded copy of it.
+
+The client key is encrypted when you save, like a password.
+
+## SSH tunnels
+
+If your database sits on a private network, choose **SSH Tunnel** under **Connection Method**. Ledgerbeam signs in to a bastion host you control over SSH and reaches the database from there, so the database never needs a public address.
+
+Fill in **SSH Host address** and **SSH Port** for the bastion, then **SSH Username** and either a private key or a password. **Host address** and **Port** are the database as the bastion sees it, for example `10.0.1.15` and `5432`. Allow `178.156.173.145` on the bastion's SSH port.
+
+[Connect through a bastion host](/guides/ssh-tunnel) has the full setup, including how to create a locked-down user on the bastion.
+
+## Read only, always
+
+PostgreSQL connections are read only. There's no setting for it, and Ledgerbeam never changes your data:
+
+- Every query runs inside a read-only transaction, and the transaction is always rolled back.
+- Before a query runs, Ledgerbeam checks it's a single `SELECT` or `WITH` statement. Anything that writes, locks rows (`FOR UPDATE`), creates objects or calls functions with side effects (like `pg_sleep` or `dblink`) is refused.
+- Each query has a statement timeout, so a slow query is cancelled rather than left running on your server.
+
+The user's own permissions are still the best guarantee, which is why a read-only user is worth the two minutes.
+
+## What Ledgerbeam reads
+
+When you connect (and each time you click **Resync**), Ledgerbeam reads:
+
+- **Your schema**, from `information_schema`: table and view names, column names and types, which columns can be null, defaults, primary keys and foreign keys. It only sees what your user has privileges on.
+- **Common values for some columns.** For whole-number columns that aren't keys (things like `status` or `plan_tier` codes), it reads up to 50 distinct values and how often each appears. This helps it filter on the right codes.
+- **Keys inside `jsonb` columns.** It samples the keys used in each `jsonb` column and works out their types, so you can ask about `metadata.plan` as if it were a column.
+
+It then writes a short description of each table and column, which you can edit under **Connections**, by opening the connection and picking a table.
+
+That's the only thing stored. When you ask a question, Ledgerbeam runs a query and shows you the result. Rows aren't copied into a warehouse.
+
+If you add tables or columns later, open the connection and click **Resync** so Ledgerbeam picks them up.
+
+## Example questions
+
+- What was revenue by month for the last 12 months?
+- Which 10 customers spent the most in the last 90 days?
+- How many orders have been stuck in `pending` for more than three days?
+- Show weekly signups since January as a line chart.
+- What's the average time between signup and first payment?
+
+## Troubleshooting
+
+Errors from **Test connection** appear in a message at the bottom of the screen. Find yours below.
+
+<AccordionGroup>
+  <Accordion title="timeout, i/o timeout or context deadline exceeded">
+    Ledgerbeam couldn't reach the server within 15 seconds. Almost always a firewall or network rule:
+
+    - Allow `178.156.173.145` on the database port. See [Allow Ledgerbeam's IP](/guides/whitelist-ip-addresses).
+    - Check the database is publicly accessible. An RDS instance with **Publicly accessible** set to **No**, or a server on a private subnet, can't be reached from outside.
+    - Check the host and port. A typo in the port often looks like a timeout.
+  </Accordion>
+  <Accordion title="connection refused">
+    The host answered, but nothing is listening on that port. Check the port, and on a self-hosted server make sure `listen_addresses` in `postgresql.conf` isn't limited to `localhost`.
+  </Accordion>
+  <Accordion title="no such host">
+    The host name doesn't resolve. Copy it again from your provider's console, and leave out any `postgres://` prefix or `:5432` suffix.
+  </Accordion>
+  <Accordion title="password authentication failed for user">
+    The network path works. The username or password is wrong. Passwords are case-sensitive, so paste rather than retype. If you just created the user, check the `CREATE ROLE` statement ran without errors.
+  </Accordion>
+  <Accordion title="database &quot;...&quot; does not exist">
+    The **Database name** doesn't match. List databases with `\l` in `psql`. On many managed services the default database is `postgres`.
+  </Accordion>
+  <Accordion title="no pg_hba.conf entry for host ... no encryption">
+    The server only accepts encrypted connections, and **SSL Mode** is set to **Disable**. Set it to **Require**. See [SSL](#ssl). On a self-hosted server, this error can also mean `pg_hba.conf` has no line for `178.156.173.145`.
+  </Accordion>
+  <Accordion title="connection is insecure (try using sslmode=require)">
+    Neon and some other providers send this when SSL is off. Set **SSL Mode** to **Require** or **Verify Full**.
+  </Accordion>
+  <Accordion title="certificate signed by unknown authority">
+    You chose Verify Full or Verify CA, and the server's certificate comes from an authority Ledgerbeam doesn't know (common on RDS and Cloud SQL). Add your provider's CA bundle as the **Server CA Certificate**. See [Certificates](#certificates).
+  </Accordion>
+  <Accordion title="certificate is valid for ..., not ...">
+    You chose Verify Full and the certificate doesn't match the **Host address**. Use the host name from your provider's console rather than an IP or a custom DNS name, or switch to **Verify CA**.
+  </Accordion>
+  <Accordion title="couldn't reach the SSH host, or SSH authentication failed">
+    See the troubleshooting section of [Connect through a bastion host](/guides/ssh-tunnel#troubleshooting).
+  </Accordion>
+  <Accordion title="Load schemas shows nothing, or tables are missing">
+    PostgreSQL only shows a user the schemas and tables it has privileges on. Grant `USAGE` on the schema and `SELECT` on its tables (see [Create a read-only user](#create-a-read-only-user)), then click **Resync**.
+  </Accordion>
+  <Accordion title="permission denied for table">
+    A question touched a table the user can't read. Grant `SELECT` on it, or leave it out on purpose. Ledgerbeam can only answer from what the user can see.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Email [support@ledgerbeam.com](mailto:support@ledgerbeam.com) with your provider and the exact error.

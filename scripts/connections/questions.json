@@ -1,0 +1,884 @@
+{
+  "activecampaign": [
+    "Which 5 campaigns sent this quarter had the best unique open rate?",
+    "How many contacts have hard bounced?",
+    "Can you show new contacts added each month this year?",
+    "Which automations have the most contacts who entered but never exited?"
+  ],
+  "aircall": [
+    "How many inbound calls did we miss last week, and what were the reasons?",
+    "Which agents answered the most calls this month?",
+    "Could you plot average call duration by week over the last three months?",
+    "Which of our phone numbers gets the most missed calls?"
+  ],
+  "airtable": [
+    "Which records in our project tracker are past their due date and still not marked done?",
+    "Can you break down the rows in our pipeline table by status?",
+    "Who on the team owns the most open items right now?",
+    "How much deal value sits in each stage of our sales table, largest first?"
+  ],
+  "amplitude": [
+    "How many daily active users did we have yesterday?",
+    "Could you show new users per week over the last 6 months?",
+    "Which 10 event types fired the most this week?",
+    "Did average session length drop in the last 30 days compared with the 30 days before?"
+  ],
+  "apollo": [
+    "Which active sequences have the highest reply rate?",
+    "How much forecasted revenue does each owner have in open deals?",
+    "Can you show deals won each month this year with their total amount?",
+    "Which tasks are past due and still open, and who owns them?"
+  ],
+  "asana": [
+    "Which incomplete tasks are overdue, grouped by assignee?",
+    "How many tasks did we complete each week this quarter?",
+    "Could you rank our projects by number of open tasks?",
+    "Which projects are due this month?"
+  ],
+  "ashby": [
+    "How many applications has each open job received this quarter?",
+    "Which candidate sources brought in the most candidates this year?",
+    "What share of offers made in the last 6 months were accepted?",
+    "Which open jobs have been open for more than 60 days?"
+  ],
+  "attio": [
+    "Can you break down our deal value by stage?",
+    "Which open tasks are past their deadline?",
+    "Who on the team owns the most deal value?",
+    "How many new companies did we add each month this year?"
+  ],
+  "bamboohr": [
+    "Who is out this week?",
+    "Could you show current headcount by department?",
+    "How many people did we hire each month this year?",
+    "Which job openings have the most new applicants waiting for review?"
+  ],
+  "basecamp": [
+    "Which open to-dos are overdue, and who are they assigned to?",
+    "Can you rank our projects by number of open to-dos?",
+    "Who posted the most messages this quarter?",
+    "Could you list the to-dos due this week across all projects?"
+  ],
+  "beehiiv": [
+    "Which 5 posts published this year had the highest open rate?",
+    "Where did new subscribers come from this quarter, broken down by UTM source?",
+    "Can you plot new subscriptions per month this year?",
+    "Did any posts in the last 3 months get unusually high unsubscribes or spam reports?"
+  ],
+  "bigcommerce": [
+    "Could you show revenue by month this year, including tax?",
+    "Who were our top 10 customers by order value last quarter?",
+    "Which visible products have fewer than 10 units in stock?",
+    "How much did we refund last month?"
+  ],
+  "bitbucket": [
+    "Which pull requests have been open the longest?",
+    "What is the Pipelines failure rate for each repository this month?",
+    "Who opened the most pull requests last quarter?",
+    "How many build minutes did Pipelines use each week over the last two months?"
+  ],
+  "braintree": [
+    "Can you show settled transaction volume by month this year?",
+    "Which disputes need a reply in the next 7 days?",
+    "Which subscriptions are past due, and by how many days?",
+    "Could you break down last quarter's transactions by card brand?"
+  ],
+  "brevo": [
+    "Which campaigns sent in the last 3 months had the best open rate?",
+    "How many transactional emails bounced in the last week, and why?",
+    "Can you plot delivered versus opened transactional emails per day over the last 30 days?",
+    "Which lists have the most blacklisted contacts?"
+  ],
+  "brex": [
+    "Which 10 merchants did we spend the most with on cards last month?",
+    "Could you show expense totals by category for each month this year?",
+    "Which cards have less than 10 percent of their spend limit left?",
+    "Are there any expenses over 500 dollars that still haven't been approved?"
+  ],
+  "cal-com": [
+    "How many bookings did we have each week this quarter?",
+    "Which event types get booked the most?",
+    "Which hosts had the most cancelled bookings last month, and what reasons were given?",
+    "Who is out of office next week?"
+  ],
+  "calendly": [
+    "How many meetings were booked each week this month?",
+    "Which event types get the most bookings?",
+    "Which team members have the most meetings scheduled next week?",
+    "How many meetings were canceled last month?"
+  ],
+  "chargebee": [
+    "What is our total MRR from active subscriptions right now?",
+    "Which customers have invoices more than 30 days past due?",
+    "Can you show cancellations by month this year with the most common cancel reason?",
+    "How much did we refund through credit notes last quarter?"
+  ],
+  "checkout-com": [
+    "How much did we capture each week this month?",
+    "Could you break down declined payments by card scheme and issuer country?",
+    "Which disputes need evidence submitted in the next 5 days?",
+    "Which payments were flagged for risk last week?"
+  ],
+  "clickup": [
+    "Which open tasks are overdue, grouped by assignee?",
+    "How many tasks were closed each week this quarter?",
+    "Which lists have the most urgent tasks still open?",
+    "How many hours did I log this month, billable versus non-billable?"
+  ],
+  "clockify": [
+    "How many hours did each person log last week?",
+    "Which projects took the most billable hours this quarter?",
+    "Does anyone have a timer still running?",
+    "Can you show total logged hours per month this year?"
+  ],
+  "close": [
+    "What is the total value of active opportunities in each pipeline?",
+    "Who on the team made the most calls this week?",
+    "Could you show opportunities won each month this year and their total value?",
+    "Which leads haven't been updated in over 60 days?"
+  ],
+  "coda": [
+    "Which items in our task tracker are overdue and not checked off?",
+    "Can you break down the rows in our roadmap table by status?",
+    "Who owns the most open tasks across our docs?",
+    "What does the budget in our planning table add up to for each category?"
+  ],
+  "constant-contact": [
+    "Which 5 campaigns had the highest open rate?",
+    "How many contacts opted out each month this year?",
+    "Which campaigns had the most bounces or abuse reports?",
+    "How many contacts do we currently have permission to email?"
+  ],
+  "copper": [
+    "Could you show the total value of open opportunities by pipeline stage?",
+    "Which opportunities closing this month haven't been contacted in two weeks?",
+    "Which reps own the most open opportunity value?",
+    "How many leads converted each month this year?"
+  ],
+  "crisp": [
+    "How many conversations are unresolved and waiting on us right now?",
+    "Which countries did most conversations come from this month?",
+    "Can you plot new conversations per day over the last two weeks?",
+    "Which operator has the most open conversations assigned?"
+  ],
+  "customer-io": [
+    "Which campaigns are active right now?",
+    "Could you show emails delivered, opened and clicked per week over the last 3 months?",
+    "Which newsletters had the best open rate this quarter?",
+    "Which messages failed or bounced last week, and why?"
+  ],
+  "deel": [
+    "How many active contracts do we have in each country?",
+    "Can you show approved timesheet totals by month this year?",
+    "Which contracts end in the next 30 days?",
+    "Could you break down our people by department and hiring type?"
+  ],
+  "dialpad": [
+    "How many inbound calls did we get each day this week?",
+    "Which users had the most total talk time last month?",
+    "Which calls this week had poor audio quality, with a MOS score under 3.5?",
+    "How many calls were missed last week?"
+  ],
+  "drip": [
+    "Who are our top 20 subscribers by lifetime value?",
+    "Which email series have the most unsubscribed subscribers?",
+    "How many new subscribers joined each month this year?",
+    "How many subscribers are currently undeliverable?"
+  ],
+  "ebay": [
+    "Can you show sales and marketplace fees by month this year?",
+    "Which orders are paid but not shipped yet?",
+    "How much did eBay pay out to us last month?",
+    "Who are our top 10 repeat buyers this year?"
+  ],
+  "ecwid": [
+    "Could you show order revenue by month this year?",
+    "Who are our top 10 customers by sales value?",
+    "Which enabled products are out of stock?",
+    "Which orders from the last two weeks are still awaiting payment?"
+  ],
+  "elasticsearch": [
+    "How many documents does each index hold?",
+    "Which error types appear most often in our logs index this week?",
+    "Can you show documents added per day to our orders index over the last month?",
+    "Which users in our users index signed up this month?"
+  ],
+  "etsy": [
+    "Which listings sold the most units this quarter?",
+    "Could you show order revenue by month this year?",
+    "Which orders are paid but not shipped yet?",
+    "Which listings got reviews of 3 stars or fewer in the last 90 days?"
+  ],
+  "eventbrite": [
+    "How many tickets have we sold for each upcoming event?",
+    "Can you show gross ticket revenue by month this year?",
+    "Which upcoming events are over 80 percent of capacity?",
+    "What share of attendees checked in at last month's events?"
+  ],
+  "expensify": [
+    "Which reports are still waiting to be approved or reimbursed?",
+    "Which expense categories cost us the most this quarter?",
+    "Which merchants did we spend the most with last month?",
+    "Who submitted the highest total in expense reports this year?"
+  ],
+  "fathom": [
+    "How many visitors and pageviews did each site get?",
+    "Which 10 pages get the most pageviews?",
+    "Which referrers send us the most visitors?",
+    "Which pages with over 500 visitors have the highest bounce rate?"
+  ],
+  "flutterwave": [
+    "How much did we collect in successful transactions each week this month?",
+    "Which chargebacks are still open, and when are they due?",
+    "Which processor responses come up most on failed transactions?",
+    "What was our net settlement amount last month after fees?"
+  ],
+  "freshbooks": [
+    "Which invoices are more than 30 days overdue?",
+    "Which vendors did we spend the most with this quarter?",
+    "Could you show payments received each month this year?",
+    "Who are our top 5 clients by invoiced amount this year?"
+  ],
+  "freshdesk": [
+    "How many urgent tickets are still open?",
+    "Can you show tickets created per week by source this quarter?",
+    "Which agents received the most bad satisfaction ratings this month?",
+    "Which open tickets are past their due time?"
+  ],
+  "freshsales": [
+    "What is the total value of open deals in each stage?",
+    "Which deals are expected to close this month?",
+    "Who on the sales team owns the most deal value?",
+    "How many new contacts did we add each month this year?"
+  ],
+  "front": [
+    "Which conversations have been waiting on a reply the longest?",
+    "Which teammates have the most open conversations assigned?",
+    "Could you rank tags by how often they appear on open conversations?",
+    "Can you show new conversations per week over the last two months?"
+  ],
+  "fullstory": [
+    "How many identified users do we have?",
+    "Could you break down identified users by their plan property?",
+    "Which segments were created this quarter, and by whom?",
+    "Which identified users have no email address?"
+  ],
+  "github": [
+    "Which pull requests have been open for more than a week?",
+    "Can you show issues opened versus closed each week this quarter, excluding pull requests?",
+    "Which Actions workflows failed most often this month?",
+    "Which repositories have the most open issues?"
+  ],
+  "gitlab": [
+    "Which merge requests have been open for more than 5 days?",
+    "What is the pipeline success rate for each project this month?",
+    "Which open issues are past their due date?",
+    "Who authored the most merged merge requests last month?"
+  ],
+  "gmail": [
+    "Who emailed me the most this month?",
+    "How many emails did I receive each day this week?",
+    "Which labels hold the most messages?",
+    "Are there unread emails from the last 3 days that I should look at?"
+  ],
+  "gocardless": [
+    "How much did we collect in Direct Debit payments each month this year?",
+    "Which payments failed last month?",
+    "Which mandates are cancelled, failed or expired?",
+    "How much did GoCardless deduct in fees from payouts last quarter?"
+  ],
+  "google-ads": [
+    "How much did we spend on each campaign last month?",
+    "Could you rank campaigns by cost per conversion this quarter?",
+    "Can you plot daily clicks and cost over the last 30 days?",
+    "Which ad groups spent more than 500 this month without a single conversion?"
+  ],
+  "google-analytics": [
+    "How many active users did we have yesterday?",
+    "Which channel groups drove the most sessions last month?",
+    "Which 10 pages got the most views this week?",
+    "Has engagement rate changed week by week over the last quarter?"
+  ],
+  "google-calendar": [
+    "How many hours did I spend in meetings each week this month?",
+    "Who do I meet with most often?",
+    "What's on my calendar tomorrow?",
+    "Which meetings next week have neither a video call nor a location?"
+  ],
+  "google-drive": [
+    "Which files were modified this week?",
+    "Who owns the most storage by total file size?",
+    "Which shared files haven't been touched in over 6 months?",
+    "Could you break down our files by type?"
+  ],
+  "google-search-console": [
+    "Which 20 queries got the most clicks last month?",
+    "Can you plot clicks and impressions by week over the last 6 months?",
+    "Which pages have lots of impressions but a CTR under 1 percent?",
+    "How does mobile compare with desktop on average position this quarter?"
+  ],
+  "google-sheets": [
+    "What were total sales by month this year on our sales tab?",
+    "Which items in our inventory sheet are below their reorder level?",
+    "Who are the top 10 customers in our customer list by total spend?",
+    "How many rows were added to the leads tab this week?"
+  ],
+  "gorgias": [
+    "How many open tickets do we have on each channel?",
+    "Could you show the average satisfaction score by month?",
+    "Which agents closed the most tickets last week?",
+    "Which open tickets have had no new message in over 48 hours?"
+  ],
+  "graphql": [
+    "How many records does each of our queries return right now?",
+    "How many products from our products query fall into each category?",
+    "Which items from the API were updated in the last 7 days?",
+    "Show the top 10 entries from our catalog query by price?"
+  ],
+  "authenticated-graphql": [
+    "How many orders does our API return for each status?",
+    "Which customers from our internal API signed up this month?",
+    "Can you show total order value per week over the last quarter?",
+    "Which accounts are flagged as overdue or inactive?"
+  ],
+  "greenhouse": [
+    "How many applications did each open job get this quarter?",
+    "Which active applications have had no activity in two weeks?",
+    "How many offers were accepted versus rejected this year?",
+    "Which open jobs have been open for more than 90 days?"
+  ],
+  "gumroad": [
+    "Which products brought in the most revenue this quarter?",
+    "Could you show sales by month this year?",
+    "How many members cancelled last month?",
+    "Which sales were refunded or charged back recently?"
+  ],
+  "gusto": [
+    "What was total gross pay for each payroll over the last 6 months?",
+    "Can you show employer taxes by month for the last 6 months?",
+    "How many active employees do we have in each department?",
+    "Which contractors were paid the most this quarter?"
+  ],
+  "harvest": [
+    "How many hours did we log on each project last week?",
+    "How many billable hours haven't been invoiced yet, by client?",
+    "Which invoices are overdue?",
+    "Which projects have used more than 80 percent of their hours budget?"
+  ],
+  "help-scout": [
+    "How many open conversations does each inbox have right now?",
+    "Which customers have been waiting the longest for a reply?",
+    "Could you show conversations created per week this quarter?",
+    "Which tags are used the most?"
+  ],
+  "hibob": [
+    "Who is off this week?",
+    "Can you show headcount by department and site?",
+    "Which managers have the most direct reports?",
+    "Whose work anniversary falls this month?"
+  ],
+  "hotjar": [
+    "Which survey has the most responses?",
+    "Could you show survey responses per week over the last 3 months?",
+    "Can you break down responses by device type?",
+    "How many responses from the last week were left incomplete?"
+  ],
+  "hubspot": [
+    "What is the total value of open deals in each stage?",
+    "Which deals are past their close date but still open?",
+    "Could you show new contacts per month this year by lifecycle stage?",
+    "Which high priority tickets were created in the last 7 days?"
+  ],
+  "insightly": [
+    "What is the total value of open opportunities by pipeline stage?",
+    "How many leads converted each month this year?",
+    "Which tasks are overdue, grouped by responsible user?",
+    "Which opportunities are forecast to close this quarter?"
+  ],
+  "intercom": [
+    "How many conversations are open right now for each team?",
+    "What was the median time to first reply this month?",
+    "Which 10 companies have the highest monthly spend?",
+    "Which conversations have been reopened more than twice?"
+  ],
+  "iterable": [
+    "Which campaigns are running right now?",
+    "How many campaigns did we start on each channel this quarter?",
+    "Which journeys are enabled?",
+    "Which campaigns had the largest send size last month?"
+  ],
+  "jira": [
+    "How many open bugs do we have at each priority?",
+    "Can you show issues resolved per week this quarter?",
+    "Who has the most open issues assigned?",
+    "Which issues are past their due date and not done?"
+  ],
+  "jotform": [
+    "Which forms got the most submissions this month?",
+    "Could you plot submissions per week over the last 3 months?",
+    "Which forms have unread submissions waiting?",
+    "How close are we to our account usage limits?"
+  ],
+  "keap": [
+    "Can you show payments received each month this year?",
+    "Which opportunities are expected to close this month, and what is their projected revenue?",
+    "Who are our top 10 contacts by lead score?",
+    "Which subscriptions bill in the next 7 days?"
+  ],
+  "kit": [
+    "Which broadcasts this quarter had the best open rate?",
+    "Which tags have the most subscribers?",
+    "How many subscribers joined each month this year?",
+    "Which forms have brought in the most subscribers?"
+  ],
+  "klaviyo": [
+    "How many Placed Order events did we get each week this quarter?",
+    "Which flows are live right now?",
+    "Which countries are most of our profiles in?",
+    "Which profiles have had no activity in the last 90 days?"
+  ],
+  "lemon-squeezy": [
+    "Who are our top 10 customers by MRR?",
+    "Could you show order revenue in USD by month this year?",
+    "Which subscriptions are cancelled but still running until they end?",
+    "Which products sold the most last quarter?"
+  ],
+  "lever": [
+    "How many opportunities were created each month this year, by origin?",
+    "Which candidates have had no interaction in two weeks?",
+    "Which open requisitions still have headcount left to hire?",
+    "Which postings have the highest salary range?"
+  ],
+  "linear": [
+    "Which urgent issues are still open?",
+    "How many issues did each team complete per cycle this quarter?",
+    "Which projects are marked at risk or off track?",
+    "Who has the most issues in progress right now?"
+  ],
+  "livechat": [
+    "How many chats did we handle each day this week?",
+    "Which agents took the most chats this month?",
+    "Which tags come up most often on chats?",
+    "Are any groups not accepting chats right now?"
+  ],
+  "mailchimp": [
+    "Which audiences have the most members?",
+    "Which campaigns sent this quarter had the best click rate?",
+    "Can you show revenue from email campaigns by month this year?",
+    "Did any campaigns in the last 6 months get abuse reports or a spike in unsubscribes?"
+  ],
+  "mailerlite": [
+    "Which campaigns this quarter had the best open rate?",
+    "Which groups have the most active subscribers?",
+    "Could you break down subscribers by signup source?",
+    "Which campaigns had the most unsubscribes this year?"
+  ],
+  "mailgun": [
+    "How many emails were delivered versus failed each day this week?",
+    "What are the most common bounce reasons in recent failed events?",
+    "Which recipient domains bounce the most?",
+    "How many spam complaints did we get this month?"
+  ],
+  "matomo": [
+    "Can you plot daily visits and unique visitors over the last 90 days?",
+    "Which 10 pages get the most pageviews?",
+    "Which referrers drove the most goal revenue?",
+    "Which pages have an exit rate above 70 percent?"
+  ],
+  "maxio": [
+    "How many subscriptions are in each state?",
+    "Which invoices have an amount due and are past their due date?",
+    "Could you show payments applied each month this year?",
+    "Which subscriptions are set to cancel at the end of their period?"
+  ],
+  "mercury": [
+    "What is our current balance across all accounts?",
+    "Which counterparties did we pay the most last month?",
+    "Can you show money in versus money out by month this year?",
+    "Which invoices are past due with an outstanding balance?"
+  ],
+  "meta-ads": [
+    "How much did we spend on each campaign last month?",
+    "Which ads had the lowest cost per purchase this month?",
+    "Could you plot daily reach and spend over the last 30 days?",
+    "Which ads spent over 200 this week with no purchases or leads?"
+  ],
+  "mixpanel": [
+    "Which of our top events changed the most compared with the previous period?",
+    "Can you plot daily counts of our sign up event over the last 90 days?",
+    "Which countries did events come from in the last 7 days?",
+    "How many user profiles haven't been seen in 30 days?"
+  ],
+  "mollie": [
+    "Could you break down last month's paid payments by method?",
+    "How much did we lose to refunds and chargebacks this quarter?",
+    "Which subscriptions have a payment due this week?",
+    "Can you show settled amounts by month this year?"
+  ],
+  "monday": [
+    "Which boards have the most items?",
+    "Could you break down items by their Status column on each board?",
+    "Which items haven't been updated in 30 days?",
+    "Who created the most items this month?"
+  ],
+  "mongo": [
+    "How many new users signed up each week this quarter?",
+    "Who are our top 10 customers by total order value?",
+    "Which orders have been pending for more than 3 days?",
+    "How many documents are in each collection?"
+  ],
+  "monnify": [
+    "How much did we collect each day this week?",
+    "Which transactions were flagged or failed last week?",
+    "Which unpaid invoices expire in the next 3 days?",
+    "Can you break down refunds by reason?"
+  ],
+  "mono": [
+    "What is the total balance across linked accounts, by bank?",
+    "How many customers have more than one linked account?",
+    "Which linked accounts are not active?",
+    "Could you break down linked accounts by account type?"
+  ],
+  "notion": [
+    "Which tasks in our projects database are past due and not done?",
+    "How many items in our roadmap database are in each status?",
+    "Who is assigned the most open items?",
+    "Which pages in our content calendar are scheduled for this month?"
+  ],
+  "omnisend": [
+    "How many contacts are subscribed to email versus SMS?",
+    "Which campaigns did we send this quarter, by channel?",
+    "Can you break down our products by vendor?",
+    "Could you show new contacts per month this year?"
+  ],
+  "onfido": [
+    "How many checks came back clear versus consider this month?",
+    "Can you show workflow runs per week by status?",
+    "Which workflow runs are still awaiting input or under review?",
+    "Could you break down applicants by country?"
+  ],
+  "oracle": [
+    "Which tables have the most rows?",
+    "Can you show revenue by month from our orders table this year?",
+    "Who are our top 10 customers by total spend?",
+    "Which invoices are unpaid and more than 30 days old?"
+  ],
+  "outreach": [
+    "Which enabled sequences have the best reply rate?",
+    "How many mailings bounced last week, and from which sequences?",
+    "Could you break down this month's calls by outcome for each rep?",
+    "Which prospects have a high engagement score but no replies yet?"
+  ],
+  "paddle": [
+    "Can you show our earnings by month this year?",
+    "How many subscriptions are in each status?",
+    "How much did we refund through adjustments last quarter?",
+    "Which subscriptions are past due?"
+  ],
+  "pagerduty": [
+    "Who is on call right now for each escalation policy?",
+    "Which services are in warning or critical status right now?",
+    "Which services haven't had an incident in the last 90 days?",
+    "Which teams own the most services?"
+  ],
+  "paypal": [
+    "Could you show gross volume and fees by month this year?",
+    "Which invoices are overdue and still unpaid?",
+    "Which disputes are waiting for our response?",
+    "Which payer countries send us the most money?"
+  ],
+  "paystack": [
+    "Can you break down this month's successful transactions by channel?",
+    "Which gateway responses show up most on failed transactions?",
+    "Which disputes are due for a response this week?",
+    "Could you show settlement totals by week over the last two months?"
+  ],
+  "persona": [
+    "How many inquiries were completed versus failed each week this quarter?",
+    "Which cases are past their SLA and still open?",
+    "Which reports came back with a match recently?",
+    "Can you break down this month's inquiries by country?"
+  ],
+  "personio": [
+    "Who is absent next week?",
+    "How many absence periods of each type have we had this year?",
+    "Which absence requests are still pending approval?",
+    "How many hours did each person record in attendance last month?"
+  ],
+  "pipedrive": [
+    "What is the total value of open deals in each stage?",
+    "Could you show deals won each month this year?",
+    "Which lost reasons come up most often this quarter?",
+    "Which activities are overdue and not done, by owner?"
+  ],
+  "plausible": [
+    "Can you plot daily visitors over the last 90 days?",
+    "Which 10 pages get the most visitors?",
+    "Which sources send us the most visits?",
+    "Which goals have the lowest conversion rate?"
+  ],
+  "posthog": [
+    "Could you plot daily active users over the last 30 days?",
+    "Which events fired the most last week?",
+    "Which browsers and countries do our recent events come from?",
+    "How many new persons were created each week this month?"
+  ],
+  "postmark": [
+    "How many hard versus soft bounces did we get each day this week?",
+    "Can you plot daily sends over the last 30 days?",
+    "What is our spam complaint rate?",
+    "Which bounced addresses are now inactive?"
+  ],
+  "quickbooks": [
+    "Which invoices are more than 30 days overdue?",
+    "Which bills are due in the next two weeks?",
+    "Who did we pay the most in expenses last quarter?",
+    "What are the current balances of our bank accounts?"
+  ],
+  "ramp": [
+    "How much did each department spend on cards last month?",
+    "Which 10 merchants did we spend the most with this quarter?",
+    "Which bills are due in the next 7 days and not yet paid?",
+    "Which reimbursements are still waiting for approval?"
+  ],
+  "razorpay": [
+    "Could you break down this month's captured payments by method?",
+    "Which error codes come up most on failed payments?",
+    "Can you show settlements and fees by week over the last two months?",
+    "Which disputes are still open?"
+  ],
+  "recurly": [
+    "How many active subscriptions do we have on each plan?",
+    "Which accounts have a past due invoice?",
+    "Which transactions failed last week?",
+    "Could you show invoiced revenue by month this year?"
+  ],
+  "redis": [
+    "How many keys have no expiry set?",
+    "Can you break down our keys by type?",
+    "Which 20 keys hold the most items?",
+    "What is the current memory usage and number of connected clients?"
+  ],
+  "remote": [
+    "How many employments do we have in each country?",
+    "Who has time off this month?",
+    "Which expenses are still waiting for review?",
+    "Which incentives are due to pay out next month?"
+  ],
+  "resend": [
+    "How many emails bounced last week?",
+    "Which of our domains are not verified?",
+    "Which broadcasts did we send this month?",
+    "How many contacts have unsubscribed?"
+  ],
+  "rippling": [
+    "Could you show headcount by department?",
+    "Which leave requests are still pending?",
+    "How many people started each month this year?",
+    "Who has an end date in the next 30 days?"
+  ],
+  "sage-accounting": [
+    "Which sales invoices are overdue, and how much is outstanding?",
+    "Which supplier bills are due in the next two weeks?",
+    "What are the current balances of our bank accounts?",
+    "Who were our top 10 customers by invoiced sales this year?"
+  ],
+  "salesforce": [
+    "What is the total amount of open opportunities by stage?",
+    "Can you show our win rate by quarter this year?",
+    "Which lead sources brought in the most leads this quarter?",
+    "Which high priority cases are still open?"
+  ],
+  "salesloft": [
+    "Which cadences booked the most meetings?",
+    "Which reps got the most email replies this month?",
+    "Could you break down last week's calls by disposition?",
+    "Which hot leads haven't been contacted in two weeks?"
+  ],
+  "sendgrid": [
+    "Can you plot delivered emails and unique opens per day over the last 30 days?",
+    "Which single sends had the best open rate?",
+    "What are the most common bounce reasons this month?",
+    "Are spam reports going up week over week this quarter?"
+  ],
+  "sentry": [
+    "Which projects have the most unresolved issues?",
+    "Which 10 issues affect the most users?",
+    "Which issues first appeared in the last 24 hours?",
+    "Which releases introduced the most new issues?"
+  ],
+  "shipstation": [
+    "How much did we spend on shipping labels with each carrier last month?",
+    "Which orders have been awaiting shipment for more than 2 days?",
+    "Could you show shipments per week this quarter?",
+    "How many labels were voided this month?"
+  ],
+  "shopify": [
+    "Can you show revenue by month this year?",
+    "Who are our top 10 customers by amount spent?",
+    "How much value sat in abandoned checkouts last week?",
+    "Which paid orders are still unfulfilled?"
+  ],
+  "shortcut": [
+    "How many stories did we finish in each iteration this quarter?",
+    "What is our average cycle time by story type?",
+    "Which stories are blocked right now?",
+    "Which epics have the lowest share of points done?"
+  ],
+  "smartsheet": [
+    "Which sheets were modified this week?",
+    "Which rows in our project plan are past due and not complete?",
+    "How many rows in each sheet are in each status?",
+    "Who is assigned the most open rows?"
+  ],
+  "square": [
+    "Could you show sales by location for each month this year?",
+    "How much did we collect in tips last month?",
+    "Which invoices are unpaid and past due?",
+    "Which locations had the most refunds this quarter?"
+  ],
+  "squarespace": [
+    "Can you show order revenue by month this year?",
+    "How much did we pay in processing fees last quarter?",
+    "Who are our top 10 customers by total order amount?",
+    "Which orders are still pending fulfillment?"
+  ],
+  "stripe": [
+    "What is our MRR from active subscriptions right now?",
+    "Could you show revenue from successful charges by month this year?",
+    "Which failure codes caused the most failed charges last month?",
+    "Which customers are delinquent, and how much do they owe on open invoices?"
+  ],
+  "sumsub": [
+    "How many cases are in each status?",
+    "Which high priority cases are still open?",
+    "Can you break down this quarter's cases by country?",
+    "Which verification levels do we have?"
+  ],
+  "surveymonkey": [
+    "Which surveys have the most responses?",
+    "Could you show responses per week over the last 3 months?",
+    "How many responses were left incomplete on each survey?",
+    "What is the average time people take to finish each survey?"
+  ],
+  "tally": [
+    "Which forms got the most submissions this month?",
+    "What share of submissions were completed on each form?",
+    "Can you plot submissions per week this quarter?",
+    "Which forms are closed?"
+  ],
+  "teamtailor": [
+    "How many applications did each job get this quarter?",
+    "Which stages have the most active applications sitting in them?",
+    "Which referring sites bring in the most candidates?",
+    "Which open jobs have the most openings?"
+  ],
+  "todoist": [
+    "Which tasks are overdue, grouped by project?",
+    "Which urgent tasks are still open?",
+    "Which labels have the most open tasks?",
+    "How many tasks were added each week this month?"
+  ],
+  "toggl-track": [
+    "How many hours did I track on each project this week?",
+    "How many billable hours did I log per client this month?",
+    "Which projects are over their estimated hours?",
+    "Could you plot my tracked hours per day over the last 30 days?"
+  ],
+  "trello": [
+    "Which cards are past their due date?",
+    "How many cards are in each list on our main board?",
+    "Who was most active across our boards this month?",
+    "Which boards have had no activity in 30 days?"
+  ],
+  "twilio": [
+    "How much did we spend on SMS each month this year?",
+    "Which error codes come up most on failed messages?",
+    "Can you show calls per day this week, inbound versus outbound?",
+    "How many messages were undelivered last week?"
+  ],
+  "typeform": [
+    "Which forms got the most responses this month?",
+    "What is the average score on each form?",
+    "Could you break down responses by platform?",
+    "Which referrers send us the most responses?"
+  ],
+  "wave": [
+    "Which invoices are overdue?",
+    "Which customers have the largest overdue amounts?",
+    "Can you show invoiced revenue by month this year?",
+    "What are the balances of our bank and credit card accounts?"
+  ],
+  "wise": [
+    "What are our current balances in each currency?",
+    "Could you show transfers by month this year, by target currency?",
+    "Which transfers are still pending?",
+    "Which 10 transfers this quarter were the largest?"
+  ],
+  "wix": [
+    "Can you show order revenue by month this year?",
+    "Which orders are unpaid or unfulfilled?",
+    "Could you break down contacts by source?",
+    "Who are our top 10 buyers this year?"
+  ],
+  "woocommerce": [
+    "Can you show order revenue by month this year?",
+    "Which 10 products have the most total sales?",
+    "Which products have fewer than 5 units in stock?",
+    "Which coupons have been used the most?"
+  ],
+  "workable": [
+    "How many candidates applied to each job this quarter?",
+    "Which disqualification reasons come up most often?",
+    "Which jobs are currently published?",
+    "Which requisitions are still open?"
+  ],
+  "wrike": [
+    "Which tasks are overdue and not completed?",
+    "How many hours did each person log last week?",
+    "Could you break down active tasks by workflow status?",
+    "Which projects are due to end this month?"
+  ],
+  "xendit": [
+    "Can you show transaction volume by week this quarter?",
+    "How much did we pay in Xendit fees last month?",
+    "Which disputes are due soon?",
+    "What is our current balance?"
+  ],
+  "xero": [
+    "Which sales invoices are more than 30 days overdue?",
+    "Which bills are due in the next two weeks?",
+    "How many bank transactions are still unreconciled?",
+    "Who are our top 10 customers by invoiced amount this year?"
+  ],
+  "zendesk": [
+    "How many open tickets do we have at each priority?",
+    "Could you show satisfaction ratings good versus bad by month?",
+    "Which groups have the most unsolved tickets?",
+    "Which open tickets are past their due date?"
+  ],
+  "zoho-books": [
+    "Which invoices are overdue and still have a balance?",
+    "Which bills are due in the next 7 days?",
+    "Which expense accounts did we spend the most on this quarter?",
+    "Which customers owe us the most?"
+  ],
+  "zoho-crm": [
+    "What is the total amount of open deals by stage?",
+    "Which lead sources brought in the most leads this year?",
+    "Which deals are closing this month, by owner?",
+    "Can you break down our accounts by industry?"
+  ],
+  "rest-api": [
+    "How many records came back from each endpoint?",
+    "Can you show new signups per day from our users endpoint over the last month?",
+    "Which orders from our orders endpoint have been pending for more than 3 days?",
+    "Who are the top 10 customers by total spend in our API data?"
+  ],
+  "zoom": [
+    "How many meetings does each user have this week?",
+    "Which scheduled meetings are the longest?",
+    "Which users haven't logged in for 90 days?",
+    "Could you show upcoming meetings for the next 7 days?"
+  ]
+}

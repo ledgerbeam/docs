@@ -1,0 +1,39 @@
+---
+title: "Location"
+description: "The merchant address, coordinates and map links that come with each enrichment."
+---
+
+Each enrichment includes a `location` for the merchant. It's found with a separate lookup that runs alongside the main enrichment, using the description and web search.
+
+```json
+"location": {
+  "address": "10 Union Square E, New York, NY 10003, USA",
+  "street": "10 Union Square E",
+  "city": "New York",
+  "state": "NY",
+  "country": "United States",
+  "country_code": "US",
+  "postal_code": "10003",
+  "latitude": 40.7347,
+  "longitude": -73.9897,
+  "maps": {
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=10+Union+Square+E+New+York",
+    "apple_maps_url": "https://maps.apple.com/?q=10+Union+Square+E+New+York",
+    "waze_url": "https://waze.com/ul?q=10+Union+Square+E+New+York"
+  }
+}
+```
+
+## Which address you get
+
+- **Local businesses**: the store the description points to, when it includes enough detail (like `10 Union Sq`). Otherwise their main location.
+- **Large companies**: usually their headquarters.
+- **Online-only businesses and subscriptions**: their registered business address.
+
+If you already know where the transaction happened, send it in the request's `location` field (`address` and `country`). It helps pick the right branch.
+
+## When there's no location
+
+If the merchant or its address can't be found, the string fields are empty and the coordinates are `0`. Check `address` before you show a map.
+
+For chains, a [cached match](/enrichment/overview#how-matching-works) returns the location from the merchant's most recent fresh enrichment, which may be a different branch from the one in your transaction.
