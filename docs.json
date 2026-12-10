@@ -54,7 +54,8 @@
             "group": "Integrations",
             "pages": [
               "integrations/overview",
-              "integrations/slack"
+              "integrations/slack",
+              "integrations/ai-agents"
             ]
           },
           {

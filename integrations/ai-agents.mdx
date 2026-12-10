@@ -1,0 +1,109 @@
+---
+title: "Claude, ChatGPT and other AI agents"
+description: "Connect Ledgerbeam to Claude, ChatGPT, Grok, Codex, Cursor and other AI tools over MCP, then ask about your data or build boards from there."
+---
+
+If you already spend your day in Claude, ChatGPT or a coding agent, you can bring Ledgerbeam along. Connect it once and your agent can look at your data sources, run read-only queries, and build boards, saved queries and alerts for you.
+
+This works through MCP (Model Context Protocol), which most AI apps now support. The address is the same for every app:
+
+```
+https://api.ledgerbeam.com/mcp
+```
+
+You'll also find it, with copy buttons and the steps below, on the [AI agents page](https://app.ledgerbeam.com/agents) in Ledgerbeam. You can open it from the chat home too.
+
+## What an agent can do
+
+Once connected, the agent works as you, in the workspace you picked when you approved it. It can:
+
+- Read your data sources' tables and run read-only queries
+- See your boards, saved queries and alerts
+- Create and change boards, widgets, saved queries and alerts
+
+It can't change the data in your databases, touch your team, API keys or connections, or delete boards and saved queries. Queries are read-only and checked before they run, the same way they are in Ledgerbeam's own chat.
+
+Most apps ask you before each action the agent takes, so you stay in control of what gets created.
+
+## Connect your app
+
+Every app below signs you in with your Ledgerbeam account. You'll see an approval page that names the app and lets you pick a workspace. Click **Allow access** and you're done.
+
+<Tabs>
+  <Tab title="Claude">
+    <Steps>
+      <Step title="Add a connector">
+        In Claude, open **Settings**, then **Connectors**, and click **Add custom connector**.
+      </Step>
+      <Step title="Paste the address">
+        Name it Ledgerbeam and paste `https://api.ledgerbeam.com/mcp`.
+      </Step>
+      <Step title="Approve">
+        Click **Connect**, sign in to Ledgerbeam and approve. Then turn Ledgerbeam on from the tools menu in a chat.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="ChatGPT">
+    <Steps>
+      <Step title="Turn on Developer mode">
+        In ChatGPT, open **Settings**, then **Apps & Connectors**, then **Advanced settings**, and turn on **Developer mode**.
+      </Step>
+      <Step title="Create the connector">
+        Back in **Apps & Connectors**, click **Create**. Name it Ledgerbeam, choose **OAuth**, and paste `https://api.ledgerbeam.com/mcp`.
+      </Step>
+      <Step title="Approve">
+        Sign in to Ledgerbeam when asked and approve. Then add Ledgerbeam to a chat from the **+** menu.
+      </Step>
+    </Steps>
+    Developer mode depends on your ChatGPT plan and workspace settings.
+  </Tab>
+  <Tab title="Claude Code">
+    ```bash
+    claude mcp add --transport http ledgerbeam https://api.ledgerbeam.com/mcp
+    ```
+    Then run `/mcp` inside Claude Code, pick **ledgerbeam** and choose **Authenticate**. Your browser opens so you can approve.
+  </Tab>
+  <Tab title="Codex">
+    ```bash
+    codex mcp add ledgerbeam --url https://api.ledgerbeam.com/mcp
+    codex mcp login ledgerbeam
+    ```
+    The login command opens your browser so you can approve.
+  </Tab>
+  <Tab title="Gemini CLI">
+    ```bash
+    gemini mcp add --transport http ledgerbeam https://api.ledgerbeam.com/mcp
+    ```
+    Then run `/mcp auth ledgerbeam` inside Gemini CLI and approve in your browser. The Gemini app doesn't take custom connectors yet.
+  </Tab>
+  <Tab title="Grok">
+    Go to grok.com/connectors, click **New Connector**, then **Custom**, and paste `https://api.ledgerbeam.com/mcp`. Sign in to Ledgerbeam when asked and approve.
+  </Tab>
+  <Tab title="Meta Muse">
+    In Muse, add a custom connector with `https://api.ledgerbeam.com/mcp` and approve when asked. In Muse Code, add a `streamable_http` server named ledgerbeam with the same address in your settings.
+  </Tab>
+  <Tab title="Cursor">
+    Click **Add to Cursor** on the AI agents page, or add this to `~/.cursor/mcp.json`:
+    ```json
+    { "mcpServers": { "ledgerbeam": { "url": "https://api.ledgerbeam.com/mcp" } } }
+    ```
+    Cursor asks you to sign in to Ledgerbeam the first time it uses it.
+  </Tab>
+</Tabs>
+
+## Using an API key instead
+
+Some tools can't do the sign-in step. For those, create an [API key](/workspace/api-keys) and send it as a bearer token (`Authorization: Bearer <your key>`) or in an `X-API-Key` header. A key acts as the workspace owner, so keep it somewhere safe and prefer the sign-in flow when your app supports it.
+
+## Try it
+
+Once it's connected, ask your agent things like:
+
+- "Which data sources do I have in Ledgerbeam?"
+- "How many new customers did we get each week this quarter?"
+- "Make a board with monthly revenue and active users."
+- "Alert me when failed payments go over 20 in a day."
+
+## Disconnect an agent
+
+Open the [AI agents page](https://app.ledgerbeam.com/agents) and click **Disconnect** next to the app under **Connected agents**. It loses access straight away. Connecting the same app again replaces its old access rather than adding a second one.
