@@ -1,16 +1,10 @@
 ## Choosing spreadsheets
 
-**Spreadsheets** is optional:
+Right after you sign in, Google's file picker opens so you can choose which spreadsheets the connection reads. Pick as many as you like: up to 15 are read, with up to 40 tabs across them.
 
-- **Leave it empty** and Ledgerbeam reads your 15 most recently edited spreadsheets. Handy for a quick start, but the set changes as you work.
-- **List the ones you want** for a connection that stays put. Paste links or IDs, one per line (commas work too). The ID is the long part of the link between `/d/` and `/edit`:
+Ledgerbeam can only open the spreadsheets you pick. It can't see the rest of your Drive, and it can't edit, create or delete anything. Google calls this access to "only the specific Google Drive files you use with this app".
 
-```
-https://docs.google.com/spreadsheets/d/1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789/edit
-1ZyXwVuTsRqPoNmLkJiHgFeDcBa9876543210
-```
-
-Up to 15 spreadsheets are read. Ledgerbeam signs in with read-only access: it can read your sheets and see file names in Drive, but it can't edit or create anything.
+To change the list later, open the connection's **Settings**. Click **Choose spreadsheets** to add more, or the **×** next to one to stop reading it. Changes are saved straight away and the connection syncs again.
 
 ## How tabs become tables
 
@@ -35,11 +29,11 @@ Ledgerbeam reads each tab like a database table, so tidy tabs give better answer
 ## Common errors
 
 <AccordionGroup>
-  <Accordion title="No spreadsheets were found">
-    The account you signed in with has no spreadsheets, or none you listed could be opened. List them by link in **Spreadsheets**, and make sure that Google account can open them.
+  <Accordion title="No spreadsheets chosen yet">
+    You closed the picker without choosing any, or clicked **Do this later**. Open the connection's **Settings** and click **Choose spreadsheets**.
   </Accordion>
   <Accordion title="Spreadsheet ... couldn't be read">
-    That file isn't shared with the account you signed in with, or the ID is wrong. Open the link in your browser while signed in as that account to check.
+    The file was deleted, or it was added by link before the picker existed. Remove it in **Settings** and pick it again with **Choose spreadsheets**.
   </Accordion>
   <Accordion title="A tab's columns have odd names">
     The header row isn't the first row with content. Move titles and notes off the top of the tab, then click **Resync**.

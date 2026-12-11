@@ -8116,6 +8116,33 @@
   ]
  },
  {
+  "ID": "file-upload",
+  "Name": "CSV \u0026 Excel files",
+  "Category": "files",
+  "Description": "Upload CSV or Excel files. Every tab becomes a table you can ask about.",
+  "Domain": "ledgerbeam.com",
+  "Docs": "https://docs.ledgerbeam.com/connections/file-upload",
+  "Icon": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2318181b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5'/%3E%3Cpath d='M9 13h6M9 17h6M12 10v10'/%3E%3C/svg%3E",
+  "Popular": 0,
+  "Notes": null,
+  "Fields": [
+   {
+    "name": "files",
+    "label": "Files",
+    "type": "upload",
+    "required": true,
+    "help": "CSV or Excel (.xlsx) files, up to 20 MB each. They're stored encrypted and only read by this workspace."
+   }
+  ],
+  "AuthKind": "",
+  "SignIn": false,
+  "OAuthOnly": false,
+  "Discover": false,
+  "Fetch": true,
+  "Scopes": null,
+  "Tables": null
+ },
+ {
   "ID": "customer-io",
   "Name": "Customer.io",
   "Category": "marketing",
@@ -13518,132 +13545,6 @@
   ]
  },
  {
-  "ID": "gmail",
-  "Name": "Gmail",
-  "Category": "google",
-  "Description": "Email metadata: who wrote, subjects, labels and when. Message bodies aren't read.",
-  "Domain": "mail.google.com",
-  "Docs": "",
-  "Icon": "",
-  "Popular": 0,
-  "Notes": [
-   "messages covers the 500 most recent emails in the window; message bodies are never read."
-  ],
-  "Fields": null,
-  "AuthKind": "oauth",
-  "SignIn": true,
-  "OAuthOnly": true,
-  "Discover": false,
-  "Fetch": false,
-  "Scopes": [
-   "https://www.googleapis.com/auth/gmail.readonly"
-  ],
-  "Tables": [
-   {
-    "Name": "labels",
-    "Description": "Labels, system and your own.",
-    "Optional": false,
-    "MaxRows": 5000,
-    "Windowed": false,
-    "Columns": [
-     {
-      "Name": "id",
-      "Type": "TEXT",
-      "Description": ""
-     },
-     {
-      "Name": "name",
-      "Type": "TEXT",
-      "Description": ""
-     },
-     {
-      "Name": "type",
-      "Type": "TEXT",
-      "Description": "system or user"
-     }
-    ]
-   },
-   {
-    "Name": "message_ids",
-    "Description": "Ids of emails in the window, newest first (details are in messages).",
-    "Optional": false,
-    "MaxRows": 500,
-    "Windowed": true,
-    "Columns": [
-     {
-      "Name": "id",
-      "Type": "TEXT",
-      "Description": ""
-     },
-     {
-      "Name": "thread_id",
-      "Type": "TEXT",
-      "Description": ""
-     }
-    ]
-   },
-   {
-    "Name": "messages",
-    "Description": "The most recent emails: sender, recipients, subject, labels and a snippet.",
-    "Optional": false,
-    "MaxRows": 5000,
-    "Windowed": false,
-    "Columns": [
-     {
-      "Name": "id",
-      "Type": "TEXT",
-      "Description": ""
-     },
-     {
-      "Name": "thread_id",
-      "Type": "TEXT",
-      "Description": ""
-     },
-     {
-      "Name": "from",
-      "Type": "TEXT",
-      "Description": ""
-     },
-     {
-      "Name": "to",
-      "Type": "TEXT",
-      "Description": ""
-     },
-     {
-      "Name": "cc",
-      "Type": "TEXT",
-      "Description": ""
-     },
-     {
-      "Name": "subject",
-      "Type": "TEXT",
-      "Description": ""
-     },
-     {
-      "Name": "labels",
-      "Type": "TEXT",
-      "Description": "e.g. INBOX, SENT, UNREAD, IMPORTANT"
-     },
-     {
-      "Name": "snippet",
-      "Type": "TEXT",
-      "Description": ""
-     },
-     {
-      "Name": "size_bytes",
-      "Type": "INTEGER",
-      "Description": ""
-     },
-     {
-      "Name": "received_at",
-      "Type": "TIMESTAMP",
-      "Description": ""
-     }
-    ]
-   }
-  ]
- },
- {
   "ID": "gocardless",
   "Name": "GoCardless",
   "Category": "payments",
@@ -14841,92 +14742,29 @@
   "ID": "google-drive",
   "Name": "Google Drive",
   "Category": "google",
-  "Description": "Files and folders: names, types, sizes, owners and when they changed. File contents aren't read.",
+  "Description": "CSV, Excel and Google Sheets files from your Drive, shared by link. Each tab becomes a table.",
   "Domain": "drive.google.com",
-  "Docs": "",
+  "Docs": "https://support.google.com/drive/answer/2494822",
   "Icon": "",
   "Popular": 0,
   "Notes": null,
-  "Fields": null,
-  "AuthKind": "oauth",
-  "SignIn": true,
-  "OAuthOnly": true,
-  "Discover": false,
-  "Fetch": false,
-  "Scopes": [
-   "https://www.googleapis.com/auth/drive.metadata.readonly"
-  ],
-  "Tables": [
+  "Fields": [
    {
-    "Name": "files",
-    "Description": "Files and folders you can see (not in the trash).",
-    "Optional": false,
-    "MaxRows": 10000,
-    "Windowed": false,
-    "Columns": [
-     {
-      "Name": "id",
-      "Type": "TEXT",
-      "Description": ""
-     },
-     {
-      "Name": "name",
-      "Type": "TEXT",
-      "Description": ""
-     },
-     {
-      "Name": "mime_type",
-      "Type": "TEXT",
-      "Description": "e.g. application/vnd.google-apps.spreadsheet; folders are application/vnd.google-apps.folder"
-     },
-     {
-      "Name": "size_bytes",
-      "Type": "INTEGER",
-      "Description": "Empty for Google Docs, Sheets and Slides"
-     },
-     {
-      "Name": "owner_email",
-      "Type": "TEXT",
-      "Description": ""
-     },
-     {
-      "Name": "last_modified_by",
-      "Type": "TEXT",
-      "Description": ""
-     },
-     {
-      "Name": "shared",
-      "Type": "INTEGER",
-      "Description": ""
-     },
-     {
-      "Name": "starred",
-      "Type": "INTEGER",
-      "Description": ""
-     },
-     {
-      "Name": "parent_id",
-      "Type": "TEXT",
-      "Description": ""
-     },
-     {
-      "Name": "url",
-      "Type": "TEXT",
-      "Description": ""
-     },
-     {
-      "Name": "created_at",
-      "Type": "TIMESTAMP",
-      "Description": ""
-     },
-     {
-      "Name": "modified_at",
-      "Type": "TIMESTAMP",
-      "Description": ""
-     }
-    ]
+    "name": "files",
+    "label": "Files",
+    "type": "textarea",
+    "required": true,
+    "placeholder": "https://drive.google.com/file/d/…",
+    "help": "Links to CSV, Excel or Google Sheets files, one per line. Share each file with {service_account}, or set its General access to Anyone with the link."
    }
-  ]
+  ],
+  "AuthKind": "",
+  "SignIn": false,
+  "OAuthOnly": false,
+  "Discover": false,
+  "Fetch": true,
+  "Scopes": null,
+  "Tables": null
  },
  {
   "ID": "google-search-console",
@@ -15167,8 +15005,8 @@
     "label": "Spreadsheets",
     "type": "textarea",
     "required": false,
-    "placeholder": "https://docs.google.com/spreadsheets/d/…",
-    "help": "Links or IDs, one per line. Leave empty to use your 15 most recently edited spreadsheets."
+    "help": "Choose them from your Google Drive after you sign in. Ledgerbeam can only open the spreadsheets you pick.",
+    "picker": "google-sheets"
    }
   ],
   "AuthKind": "oauth",
@@ -15177,8 +15015,7 @@
   "Discover": false,
   "Fetch": true,
   "Scopes": [
-   "https://www.googleapis.com/auth/spreadsheets.readonly",
-   "https://www.googleapis.com/auth/drive.metadata.readonly"
+   "https://www.googleapis.com/auth/drive.file"
   ],
   "Tables": null
  },

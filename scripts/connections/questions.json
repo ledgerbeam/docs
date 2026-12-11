@@ -47,6 +47,12 @@
     "Who on the team owns the most deal value?",
     "How many new companies did we add each month this year?"
   ],
+  "authenticated-graphql": [
+    "How many orders does our API return for each status?",
+    "Which customers from our internal API signed up this month?",
+    "Can you show total order value per week over the last quarter?",
+    "Which accounts are flagged as overdue or inactive?"
+  ],
   "bamboohr": [
     "Who is out this week?",
     "Could you show current headcount by department?",
@@ -227,6 +233,12 @@
     "Which referrers send us the most visitors?",
     "Which pages with over 500 visitors have the highest bounce rate?"
   ],
+  "file-upload": [
+    "What were total sales by region in the file I uploaded?",
+    "Which products sold fewer than 10 units last quarter?",
+    "What's the average invoice amount by customer?",
+    "Which rows have a missing email address?"
+  ],
   "flutterwave": [
     "How much did we collect in successful transactions each week this month?",
     "Which chargebacks are still open, and when are they due?",
@@ -275,12 +287,6 @@
     "Which open issues are past their due date?",
     "Who authored the most merged merge requests last month?"
   ],
-  "gmail": [
-    "Who emailed me the most this month?",
-    "How many emails did I receive each day this week?",
-    "Which labels hold the most messages?",
-    "Are there unread emails from the last 3 days that I should look at?"
-  ],
   "gocardless": [
     "How much did we collect in Direct Debit payments each month this year?",
     "Which payments failed last month?",
@@ -306,10 +312,10 @@
     "Which meetings next week have neither a video call nor a location?"
   ],
   "google-drive": [
-    "Which files were modified this week?",
-    "Who owns the most storage by total file size?",
-    "Which shared files haven't been touched in over 6 months?",
-    "Could you break down our files by type?"
+    "What were total sales by month in the sales export I shared?",
+    "Which customers in our CRM export haven't ordered this year?",
+    "What's the average order value in the orders spreadsheet?",
+    "How many rows were added to the leads file this week?"
   ],
   "google-search-console": [
     "Which 20 queries got the most clicks last month?",
@@ -334,12 +340,6 @@
     "How many products from our products query fall into each category?",
     "Which items from the API were updated in the last 7 days?",
     "Show the top 10 entries from our catalog query by price?"
-  ],
-  "authenticated-graphql": [
-    "How many orders does our API return for each status?",
-    "Which customers from our internal API signed up this month?",
-    "Can you show total order value per week over the last quarter?",
-    "Which accounts are flagged as overdue or inactive?"
   ],
   "greenhouse": [
     "How many applications did each open job get this quarter?",
@@ -671,6 +671,12 @@
     "Which broadcasts did we send this month?",
     "How many contacts have unsubscribed?"
   ],
+  "rest-api": [
+    "How many records came back from each endpoint?",
+    "Can you show new signups per day from our users endpoint over the last month?",
+    "Which orders from our orders endpoint have been pending for more than 3 days?",
+    "Who are the top 10 customers by total spend in our API data?"
+  ],
   "rippling": [
     "Could you show headcount by department?",
     "Which leave requests are still pending?",
@@ -868,12 +874,6 @@
     "Which lead sources brought in the most leads this year?",
     "Which deals are closing this month, by owner?",
     "Can you break down our accounts by industry?"
-  ],
-  "rest-api": [
-    "How many records came back from each endpoint?",
-    "Can you show new signups per day from our users endpoint over the last month?",
-    "Which orders from our orders endpoint have been pending for more than 3 days?",
-    "Who are the top 10 customers by total spend in our API data?"
   ],
   "zoom": [
     "How many meetings does each user have this week?",

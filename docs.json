@@ -117,6 +117,12 @@
             ]
           },
           {
+            "group": "Files",
+            "pages": [
+              "connections/file-upload"
+            ]
+          },
+          {
             "group": "Payments",
             "pages": [
               "connections/braintree",

@@ -35,6 +35,7 @@ OUT = os.path.join(ROOT, "connections")
 # Category order and names match the "Add a connection" screen in the app.
 CATEGORIES = [
     ("database", "Databases"),
+    ("files", "Files"),
     ("payments", "Payments"),
     ("commerce", "E-commerce"),
     ("finance", "Accounting & finance"),
@@ -51,6 +52,18 @@ CATEGORIES = [
     ("api", "APIs"),
 ]
 
+# Intros for connections the usual "reads it live from <app>" wording doesn't fit:
+# id -> (front matter description, opening paragraph).
+INTROS = {
+    "file-upload": (
+        "Upload CSV and Excel files to Ledgerbeam and ask questions about them.",
+        "Upload CSV or Excel files and you can ask questions about them like any other "
+        "data. Every Excel tab and every CSV file becomes its own table. The files are kept "
+        "encrypted in private storage that only your workspace can read, and you can "
+        "remove them whenever you like.",
+    ),
+}
+
 # Connections that aren't in the app connector registry, written by hand.
 HAND_WRITTEN = [
     {"id": "postgresql", "name": "PostgreSQL", "category": "database", "domain": "postgresql.org",
@@ -65,6 +78,9 @@ HAND_WRITTEN = [
     {"id": "slack", "name": "Slack", "category": "communication", "domain": "slack.com",
      "icon": "https://logos.ledgerbeam.com/slack.com",
      "description": "Channels, messages and members in your Slack workspace."},
+    {"id": "gmail", "name": "Gmail", "category": "google", "domain": "mail.google.com",
+     "icon": "https://logos.ledgerbeam.com/mail.google.com",
+     "description": "Ask about your email next to your Ledgerbeam data, in Claude, ChatGPT or another AI app."},
 ]
 
 # Spec ids whose page lives at a friendlier path.
@@ -95,6 +111,8 @@ def clean(s):
     s = s.replace(" \u2014 ", ", ").replace("\u2014", ", ").replace(" \u2013 ", ", ")
     s = re.sub(r"(\d)\u2013(\d)", r"\1 to \2", s)
     s = s.replace("\u2013", "-")
+    # Drive's help names the service account; the app fills in the real address.
+    s = s.replace("{service_account}", "Ledgerbeam's address (shown in the form)")
     s = re.sub(r"\bin the connection's window\b", "from the last 365 days", s)
     s = re.sub(r"\bthe connection's window\b", "the last 365 days", s)
     s = re.sub(r"\bin the window\b", "from the last 365 days", s)
@@ -187,7 +205,8 @@ def connect_section(app):
     field_names = {f["name"] for f in fields}
 
     def sign_in_steps():
-        shared = [f for f in fields if not f.get("key_only") and not f.get("encrypted")]
+        shared = [f for f in fields if not f.get("key_only") and not f.get("encrypted") and not f.get("picker")]
+        picked = [f for f in fields if f.get("picker")]
         steps = [open_step(name)]
         steps += [field_step(f, shared[i - 1] if i else None, shots) for i, f in enumerate(shared)]
         scope_txt = ""
@@ -196,9 +215,16 @@ def connect_section(app):
                          % ", ".join("`%s`" % s for s in app["Scopes"]))
         steps.append('  <Step title="Sign in">\n'
                      "    Click **Continue with %s** and sign in. %s shows you what Ledgerbeam is asking for.%s "
-                     "Approve it and you'll come straight back to Ledgerbeam with the connection ready.%s\n  </Step>"
-                     % (name, name, scope_txt, "".join("\n\n    " + fr for fr in provider_frames(
+                     "Approve it and you'll come straight back to Ledgerbeam%s.%s\n  </Step>"
+                     % (name, name, scope_txt, "" if picked else " with the connection ready",
+                        "".join("\n\n    " + fr for fr in provider_frames(
                          [s for s in shots if s.get("field") == "sign_in"]))))
+        for f in picked:
+            steps.append('  <Step title="Choose %s">\n'
+                         "    Google's file picker opens. Pick the %s Ledgerbeam should read (hold Ctrl or Cmd to pick "
+                         "several) and click **Select**. Ledgerbeam can only open the files you pick. You can add or "
+                         "remove them later in the connection's **Settings**.\n  </Step>"
+                         % (clean(f["label"]).lower(), clean(f["label"]).lower()))
         return "<Steps>\n" + "\n".join(steps) + "\n</Steps>"
 
     def key_steps():
@@ -261,6 +287,8 @@ def key_intro(app):
         return "You'll need a client ID and secret from %s. Ledgerbeam uses them to fetch short-lived tokens on its own." % name
     if kind == "basic":
         return "All you need are the credentials below. Use a read-only user or key if %s lets you create one." % name
+    if kind in ("", "none") and not any(f.get("encrypted") for f in app.get("Fields") or []):
+        return "There's no key or sign-in. Fill in the form below and you're done."
     return "All you need is a key from %s. If it lets you pick permissions, read-only is plenty." % name
 
 
@@ -367,6 +395,10 @@ def page(app, questions):
                  "with read-only access, each time you ask. Nothing is copied out of %s and stored." % (name, clean(desc), name))
     if rest:
         parts[-1] = parts[-1].replace(" Ledgerbeam reads it live", " " + rest + " Ledgerbeam reads it live", 1)
+    if app["ID"] in INTROS:
+        title, intro = INTROS[app["ID"]]
+        parts[2] = 'description: "%s"' % title
+        parts[-1] = intro
     qs = questions.get(app["ID"]) or []
     if qs:
         parts += ["", "Here are a few things people ask:", ""]
