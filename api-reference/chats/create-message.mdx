@@ -18,11 +18,14 @@ curl -X POST https://api.ledgerbeam.com/v1/chats/messages \
 
 Get `connection_id` from [List connections](/api-reference/connections/list). To ask a follow-up in the same conversation, pass the `thread_id` from the response.
 
+To ask across several connections at once, send `connection_ids` with up to five IDs instead of `connection_id`. Each one is queried separately and the results are matched up.
+
 ## Reading the answer
 
 - `meta.answer` is the written answer as Markdown. If you only want text, this is all you need (or set `text_only: true`).
 - `assistant_message.content` is a list. The first item is the text answer. A second item, if present, is a table or chart: its `type` is a render option key (2 table, 3 bar, 4 pie, 5 line) and its `value` is a JSON string with the data. [List render options](/api-reference/chats/list-render-options) has the full list.
-- `assistant_message.meta.query` is the query that ran, and `rows` holds up to 200 result rows. For app connections like Slack, rows aren't stored, so `rows` is empty.
+- `assistant_message.meta.query` is the query that ran, `connection_id` is the connection it ran on, and `rows` holds up to 200 result rows. For app connections like Slack, rows aren't stored, so `rows` is empty.
+- When an answer combines several connections, `meta.combined` is `true` and there's no `connection_id`. `query` then reads from earlier results named `r1`, `r2` and so on, with the query behind each one listed below it as a comment. `meta.sources` has the connection names.
 
 ## Streaming
 

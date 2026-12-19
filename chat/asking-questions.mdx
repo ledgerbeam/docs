@@ -15,15 +15,28 @@ Click **New Chat** at the top of the sidebar. The empty chat shows a few suggest
 
 Below the message box you'll find:
 
-- **The data source selector.** The connection your question runs against. Click it to switch, or click the **x** beside it to chat without a data source.
+- **The data source selector.** The connections your question runs against. Click it and tick one, or up to five to [ask across them](#ask-across-several-data-sources). Click the **x** beside it to chat without a data source.
 - **The output picker** (on the full chat page only). Defaults to **Text**, which lets the AI decide whether a table or chart helps. Pick **Table**, **Bar Chart**, **Pie Chart** or **Line Chart** to ask for a specific format. More on this in [Tables and charts](/chat/tables-and-charts).
 - **The model selector**, in the bottom-right corner. See [AI models](/workspace/ai-models).
 
 Type your question and press **Enter**, or click the arrow button.
 
+## Ask across several data sources
+
+Select more than one data source and you can ask questions that need all of them, like "Which of our top customers opened the most support tickets?" with your main database and your support tool ticked. There are two ways to add one:
+
+- Open the data source selector and tick it. To go back to a single source, hover over it and click **Only**.
+- Type `@` in your message and pick it from the top of the list.
+
+Ledgerbeam queries each source separately, then matches up the results. The steps under the answer show which source each query ran on. A few things to know:
+
+- You can use up to five data sources in one message.
+- Matching works best when both sides share something, like an email, a customer ID or a date.
+- An answer that combines sources can't be added to a board or opened in the query editor, because those run on one data source. Answers that came from a single source still can.
+
 ## Mention tables, columns and more with @
 
-Type `@` in the message box to get a list of things you can point at. With a data source selected, that includes its tables and columns, written like `@public.orders` or `@public.orders.created_at`. It also includes things in your workspace: boards, widgets, saved queries, data sources, teammates, alerts and pages.
+Type `@` in the message box to get a list of things you can point at. Data sources come first, and picking one adds it to your message. The tables and columns of your selected data sources are there too, written like `@public.orders` or `@public.orders.created_at`. It also includes things in your workspace: boards, widgets, saved queries, data sources, teammates, alerts and pages.
 
 <Frame caption="Type @ to point the chat at a widget, board, table or data source.">
   <img src="/images/chat/mention.webp" alt="Typing @ in the chat box lists widgets, boards and data sources" />

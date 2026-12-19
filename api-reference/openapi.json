@@ -1903,13 +1903,20 @@
       "CreateMessageRequest": {
         "type": "object",
         "required": [
-          "content",
-          "connection_id"
+          "content"
         ],
         "properties": {
           "connection_id": {
             "type": "string",
-            "description": "The `id` of the connection to ask about. Required when you call with an API key."
+            "description": "The `id` of the connection to ask about. With an API key, send this or `connection_ids`."
+          },
+          "connection_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 5,
+            "description": "The `id`s of several connections to ask about at once, up to 5."
           },
           "content": {
             "type": "string",
@@ -1973,7 +1980,7 @@
           },
           "meta": {
             "type": "object",
-            "description": "Assistant messages only. Includes `query` (the SQL that ran), `columns`, `rows` (up to 200), `row_count`, `follow_ups`, `duration_ms` and `model`."
+            "description": "Assistant messages only. Includes `query` (the SQL that ran), `connection_id` (the connection it ran on), `combined` and `sources` (for answers that use several connections), `columns`, `rows` (up to 200), `row_count`, `follow_ups`, `duration_ms` and `model`."
           }
         }
       },
